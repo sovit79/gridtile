@@ -8,9 +8,10 @@
 
 | 항목 | 값 | 검증 |
 | --- | --- | --- |
-| Store 패키지 | `build\GridTile_1.3.1.x64.msix` (25.9 MB, x64) | makeappx 스키마 통과 |
-| 로컬 설치 테스트 | `GridTile_1.3.1.x64-testsigned.msix` | `Add-AppxPackage -AllowUnsigned` 설치 → `shell:AppsFolder\GridTile.WindowsTiler_kh022qxqf63qm!GridTile` 실행 → 버튼/핫키 창 생성 → `clicktest.py` PASS (타일→플립→원복→더블클릭 되돌리기) |
-| 일반 설치 프로그램 | `build\GridTile-Setup-1.3.1.exe` (19.4 MB, Inno) | /VERYSILENT 설치 → %LOCALAPPDATA%\Programs\GridTile 실행 PASS |
+| Store 패키지 | `build\GridTile_1.3.3.x64.msix` (25.9 MB, x64) | makeappx 스키마 통과 |
+| 로컬 설치 테스트 | `GridTile_1.3.3.x64-testsigned.msix` | `Add-AppxPackage -AllowUnsigned` 설치 → `shell:AppsFolder\GridTile.WindowsTiler_kh022qxqf63qm!GridTile` 실행 → 버튼/핫키 창 생성 → `clicktest.py` PASS (타일→플립→원복→더블클릭 되돌리기) |
+| 필터 (1.3.3) | `ms_store_only` 토글(트레이 메뉴 "Microsoft Store apps only") + `tile_allow`/`tile_block` 프로세스 목록 (%APPDATA%GridTilenfig.json) — MS 배포자 해시 8wekyb3d8bbwe 판별 |
+| 일반 설치 프로그램 | `build\GridTile-Setup-1.3.3.exe` (19.4 MB, Inno) | /VERYSILENT 설치 → %LOCALAPPDATA%\Programs\GridTile 실행 PASS |
 | 패키지 식별자 | Name=`GridTile.WindowsTiler`, Publisher=`CN=GridTile` | Partner Center에서 앱 이름을 **GridTile.WindowsTiler**로 예약하면 그대로 매칭 |
 | 스토어 이미지 | `assets\store\` (44/150/310 로고 + 1920×1080 스크린샷 3종: tiled / flipped / grid) | vision QC 확인 (우상단 버튼 + 격자 선명) |
 | 앱 동작 | 관리자 불필요, 데이터 수집 없음, 상시 훅 없음 | README의 How it works |
@@ -39,7 +40,7 @@ powershell -File scripts\build_msix.ps1 -SelfSign  # + 로컬 테스트 서명�
 2. Product name = **GridTile.WindowsTiler** (패키지 Identity Name과 동일해야
    업로드 시 자동 인식. 표시 이름(Display name)은 `GridTile - One-Button Window Grid`).
 3. Store languages: English + Korean 추가.
-4. **Packages** 탭에 `build\GridTile_1.3.1.x64.msix` 업로드.
+4. **Packages** 탭에 `build\GridTile_1.3.3.x64.msix` 업로드.
    - 서명 없음 경고가 뜨면 "Continue" — Store가 자체 인증서로 재서명하므로
      EV 코드서명 인증서가 필요 없다.
 5. **Properties**
@@ -98,6 +99,6 @@ python scripts\clicktest.py 4   # PASS (real button, MSIX 설치본 기준)
 
 ## $1 정책이 막히면 (플랜B)
 
-- GitHub Releases에 `GridTile-Setup-1.3.1.exe` 올리고 itch.io(1달러 자유 가격)
+- GitHub Releases에 `GridTile-Setup-1.3.3.exe` 올리고 itch.io(1달러 자유 가격)
   또는 Ko-fi/Linksale에서 판매 — Store 심사·19달러 없이 즉시.
 - 단, 자동업데이트와 환불/라이선스 관리는 Store가 훨씬 편하다.

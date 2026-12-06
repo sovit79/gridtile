@@ -37,6 +37,9 @@ __all__ = [
     "get_cursor_pos",
     "own_pid",
     "process_name",
+    "app_user_model_id",
+    "store_package_family",
+    "is_microsoft_store_app",
 ]
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -374,6 +377,118 @@ def _get_class(hwnd: int) -> str:
     buf = ctypes.create_unicode_buffer(256)
     user32.GetClassNameW(wintypes.HWND(hwnd), buf, 256)
     return buf.value or ""
+
+
+# ------------------------------------------------------- Store package ids
+class _GUID(ctypes.Structure):
+    _fields_ = [("Data1", wintypes.DWORD), ("Data2", wintypes.WORD),
+                ("Data3", wintypes.WORD),
+                ("Data4", wintypes.BYTE * 8)]
+
+
+class _PropertyKey(ctypes.Structure):
+    _fields_ = [("fmtid", _GUID), ("pid", wintypes.DWORD)]
+
+
+class _PropVariant(ctypes.Structure):
+    class _U(ctypes.Union):
+        _fields_ = [("pwszVal", wintypes.LPWSTR),
+                    ("uhValQuad", ctypes.c_ulonglong)]
+    _anonymous_ = ("u",)
+    _fields_ = [("vt", wintypes.WORD), ("wReserved1", wintypes.WORD),
+                ("wReserved2", wintypes.WORD), ("wReserved3", wintypes.WORD),
+                ("u", _U)]
+
+
+def _guid(data1: int, data2: int, data3: int, tail: bytes) -> _GUID:
+    g = _GUID()
+    g.Data1 = data1
+    g.Data2 = data2
+    g.Data3 = data3
+    for i, v in enumerate(tail):
+        g.Data4[i] = v
+    return g
+
+
+_IID_IPropertyStore = _guid(0x886D8EEB, 0x8CF2, 0x4446,
+                            bytes([0x8D, 0x02, 0xCD, 0xBA, 0x1D, 0xBD,
+                                   0xCF, 0x99]))
+_PKEY_AppUserModel_ID = _PropertyKey(
+    _guid(0x9F4C2855, 0x9F79, 0x4B39,
+          bytes([0xA8, 0xD7, 0xE1, 0xD4, 0x2D, 0x1A, 0x15, 0xEC])), 5)
+
+#: Microsoft Corporation's Store publisher hash.
+MICROSOFT_PUBLISHER_HASH = "8wekyb3d8bbwe"
+
+
+PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+
+
+def process_image_path(pid: int) -> str:
+    """Full executable path of *pid* ("" when unavailable)."""
+    h = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
+    if not h:
+        return ""
+    try:
+        size = wintypes.DWORD(4096)
+        buf = ctypes.create_unicode_buffer(4096)
+        if kernel32.QueryFullProcessImageNameW(
+                h, 0, buf, ctypes.byref(size)):
+            return buf.value
+        return ""
+    except Exception:
+        return ""
+    finally:
+        kernel32.CloseHandle(h)
+
+
+def package_family(pid: int) -> str:
+    r"""Store package family name for a process running from WindowsApps.
+
+    R:\Program Files\WindowsApps\Microsoft.Paint_11.x.x.x_neutral__8wekyb3d8bbwe
+    \PaintApp\mspaint.exe becomes "Microsoft.Paint_8wekyb3d8bbwe". "" for
+    unpackaged Win32 processes.
+    """
+    path = process_image_path(pid)
+    if not path:
+        return ""
+    parts = path.replace("/", chr(92)).split(chr(92))
+    try:
+        idx = next(i for i, seg in enumerate(parts)
+                   if seg.lower() == "windowsapps")
+    except StopIteration:
+        return ""
+    if idx + 1 >= len(parts):
+        return ""
+    # folder token: Name_x.y.z.w_arch__PublisherHash  (double underscore
+    # before neutral/neutral packages, single otherwise)
+    token = parts[idx + 1]
+    bits = token.split("_")
+    if len(bits) >= 3:
+        return bits[0] + "_" + bits[-1]
+    return ""
+
+
+def app_user_model_id(hwnd: int) -> str:
+    """The packaged app identity of *hwnd* ("Family!App"), "" for Win32."""
+    pid = get_pid(hwnd)
+    fam = package_family(pid)
+    return (fam + "!App") if fam else ""
+
+
+def store_package_family(hwnd: int) -> str:
+    """Package family name of a Store window ("" for Win32 windows)."""
+    return app_user_model_id(hwnd).split("!", 1)[0]
+
+
+def is_microsoft_store_app(hwnd: int) -> bool:
+    """True when the window belongs to a Store package published by
+    Microsoft Corporation (publisher hash 8wekyb3d8bbwe)."""
+    family = store_package_family(hwnd)
+    if not family:
+        return False
+    parts = family.rsplit("_", 1)
+    return len(parts) == 2 and parts[1].lower() == MICROSOFT_PUBLISHER_HASH
 
 
 def is_tilable(hwnd: int, *, min_width: int = 120, min_height: int = 80,

@@ -8,7 +8,7 @@ window use is untouched.
 
 from __future__ import annotations
 
-__version__ = "1.3.2"
+__version__ = "1.3.3"
 __app_name__ = "GridTile"
 
 from .config import (  # noqa: E402

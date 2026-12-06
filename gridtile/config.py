@@ -41,6 +41,14 @@ class Settings:
     include_minimized: bool = True
     #: "current" = the monitor with the foreground window, "all" = every monitor.
     monitor_scope: str = "current"
+    #: Tile only apps installed from the Microsoft Store by Microsoft
+    #: (detected via the WindowsApps package family / publisher hash).
+    ms_store_only: bool = False
+    #: Optional process-name filters, e.g. ["chrome.exe", "Code.exe"].
+    #: Allow: when non-empty, ONLY these processes are tileable.
+    #: Block: these processes are never tiled (wins over allow).
+    tile_allow: tuple = ()
+    tile_block: tuple = ()
 
     # --- interaction ------------------------------------------------------
     tile_hotkey: str = "win+ctrl+g"
@@ -85,6 +93,19 @@ class Settings:
             if self.button_corner in ("top-right", "top-left", "bottom-right")
             else "top-right"
         )
+        def _names(value):
+            if isinstance(value, str):
+                value = [v for v in value.replace(",", " ").split()]
+            out = []
+            for v in value:
+                v = str(v).strip().lower()
+                if v and not v.endswith(".exe"):
+                    v += ".exe"
+                if v:
+                    out.append(v)
+            return tuple(out)
+        self.tile_allow = _names(self.tile_allow)
+        self.tile_block = _names(self.tile_block)
         self.gap = max(0, min(64, int(self.gap)))
         self.margin = max(0, min(96, int(self.margin)))
         self.target_aspect = min(3.0, max(0.4, float(self.target_aspect)))

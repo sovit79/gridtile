@@ -42,6 +42,7 @@ ID_BUTTON = 7
 ID_RESTART = 8
 ID_QUIT = 9
 ID_WINBTN = 10
+ID_MSONLY = 11
 
 CLASS = "GridTileTrayWindow"
 
@@ -322,6 +323,8 @@ class TrayIcon(api.MessageThread):
         item("Ghost grid preview", ID_PREVIEW, checked=bool(self.state["preview"]))
         item("Buttons on every window", ID_WINBTN,
              checked=bool(self.state.get("winbtn", True)))
+        item("Microsoft Store apps only", ID_MSONLY,
+             checked=bool(self.state.get("msonly", False)))
         item("Floating button", ID_BUTTON, checked=bool(self.state["button"]))
         divider()
         item("Restart GridTile", ID_RESTART)
@@ -349,6 +352,7 @@ class TrayIcon(api.MessageThread):
             ID_PREVIEW: "toggle_preview",
             ID_BUTTON: "toggle_button",
             ID_WINBTN: "toggle_winbtn",
+            ID_MSONLY: "toggle_msonly",
             ID_RESTART: "restart",
             ID_QUIT: "quit",
         }.get(int(choice))

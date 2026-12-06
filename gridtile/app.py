@@ -209,6 +209,7 @@ class App:
             "toggle_preview": self.toggle_preview,
             "toggle_button": self.toggle_button,
             "toggle_winbtn": self.toggle_window_buttons,
+            "toggle_msonly": self.toggle_ms_only,
             "restart": self.restart,
             "quit": self.request_quit,
         }
@@ -330,6 +331,17 @@ class App:
         save_settings(self.settings)
         return self.settings.show_floating_button
 
+    def toggle_ms_only(self) -> bool:
+        self.settings.ms_store_only = not self.settings.ms_store_only
+        self._toast(
+            "Microsoft Store apps only: "
+            + ("on" if self.settings.ms_store_only else "off")
+        )
+        log(f"ms_store_only={self.settings.ms_store_only}")
+        self._sync_tray()
+        save_settings(self.settings)
+        return self.settings.ms_store_only
+
     def toggle_window_buttons(self) -> bool:
         self.settings.window_buttons = not self.settings.window_buttons
         if not self.settings.window_buttons and self.ui.winbtns:
@@ -356,7 +368,8 @@ class App:
         """Re-attach caption buttons to the current window set."""
         if not self.settings.window_buttons or not self.ui.winbtns:
             return
-        infos = w.list_windows(include_minimized=False)
+        infos = [x for x in w.list_windows(include_minimized=False)
+                 if engine.passes_filter(x, self.settings)]
         self.ui.post(lambda: self.ui.winbtns.sync(infos))
 
     def restart(self) -> None:
@@ -417,6 +430,7 @@ class App:
                 "preview": self.settings.show_preview,
                 "button": self.settings.show_floating_button,
                 "winbtn": self.settings.window_buttons,
+                "msonly": self.settings.ms_store_only,
                 "layout": self.settings.layout_mode,
                 "order": self.settings.order,
                 "corner": self.settings.button_corner,

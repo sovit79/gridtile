@@ -115,11 +115,27 @@ def monitor_areas(settings: Settings,
     return [w.foreground_monitor()]
 
 
+def passes_filter(win: w.WindowInfo, settings: Settings) -> bool:
+    """Apply the process-name allow/block lists and the Store-only switch."""
+    name = (win.process_name or "").lower()
+    if not name.endswith(".exe"):
+        name += ".exe"
+    if name in settings.tile_block:
+        return False
+    if settings.tile_allow and name not in settings.tile_allow:
+        return False
+    if settings.ms_store_only and not w.is_microsoft_store_app(win.hwnd):
+        return False
+    return True
+
+
 def windows_for_monitor(monitor: w.MonitorInfo,
                         settings: Settings) -> list[w.WindowInfo]:
     """Windows whose centre currently sits on *monitor*."""
     out: list[w.WindowInfo] = []
     for win in w.list_windows(include_minimized=settings.include_minimized):
+        if not passes_filter(win, settings):
+            continue
         if win.minimized:
             # A minimized window has no usable position; attach it to the
             # monitor that owns the foreground window so it gets un-hidden.
