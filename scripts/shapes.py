@@ -1,4 +1,4 @@
-"""Print the shape GridTile produces for each window count.
+r"""Print the shape GridTile produces for each window count.
 
 Used to keep the README table honest, and handy when tuning the layout weights.
 

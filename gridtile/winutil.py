@@ -9,7 +9,7 @@ from __future__ import annotations
 import ctypes
 import os
 from ctypes import wintypes
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 __all__ = [
     "enable_dpi_awareness",
@@ -73,6 +73,10 @@ SWP_NOMOVE = 0x0002
 SWP_NOZORDER = 0x0004
 SWP_NOACTIVATE = 0x0010
 SWP_SHOWWINDOW = 0x0040
+#: Never block waiting for the target window's thread to process the move.
+#: Without this, one hung application freezes the whole tiling job (a plain
+#: SetWindowPos is a synchronous cross-thread message).
+SWP_ASYNCWINDOWPOS = 0x4000
 
 HWND_TOP = 0
 
@@ -581,7 +585,7 @@ def as_bounds(cell: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
 def set_window_rect(hwnd: int, x: int, y: int, width: int, height: int, *,
                     no_activate: bool = True, show: bool = False) -> bool:
     """Place a window using *x, y, width, height*, i.e. a cell not bounds."""
-    flags = SWP_NOZORDER
+    flags = SWP_NOZORDER | SWP_ASYNCWINDOWPOS
     if no_activate:
         flags |= SWP_NOACTIVATE
     if show:

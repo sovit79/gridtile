@@ -1,4 +1,4 @@
-"""Throwaway window host used by scripts\\selfcheck.py.
+r"""Throwaway window host used by scripts\\selfcheck.py.
 
 Creates N ordinary top-level windows and pumps them until killed. It has to be a
 separate process: GridTile deliberately refuses to tile windows belonging to its

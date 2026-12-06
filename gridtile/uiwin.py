@@ -39,6 +39,7 @@ class FloatingButton:
         self.drag_last = (0, 0)
         self.press_origin = (0, 0)
         self.moved = False
+        self.pending_up = False
         self.side = max(28, int(self.theme.size * scale))
         self.position = (0, 0)
 
@@ -117,9 +118,25 @@ class FloatingButton:
             self._on_move(lparam)
             return 0
         if msg == api.WM_LBUTTONUP:
+            if self.pending_up:
+                # The tail of a double click: consume it silently.
+                self.pending_up = False
+                if self.dragging:
+                    api.user32.ReleaseCapture()
+                    self.dragging = False
+                    self.state = "hover" if self.hovered else "idle"
+                    self.paint()
+                return 0
             self._end_drag()
             return 0
         if msg == api.WM_LBUTTONDBLCLK:
+            # The button DOWN of the second press already began a drag; close
+            # it out and swallow the matching UP so a double click never also
+            # counts as an extra single click.
+            if self.dragging:
+                api.user32.ReleaseCapture()
+                self.dragging = False
+            self.pending_up = True
             self._click(self.on_double)
             return 0
         if msg == api.WM_RBUTTONUP:

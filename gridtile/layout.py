@@ -200,6 +200,98 @@ def _uniform_cells(count: int, ax: int, ay: int, aw: int, ah: int,
     return cells
 
 
+# ------------------------------------------------------------- orientation
+#: One-button semantics live here: "h" is the natural (horizontal-leaning)
+#: grid; "v" is the SAME grid with its structure turned through 90 degrees -
+#: rows become columns and columns become rows - inside the very same monitor
+#: area. Two windows flip side-by-side <-> stacked; four windows keep their
+#: 2x2 cells exactly where they are and only swap which window sits in which;
+#: five windows get their 3+2 rows turned into 2+2+1 columns' worth of rows.
+#: (Same trick as Winland's "flip the split direction", spacewin's
+#: "flip root split axis" and Tessera's "arrange columns <-> rows".)
+ORIENTATIONS = ("h", "v")
+
+
+def flip_orientation(orientation: str) -> str:
+    return "v" if orientation == "h" else "h"
+
+
+def transposed_structure(sizes: list[int]) -> list[int]:
+    """Turn jagged ROW sizes into the jagged row sizes of the 90-degree grid.
+
+    ``[3, 2]`` (two rows of 3 and 2) becomes ``[2, 2, 1]``: every column of
+    the original becomes a row of the flipped grid, longest first, so the
+    result is again a valid balanced shape with no holes.
+    """
+    cols = max(sizes, default=0)
+    return [sum(1 for s in sizes if s > j) for j in range(cols)]
+
+
+def plan_oriented(count: int, area: Cell, opts: GridOptions | None = None,
+                  orientation: str = "h") -> list[Cell]:
+    """Plan *count* cells in *area*; "v" transposes the grid structure.
+
+    The grid always fills the same rectangle. Window rank *k* keeps its
+    transposed seat: a window that was in row r, column c moves to row c,
+    column r, which is exactly the "keep the cells, swap the positions"
+    behaviour for 2x2 and the "sides become stacked" behaviour for pairs.
+    """
+    opts = opts or GridOptions()
+    if count <= 0:
+        return []
+    ax, ay, aw, ah = area
+    if aw <= 0 or ah <= 0:
+        return []
+    if orientation not in ORIENTATIONS or orientation == "h":
+        return plan_grid(count, area, opts)
+
+    inner_x = ax + opts.margin
+    inner_y = ay + opts.margin
+    inner_w = max(1, aw - 2 * opts.margin)
+    inner_h = max(1, ah - 2 * opts.margin)
+
+    if opts.mode == "uniform":
+        rows, cols = grid_shape(count, inner_w, inner_h,
+                                opts.target_aspect, "uniform")
+        new_rows, new_cols = cols, rows
+        col_w = (inner_w - opts.gap * (new_cols - 1)) // new_cols
+        row_h = (inner_h - opts.gap * (new_rows - 1)) // new_rows
+        if col_w < 1 or row_h < 1:
+            return _balanced_cells(count, ax, ay, aw, ah, opts)
+        block_w = col_w * new_cols + opts.gap * (new_cols - 1)
+        block_h = row_h * new_rows + opts.gap * (new_rows - 1)
+        ox = inner_x + (inner_w - block_w) // 2
+        oy = inner_y + (inner_h - block_h) // 2
+        cells: list[Cell] = []
+        for k in range(count):
+            r, c = divmod(k, cols)
+            cells.append((ox + r * (col_w + opts.gap),
+                          oy + c * (row_h + opts.gap), row_h, col_w))
+        return cells
+
+    rows, _cols = grid_shape(count, inner_w, inner_h,
+                             opts.target_aspect, "balanced")
+    sizes = balanced_rows(count, rows)
+    vsizes = transposed_structure(sizes)
+    heights = _split_track(inner_h, len(vsizes), opts.gap)
+    vcells: list[Cell] = []
+    row_start: list[int] = []
+    for per_row, (dy, row_h) in zip(vsizes, heights):
+        row_start.append(len(vcells))
+        for dx, col_w in _split_track(inner_w, per_row, opts.gap):
+            vcells.append((inner_x + dx, inner_y + dy, col_w, row_h))
+
+    # Walk the horizontal grid in rank order; rank k sits at (row r, col c)
+    # and takes the cell at (row c, col r) of the transposed grid.
+    cells = []
+    index = 0
+    for r, per_row in enumerate(sizes):
+        for c in range(per_row):
+            cells.append(vcells[row_start[c] + r])
+        index += per_row
+    return cells
+
+
 def layout_report(count: int, area: Cell, opts: GridOptions | None = None) -> str:
     """Human readable summary of a plan, used for HUD text and tests."""
     opts = opts or GridOptions()

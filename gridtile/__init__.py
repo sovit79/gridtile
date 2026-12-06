@@ -8,7 +8,7 @@ window use is untouched.
 
 from __future__ import annotations
 
-__version__ = "1.0.0"
+__version__ = "1.2.0"
 __app_name__ = "GridTile"
 
 from .config import (  # noqa: E402
@@ -18,13 +18,21 @@ from .config import (  # noqa: E402
     save_settings,
 )
 from .engine import (  # noqa: E402
+    PressState,
     Snapshot,
     TileResult,
+    chain_undo,
     cycle_layout,
     tile_now,
+    tile_press,
     undo_last,
 )
-from .layout import GridOptions, grid_shape, plan_grid  # noqa: E402
+from .layout import (  # noqa: E402
+    GridOptions,
+    grid_shape,
+    plan_grid,
+    plan_oriented,
+)
 
 __all__ = [
     "__app_name__",
@@ -34,11 +42,15 @@ __all__ = [
     "save_settings",
     "config_path",
     "tile_now",
+    "tile_press",
+    "chain_undo",
+    "PressState",
     "cycle_layout",
     "undo_last",
     "TileResult",
     "Snapshot",
     "plan_grid",
+    "plan_oriented",
     "grid_shape",
     "GridOptions",
     "main",

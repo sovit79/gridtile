@@ -25,8 +25,13 @@ class ButtonTheme:
     glyph: tuple = (240, 244, 250, 235)
     badge: tuple = (58, 130, 246, 255)
     #: Horizontal space reserved for the caption buttons of a maximized window.
-    clear_of_window_controls: int = 152
-    top_offset: int = 8
+    #: Docking clearance from the right edge so the button sits just LEFT of
+    #: the caption minimise button (Win11 caption buttons are ~46 logical px,
+    #: three of them plus a small gutter).
+    clear_of_window_controls: int = 144
+    #: Vertical offset: hugs the caption row so the button lines up with the
+    #: minimise button it docks beside.
+    top_offset: int = 2
 
 
 @dataclass(frozen=True)

@@ -1,4 +1,4 @@
-"""Register or unregister GridTile as a per-user startup app.
+r"""Register or unregister GridTile as a per-user startup app.
 
 Uses the HKCU Run key (no admin rights needed) and launches pythonw.exe so no
 console window follows the app around.

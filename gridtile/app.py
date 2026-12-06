@@ -62,6 +62,7 @@ class App:
     def __init__(self, settings: Settings | None = None) -> None:
         self.settings = (settings or load_settings()).normalized()
         self.snapshots: list[engine.Snapshot] = []
+        self.press = engine.PressState()
         self.hotkeys = HotkeyManager()
         self.ui = UiThread()
         self.tray: TrayIcon | None = None
@@ -169,7 +170,7 @@ class App:
     def _make_button(self, scale: float) -> FloatingButton:
         return FloatingButton(
             on_click=lambda: self.submit(self.tile),
-            on_double=lambda: self.submit(self.cycle),
+            on_double=lambda: self.submit(self.undo_chain),
             on_menu=self._announce_button_menu,
             corner=self.settings.button_corner,
             scale=scale,
@@ -221,12 +222,13 @@ class App:
 
     # ------------------------------------------------------------- commands
     def tile(self) -> engine.TileResult:
-        """Arrange every tilable window into a grid matching their count."""
+        """One button: tile fresh, or flip the existing grid h <-> v."""
         with self._tile_lock:
             self._set_busy(True)
             try:
-                self._preview_plan()
-                result = engine.tile_now(self.settings, snapshot_store=self.snapshots)
+                result = engine.tile_press(
+                    self.settings, self.snapshots, self.press,
+                    preview_cb=self._flash_preview)
             finally:
                 self._set_busy(False)
         self.last_result = result
@@ -239,9 +241,23 @@ class App:
 
     def undo(self) -> int:
         count = engine.undo_last(self.snapshots)
+        self.press.reset()
         if count:
             self._toast(f"restored {count} windows")
             log(f"undo restored {count}")
+        else:
+            self._toast("nothing to undo")
+        self._refresh_count()
+        self._sync_tray()
+        return count
+
+    def undo_chain(self) -> int:
+        """Double-click on the button: undo every press of this chain at once."""
+        count = engine.chain_undo(self.snapshots, self.press.chain)
+        self.press.reset()
+        if count:
+            self._toast(f"restored {count} windows")
+            log(f"chain undo restored {count}")
         else:
             self._toast("nothing to undo")
         self._refresh_count()
@@ -322,18 +338,9 @@ class App:
         self.request_quit()
 
     # -------------------------------------------------------------- helpers
-    def _preview_plan(self) -> None:
-        """Flash the ghost grid for a moment before the windows start moving."""
-        if not self.settings.show_preview or not self.ui.overlays:
-            return
-        monitors = engine.monitor_areas(self.settings)
-        opts = self.settings.grid_options()
-        for monitor in monitors:
-            area = monitor.work_rect
-            windows = engine.windows_for_monitor(monitor, self.settings)
-            if not windows:
-                continue
-            cells = plan_grid(len(windows), area, opts)
+    def _flash_preview(self, cells, area) -> None:
+        """Ghost grid for one monitor, queued by the engine before it moves."""
+        if self.settings.show_preview and self.ui.overlays:
             self.ui.preview(cells, area, self.settings.preview_ms)
 
     def _toast(self, text: str, *, ms: int = 1500) -> None:

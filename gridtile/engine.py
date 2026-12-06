@@ -11,9 +11,11 @@ from dataclasses import dataclass, field
 
 from . import winutil as w
 from .config import Settings, log
-from .layout import Cell, GridOptions, keep_focused_first, order_windows, plan_grid
+from .layout import (Cell, GridOptions, keep_focused_first, order_windows,
+                     plan_oriented)
 
-__all__ = ["TileResult", "Snapshot", "tile_now", "cycle_layout", "monitor_areas"]
+__all__ = ["TileResult", "Snapshot", "tile_now", "tile_press", "chain_undo",
+           "PressState", "cycle_layout", "monitor_areas"]
 
 
 @dataclass
@@ -64,6 +66,9 @@ class Snapshot:
     stamp: float
     states: list[WindowState]
     label: str = ""
+    #: Identifies the one-button press chain (tile + flips) this snapshot
+    #: belongs to; a double-click undoes the whole chain back to the start.
+    chain: int = 0
 
     def restore(self, *, bring_forward: bool = True) -> int:
         """Re-apply recorded geometry. Returns how many windows were restored."""
@@ -158,8 +163,19 @@ def _animate(hwnd: int, start: Cell, target: Cell, steps: int,
 
 # ------------------------------------------------------------------ main flow
 def tile_now(settings: Settings | None = None, *,
-             snapshot_store: "list[Snapshot] | None" = None) -> TileResult:
-    """Arrange the currently open windows into a grid sized to their count."""
+             snapshot_store: "list[Snapshot] | None" = None,
+             orientations: "dict[int, str] | None" = None,
+             chain: int = 0,
+             preview_cb=None,
+             assignments: "dict[int, list[int]] | None" = None) -> TileResult:
+    """Arrange the currently open windows into a grid sized to their count.
+
+    *orientations* maps monitor index to "h"/"v"; anything missing plans
+    horizontally. *preview_cb(cells, area)*, when given, is called right
+    before a monitor's windows start moving (the ghost grid). *assignments*,
+    when given, is both read and updated: the window->cell ranks it stores
+    keep a flip chain's seats pinned across presses.
+    """
     settings = (settings or Settings()).normalized()
     opts = settings.grid_options()
     result = TileResult()
@@ -186,14 +202,27 @@ def tile_now(settings: Settings | None = None, *,
         ordered = order_windows(windows, settings.order)
         if settings.pin_focused and foreground:
             ordered = keep_focused_first(ordered, foreground)
+        if assignments is not None:
+            pinned = assignments.get(monitor.index)
+            if pinned:
+                ordered = _apply_priority(ordered, pinned)
+            assignments[monitor.index] = [win.hwnd for win in ordered]
 
-        cells = plan_grid(len(ordered), area, opts)
+        orientation = (orientations or {}).get(monitor.index, "h")
+        cells = plan_oriented(len(ordered), area, opts, orientation)
         if len(cells) != len(ordered):
             cells = cells[: len(ordered)]
 
         rows, cols = _shape_of(len(ordered), area, opts)
-        shape_labels.append(f"{rows}x{cols}")
+        if orientation == "v":
+            rows, cols = cols, rows
+        shape_labels.append(f"{rows}x{cols}" + ("V" if orientation == "v" else "H"))
         all_cells.extend(cells)
+        if preview_cb:
+            try:
+                preview_cb(cells, area)
+            except Exception as exc:
+                log(f"preview failed: {exc!r}")
 
         for win, cell in zip(ordered, cells):
             captured.append(
@@ -222,10 +251,114 @@ def tile_now(settings: Settings | None = None, *,
     if total_windows == 0:
         result.message = "No tilable windows on this monitor."
     elif snapshot_store is not None and captured:
-        snapshot_store.append(Snapshot(time.time(), captured, result.grid))
+        snapshot_store.append(Snapshot(time.time(), captured, result.grid, chain))
         del snapshot_store[:-12]  # keep the last twelve layouts
 
     return result
+
+
+# ------------------------------------------------------------- one-button state
+class PressState:
+    """Per-monitor state for the single button press.
+
+    Rules (the user-visible contract):
+      * count changed          -> fresh grid, orientation resets to "h"
+      * same count, new press  -> flip "h" <-> "v" inside the same area
+      * same count chain       -> one chain id, so a double-click can undo
+                                  every press of the chain at once
+      * same chain             -> the window->cell assignment from the first
+                                  press is pinned, so flipping back returns
+                                  every window to the cell it had before,
+                                  even if the z-order changed meanwhile
+    """
+
+    def __init__(self) -> None:
+        self.orient: dict[int, tuple[int, str]] = {}
+        #: monitor index -> window ranks (hwnds) fixed by the chain's first press
+        self.assignments: dict[int, list[int]] = {}
+        self.chain = 0
+        self._chain_key: tuple | None = None
+
+    def decide(self, counts: dict[int, int]) -> dict[int, str]:
+        """Update the state for this press; return per-monitor orientations."""
+        if not counts:
+            # Nothing tilable anywhere: the chain is over, forget it.
+            self.orient.clear()
+            self.assignments.clear()
+            self._chain_key = None
+            return {}
+        orientations: dict[int, str] = {}
+        for index, count in counts.items():
+            prev = self.orient.get(index)
+            if prev is not None and prev[0] == count and count > 0:
+                orientation = "v" if prev[1] == "h" else "h"
+            else:
+                orientation = "h"
+                self.assignments.pop(index, None)  # re-partitioned: fresh seats
+            self.orient[index] = (count, orientation)
+            orientations[index] = orientation
+        key = tuple(sorted(counts.items()))
+        if key != self._chain_key:
+            self.chain += 1
+            self._chain_key = key
+        return orientations
+
+    def reset(self) -> None:
+        """Forget the chain: the next press tiles fresh at "h"."""
+        self.orient.clear()
+        self.assignments.clear()
+        self._chain_key = None
+
+
+def _apply_priority(ordered: list, priority: list[int]) -> list:
+    """Reorder *ordered* so the hwnds in *priority* keep their seats.
+
+    Unknown windows (none, in a stable chain) land after the pinned ones in
+    their original order; stale priority entries that vanished are ignored.
+    """
+    by_hwnd = {getattr(win, "hwnd", None): win for win in ordered}
+    head = [by_hwnd.pop(h) for h in priority if h in by_hwnd]
+    return head + [win for win in ordered if getattr(win, "hwnd", None) in by_hwnd]
+
+
+def tile_press(settings: Settings | None = None,
+               snapshot_store: "list[Snapshot] | None" = None,
+               state: PressState | None = None, *,
+               preview_cb=None) -> TileResult:
+    """The one-button action: tile, or flip what is already tiled."""
+    settings = (settings or Settings()).normalized()
+    state = state or PressState()
+    monitors = monitor_areas(settings)
+    if not monitors:
+        result = TileResult()
+        result.message = "No monitor found."
+        return result
+    counts = {}
+    for monitor in monitors:
+        n = len(windows_for_monitor(monitor, settings))
+        if n:
+            counts[monitor.index] = n
+    orientations = state.decide(counts)
+    return tile_now(settings, snapshot_store=snapshot_store,
+                    orientations=orientations, chain=state.chain,
+                    preview_cb=preview_cb, assignments=state.assignments)
+
+
+def chain_undo(store: "list[Snapshot]", chain_id: int) -> int:
+    """Undo every press of one button chain back to the free layout."""
+    if chain_id <= 0:
+        return 0
+    popped = [s for s in store if s.chain == chain_id]
+    if not popped:
+        return 0
+    for snapshot in popped:
+        store.remove(snapshot)
+    try:
+        # popped[0] is the oldest: the state before the chain's first press.
+        return popped[0].restore()
+    except Exception as exc:
+        log(f"chain undo failed: {exc!r}")
+        return 0
 
 
 def _shape_of(count: int, area: Cell, opts: GridOptions) -> tuple[int, int]:

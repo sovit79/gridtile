@@ -10,8 +10,11 @@ desktop permanently. GridTile is the middle ground:
 - One click on the floating button (or one hotkey) snaps **exactly the windows
   that are open right now** into a grid that matches their **count**.
   3 windows → 3 equal cells. 4 → 2×2. 5 → 3+2. 7 → 3+2+2. No empty slots.
-- One more press undoes everything, down to which windows were maximized or
-  minimized beforehand.
+- Press it again and the **same grid turns sideways in place**: two windows
+  swap side-by-side ⇄ stacked, four windows keep their exact 2×2 cells and
+  only exchange seats. Open a fifth window, press, and it re-partitions.
+- Double-click (or the undo hotkey) puts everything back, down to which
+  windows were maximized or minimized beforehand.
 
 ```
   before (messy overlap)              after  (5 windows -> 3+2 grid)
@@ -53,12 +56,34 @@ python scripts\autostart.py --remove # takes it back out
 
 | Action | How |
 | --- | --- |
-| **Tile now** | Click the floating button · tray icon left-click · `Win+Ctrl+G` |
-| **Undo** | Tray → *Undo last tile* · `Win+Ctrl+Shift+G` |
-| **Flip layout** (balanced ⇄ uniform) | Double-click the button · tray · `Win+Ctrl+Shift+T` |
+| **Tile / flip orientation** | Click the floating button · tray icon left-click · `Win+Ctrl+G` |
+| **Restore everything (undo whole chain)** | Double-click the button · tray → *Undo last tile* · `Win+Ctrl+Shift+G` |
+| **Flip layout** (balanced ⇄ uniform) | Tray · `Win+Ctrl+Shift+T` |
 | **Change cell order** | Right-click the button · tray → *Cell order* |
 | **Move / hide the button** | Drag it anywhere · tray → *Show floating button* |
 | **Move to another monitor** | Focus a window on that monitor; the button follows |
+
+### The one-button contract
+
+The button is the whole product; the rules are deliberately boring:
+
+| Screen state | Press does |
+| --- | --- |
+| windows overlapping freely | tiles them into the count-shaped grid (`2x2H`) |
+| tiled, same window count | **turns the grid 90° inside the same monitor area** (`2x2H → 2x2V`): 2 windows go side-by-side ⇄ top/bottom, 4 windows keep their exact cells and only swap which window sits in which, 5 windows turn their 3+2 rows into 2+2+1 |
+| window count changed (new window opened/closed) | re-partitions fresh for the new count |
+| tiled, double-click | restores every window of the chain to exactly where it floated before the first press |
+
+The seat assignment from the first press is pinned for the chain, so flipping
+back always returns each window to the cell it had — even if the z-order or
+focus changed in between. The button docks top-right **just left of the
+window minimise button**, on whatever monitor holds the foreground window.
+
+This mirrors what the open-source tiling community settled on — Winland's
+*flip the split direction* (`Win+J`), spacewin's *flip root split axis*,
+Tessera's *arrange columns ↔ rows* (`Win+Alt+O`) and the old
+Win11AutoHotKeyFixes *tile H / tile V* pair — except reached with a single
+visible button instead of hotkey archaeology.
 
 Hotkeys are configurable in `%APPDATA%\GridTile\config.json` (see
 [Settings](#settings)) — `GridTile` will rebind them on next start.
@@ -68,17 +93,52 @@ walks a short list of alternates, binds the first free one, and tells you in a
 toast which key took effect. `Win+Ctrl+Shift+T` is a frequent casualty because
 Windows and various vendors reserve `Win+Ctrl+Shift+*` sets.
 
+### Install (Windows, no Python needed)
+
+Grab **GridTile Setup x.y.z.exe** from the GitHub Releases page (or the store).
+Per-user install (no admin), optional *Start with Windows*, and a clean
+uninstall. Builds are produced by `scripts\build_exe.py` (PyInstaller) +
+`installer\gridtile.iss` (Inno Setup); the store package is produced by
+`scripts\build_msix.ps1` — see [STORE.md](STORE.md).
+
 ### Verify it on your machine
 
 ```powershell
-python tests\test_layout.py      # geometry only, no windows touched
-python scripts\selfcheck.py      # opens 3 Notepad windows, tiles, checks, undoes
+python scripts\test.py           # 52 assertions, no windows touched
+python scripts\status.py         # is the resident app healthy right now?
+python scripts\selfcheck.py 4    # tile 4 real windows, verify, undo
+python scripts\flipcheck.py 2    # press/flip/flip-back/chain-undo on live windows
+python scripts\clicktest.py 4    # the same, driven by real messages to the button window
+python scripts\overlays.py       # flash the ghost grid and toast, capture them
 ```
 
-`selfcheck.py` asserts that every window lands exactly on its planned cell,
-that no two tiled windows overlap, that undo restores the original rectangles,
-and that the resident process really created its button window. It writes a
-screenshot into `%APPDATA%\GridTile\` so you can look at the result.
+`scripts\test.py` runs the suite without needing pytest installed; the same
+files also work under `pytest -q`.
+
+`status.py` enumerates the windows each component is supposed to own (button,
+hotkey sink, tray), prints the effective settings and the tail of
+`%APPDATA%\GridTile\gridtile.log`, and exits non-zero if anything is missing.
+Useful because the app has no console of its own.
+
+`flipcheck.py` walks the one-button contract against real windows and real
+Win32 moves: press (h grid) → press (v flip, same area, seats transposed) →
+press (exact h again) → chain undo (original free rects). `clicktest.py`
+repeats it but drives the actual `GridTileButton` window with posted mouse
+messages, so it covers the full UI-thread → worker → engine path, including
+the double-click restore. Screenshots of every stage land in
+`%APPDATA%\GridTile`.
+
+`selfcheck.py` spawns `scripts\testhost.py` as a separate process so the tiler's
+own-process filter cannot mistake the test windows for GridTile's UI. It then
+asserts that every window lands exactly on its planned cell, that no two tiled
+windows overlap, that undo restores the original rectangles, and that the
+resident process really created its button window. It writes a screenshot into
+the `%APPDATA%\GridTile` folder so you can look at the result.
+
+`overlays.py` is the visual check: it draws the ghost grid and the toast pill
+through the same layered-window path the app uses, samples the screen pixels
+where they should have appeared, and saves crops you can open. Layered windows
+fail silently, which is exactly the bug class this catches.
 
 ### What "grid sized to the count" means
 
@@ -172,6 +232,13 @@ A few deliberate choices:
 - **Exact undo.** Before every tile the previous rect plus the maximized and
   minimized flags of each touched window are recorded, so undo restores the
   original state rather than an approximation.
+- **Never blocked by a hung app.** Every move uses `SWP_ASYNCWINDOWPOS`, so a
+  frozen application cannot freeze the tiling job — `SetWindowPos` without it
+  is a synchronous cross-thread message, which is exactly how tiling tools
+  used to hang.
+- **Pinned seats.** A press chain remembers the first press' window→cell
+  assignment, so h→v→h returns each window to its original cell regardless of
+  z-order churn between presses.
 
 ## Comparison with the usual options
 
@@ -194,15 +261,38 @@ A few deliberate choices:
   class name to `BLACKLIST_CLASSES` in `gridtile/winutil.py`, then restart.
 - **Button in the way** — drag it, or set `button_corner`, or turn it off and
   use the hotkey.
+- **Button or preview invisible** — everything GridTile draws goes through
+  `UpdateLayeredWindow`, which fails silently and leaves the window blank
+  rather than wrong-looking. `python scripts\probe.py` isolates that path and
+  reports the Win32 error code.
 - **Log file** — `%APPDATA%\GridTile\gridtile.log`.
 
 ## Development
 
 ```powershell
 pip install -e ".[dev]"
-python tests\test_layout.py     # 21 layout assertions, no display needed
-pytest -q
+python scripts\test.py        # 52 assertions, no display needed (pytest works too)
+python scripts\lint.py        # syntax warnings + unused imports, no dependencies
+python scripts\shapes.py      # what grid each window count produces
+python scripts\status.py      # inspect a running instance
+python scripts\selfcheck.py 4 # end-to-end: tile, verify, undo
+python scripts\flipcheck.py 4 # one-button press chain, live windows
+python scripts\clicktest.py 4 # the same through the real button window
+python scripts\overlays.py    # ghost grid and toast, with screenshots
+python scripts\findbtn.py     # physical monitor layout and where the button landed
+python scripts\build_exe.py   # PyInstaller onedir -> dist\GridTile\GridTile.exe
 ```
+
+Two conventions worth knowing before changing geometry:
+
+* A **rect** is `(left, top, right, bottom)` as Win32 reports it; a **cell** is
+  `(x, y, width, height)` as `MoveWindow` wants it. `winutil.as_cell` and
+  `as_bounds` convert between them, and snapshots store cells. Passing a rect
+  where a cell is expected reads the right edge as a width, which is how undo
+  once managed to shrink every window.
+* Coordinates are **physical pixels** under per-monitor-v2 awareness, so the
+  virtual desktop origin can be negative. Anything that indexes a full-desktop
+  screenshot has to subtract it.
 
 ## License
 

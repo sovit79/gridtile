@@ -201,10 +201,14 @@ def _declare() -> None:
     u.SetForegroundWindow.argtypes = [HWND_T]
     u.GetForegroundWindow.restype = HWND_T
 
+    # Careful with the order here: UpdateLayeredWindow takes the BLENDFUNCTION
+    # pointer *before* dwFlags. Swapping them hands GDI a small integer where it
+    # expects a pointer, which fails with ERROR_INVALID_USER_BUFFER (998) and
+    # leaves every layered window we own blank.
     u.UpdateLayeredWindow.argtypes = [
         HWND_T, ctypes.c_void_p, ctypes.POINTER(POINTL), ctypes.POINTER(SIZE),
-        ctypes.c_void_p, ctypes.POINTER(POINTL), wintypes.DWORD, wintypes.DWORD,
-        ctypes.POINTER(BLENDFUNCTION),
+        ctypes.c_void_p, ctypes.POINTER(POINTL), wintypes.DWORD,
+        ctypes.POINTER(BLENDFUNCTION), wintypes.DWORD,
     ]
     u.UpdateLayeredWindow.restype = wintypes.BOOL
 
@@ -432,8 +436,6 @@ def dpi_scale() -> float:
 # ------------------------------------------------------- layered window paint
 def blit_image(hwnd, image, x: int, y: int) -> bool:
     """Push an RGBA PIL image onto a layered window at physical coordinates."""
-    from PIL import Image
-
     if image.mode != "RGBA":
         image = image.convert("RGBA")
     width, height = image.size
@@ -467,7 +469,7 @@ def blit_image(hwnd, image, x: int, y: int) -> bool:
         blend = BLENDFUNCTION(AC_SRC_OVER, 0, 255, AC_SRC_ALPHA)
         ok = user32.UpdateLayeredWindow(
             h(hwnd), screen_dc, ctypes.byref(destination), ctypes.byref(size),
-            mem_dc, ctypes.byref(source), 0, ULW_ALPHA, ctypes.byref(blend),
+            mem_dc, ctypes.byref(source), 0, ctypes.byref(blend), ULW_ALPHA,
         )
     except Exception:
         ok = 0

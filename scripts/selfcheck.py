@@ -1,4 +1,4 @@
-"""End-to-end check against the live desktop.
+r"""End-to-end check against the live desktop.
 
 Starts scripts\\testhost.py, which creates throwaway top-level windows in its own
 process, asks the engine to tile them, then asserts each one landed exactly on
@@ -179,8 +179,28 @@ def size_note(cells) -> str:
     return f"cell widths {widths}, heights {heights}"
 
 
+def parse_count(argv: list[str]) -> int:
+    """Accept `selfcheck.py 4` and `selfcheck.py --windows 4` alike."""
+    for index, arg in enumerate(argv):
+        if arg in ("--windows", "-n"):
+            if index + 1 < len(argv):
+                try:
+                    return max(1, min(12, int(argv[index + 1])))
+                except ValueError:
+                    pass
+        if arg.startswith("--windows="):
+            try:
+                return max(1, min(12, int(arg.split("=", 1)[1])))
+            except ValueError:
+                pass
+    for arg in argv:
+        if arg.isdigit():
+            return max(1, min(12, int(arg)))
+    return 3
+
+
 def main() -> int:
-    count = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    count = parse_count(sys.argv[1:])
     w.enable_dpi_awareness()
     settings = load_settings().normalized()
     failures: list[str] = []
