@@ -27,6 +27,34 @@ TRACKMOUSEEVENT = type("TRACKMOUSEEVENT", (ctypes.Structure,), {"_fields_": [
     ("hwndTrack", wintypes.HWND), ("dwHoverTime", wintypes.DWORD)]})
 TME_LEAVE = 0x00000002
 
+SWP_NOSIZE = 0x0001
+SWP_NOMOVE = 0x0002
+SWP_NOACTIVATE = 0x0010
+SWP_ASYNCWINDOWPOS = 0x4000
+
+# Win32 event ids we mirror in z-order (window-level object events).
+EVENT_SYSTEM_FOREGROUND = 0x0003
+EVENT_OBJECT_SHOW = 0x8002
+EVENT_OBJECT_HIDE = 0x8003
+EVENT_OBJECT_REORDER = 0x8004
+EVENT_OBJECT_FOCUS = 0x8005
+EVENT_OBJECT_LOCATIONCHANGE = 0x8007
+
+WINEVENTPROC = ctypes.WINFUNCTYPE(
+    None, ctypes.c_void_p, wintypes.DWORD, wintypes.HWND, wintypes.DWORD,
+    wintypes.DWORD, wintypes.DWORD, wintypes.DWORD)
+
+user32 = api.user32
+user32.SetWinEventHook.restype = ctypes.c_void_p
+user32.SetWinEventHook.argtypes = [
+    wintypes.DWORD, wintypes.DWORD, ctypes.c_void_p, WINEVENTPROC,
+    wintypes.DWORD, wintypes.DWORD, wintypes.DWORD]
+user32.UnhookWinEvent.argtypes = [ctypes.c_void_p]
+user32.SetWindowPos.restype = wintypes.BOOL
+user32.SetWindowPos.argtypes = [
+    wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+    ctypes.c_int, wintypes.UINT]
+
 
 class _Button:
     """One layered caption button bound to a target window."""
@@ -45,13 +73,28 @@ class _Button:
         self.pending_up = False
 
     def create(self) -> bool:
+        # NOT topmost: the host stacks it directly above its target window,
+        # so anything raised over the window also covers the button.
         self.hwnd = api.create_layered_window(
-            WINBTN_CLASS, "GridTile", click_through=False)
+            WINBTN_CLASS, "GridTile", click_through=False, topmost=False)
         if not self.hwnd:
             return False
-        api.set_position(self.hwnd, *self.slot, topmost=True)
+        x, y, w, h = self.slot
+        user32.SetWindowPos(wintypes.HWND(self.hwnd),
+                            wintypes.HWND(self.target),
+                            x, y, w, h,
+                            SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS)
         self.paint()
         return True
+
+    def restack(self) -> None:
+        """Sit directly above the target window in z-order."""
+        if self.hwnd and api.user32.IsWindow(wintypes.HWND(self.target)):
+            x, y, w, h = self.slot
+            user32.SetWindowPos(wintypes.HWND(self.hwnd),
+                                wintypes.HWND(self.target),
+                                x, y, w, h,
+                                SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS)
 
     def destroy(self) -> None:
         if self.hwnd:
@@ -62,7 +105,7 @@ class _Button:
         if slot == self.slot or not self.hwnd:
             return
         self.slot = slot
-        api.set_position(self.hwnd, *slot, topmost=True)
+        self.restack()
         self.paint()
 
     def paint(self) -> None:
@@ -134,10 +177,41 @@ class WindowButtonHost:
         self.theme = theme or CaptionTheme()
         self.buttons: dict[int, _Button] = {}
         self._proc = None
-        self._blacklist = {
-            "notepad.exe", "applicationframeworkwindow",  # never, just in case
-        }
+        self._evt = None
+        self._hooks: list[int] = []
         self.enabled = True
+
+    # --------------------------------------------------------- z-order hooks
+    def _install_hooks(self) -> None:
+        if self._hooks:
+            return
+        self._evt = WINEVENTPROC(self._on_win_event)
+        flags = 0x0 | 0x2  # OUTOFCONTEXT | SKIPOWNPROCESS
+        for lo, hi in ((EVENT_SYSTEM_FOREGROUND, EVENT_SYSTEM_FOREGROUND),
+                       (EVENT_OBJECT_SHOW, EVENT_OBJECT_LOCATIONCHANGE)):
+            handle = user32.SetWinEventHook(lo, hi, None, self._evt, 0, 0, flags)
+            if handle:
+                self._hooks.append(handle)
+
+    def _remove_hooks(self) -> None:
+        for handle in self._hooks:
+            user32.UnhookWinEvent(handle)
+        self._hooks.clear()
+
+    def _on_win_event(self, _hook, event, hwnd, _obj, _child, _thread, _time):
+        # Runs on this (UI) thread between messages. Keep it cheap.
+        try:
+            target = int(hwnd or 0)
+            if event == EVENT_OBJECT_LOCATIONCHANGE:
+                btn = self.buttons.get(target)
+                if btn:
+                    btn.restack()
+            elif event in (EVENT_SYSTEM_FOREGROUND, EVENT_OBJECT_REORDER,
+                           EVENT_OBJECT_SHOW, EVENT_OBJECT_FOCUS):
+                for btn in self.buttons.values():
+                    btn.restack()
+        except Exception:
+            pass
 
     def _ensure_class(self) -> None:
         if self._proc is None:
@@ -159,6 +233,7 @@ class WindowButtonHost:
             self.clear()
             return
         self._ensure_class()
+        self._install_hooks()
         wanted: dict[int, tuple] = {}
         for win in windows[:MAX_BUTTONS]:
             if win.minimized or win.width < 200 or win.height < 120:
@@ -192,6 +267,7 @@ class WindowButtonHost:
                     btn.paint()
 
     def clear(self) -> None:
+        self._remove_hooks()
         for btn in self.buttons.values():
             btn.destroy()
         self.buttons.clear()

@@ -11,6 +11,7 @@ same seats). Count defaults to 4; try 10 for the multi-column case.
 from __future__ import annotations
 
 import ctypes
+from ctypes import wintypes
 import os
 import sys
 import time
@@ -47,6 +48,18 @@ def click(hwnd: int) -> None:
     user32.PostMessageW(hwnd, WM_LBUTTONDOWN, 0, (12 << 16) | 20)
     time.sleep(0.05)
     user32.PostMessageW(hwnd, WM_LBUTTONUP, 1, (12 << 16) | 20)
+
+
+def z_above(a: int, b: int) -> bool:
+    """True when window a is stacked above window b."""
+    user32.GetWindow.restype = ctypes.c_void_p
+    user32.GetWindow.argtypes = [wintypes.HWND, ctypes.c_uint]
+    h = user32.GetWindow(wintypes.HWND(a), 2)  # GW_HWNDPREV
+    while h:
+        if int(h) == b:
+            return True
+        h = user32.GetWindow(wintypes.HWND(int(h)), 2)
+    return False
 
 
 def main() -> int:
@@ -146,6 +159,27 @@ def main() -> int:
             else:
                 print("  seats identical to click 1")
         shot("winbtn-3")
+
+        print("Z-ORDER: covering window must sit over the caption button")
+        # raise ours[1] exactly over ours[0]'s caption; its button must lose
+        g = ctypes.windll.user32
+        r0 = original[ours[0]]
+        # cells are rects here: (l,t,r,b) -> move ours[1] onto ours[0]
+        for h in ours[1:2]:
+            user32.SetWindowPos(wintypes.HWND(h), wintypes.HWND(0),  # HWND_TOP
+                                r0[0], r0[1], r0[2] - r0[0], r0[3] - r0[1],
+                                0x0010 | 0x4000)
+        time.sleep(0.9)
+        covering = ours[1]
+        btn_now = btn if btn in button_rects() else 0
+        if not btn_now:
+            print("  (button for ours[0] not found post-move; skipping assert)")
+        else:
+            above = z_above(btn_now, covering)
+            print(f"  button above the covering window: {above} "
+                  "(must be False - it belongs behind it)")
+            if above:
+                failures.append("caption button still floats topmost")
     report(failures)
     return 1 if failures else 0
 
