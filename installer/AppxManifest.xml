@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="GridTile.WindowsTiler"
+            Publisher="CN=GridTile"
+            Version="1.2.0.0"
+            ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>GridTile - one-button window grid</DisplayName>
+    <PublisherDisplayName>sovit79</PublisherDisplayName>
+    <Logo>images/storelogo.png</Logo>
+    <Description>Tile the windows you already have open into a grid with one button, and flip the grid between horizontal and vertical in place.</Description>
+  </Properties>
+  <Resources>
+    <Resource Language="en-US" />
+    <Resource Language="ko-KR" />
+  </Resources>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Applications>
+    <Application Id="GridTile"
+                 Executable="content/GridTile/GridTile.exe"
+                 EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+          DisplayName="GridTile"
+          Description="One-button window grid: tile, flip, restore."
+          Square150x150Logo="images/Square150x150Logo.png"
+          Square44x44Logo="images/Square44x44Logo.png"
+          BackgroundColor="transparent">
+        <uap:DefaultTile Wide310x150Logo="images/Wide310x150Logo.png" Square310x310Logo="images/Square310x310Logo.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
