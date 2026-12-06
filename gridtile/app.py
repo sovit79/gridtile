@@ -80,12 +80,13 @@ class App:
     def run(self) -> int:
         dpi = w.enable_dpi_awareness()
         log(f"starting (dpi mode: {dpi})")
-        if not self.ui.launch(self._make_button):
+        if not self.ui.launch(self._make_button, self._make_winbtn_host):
             log("UI thread did not come up; continuing with hotkeys only")
         self.hotkeys.start()
         self._bind_hotkeys()
         self._worker.start()
         self._start_tray()
+        self._apply_button_modes()
         self._refresh_count()
         log(f"ready; config at {config_path()}")
         self._warm_tips()
@@ -94,6 +95,7 @@ class App:
                 self._quit.wait(0.4)
                 self._maybe_follow_monitor()
                 self._maybe_rebind()
+                self._sync_window_buttons()
         except KeyboardInterrupt:
             pass
         self.shutdown()
@@ -176,6 +178,15 @@ class App:
             scale=scale,
         )
 
+    def _make_winbtn_host(self, scale: float):
+        from .winbuttons import WindowButtonHost
+        return WindowButtonHost(
+            on_click=lambda target: self.submit(self.tile),
+            on_double=lambda target: self.submit(self.undo_chain),
+            on_menu=lambda target: self.submit(self._announce_button_menu),
+            scale=scale,
+        )
+
     def _announce_button_menu(self) -> None:
         """Right-click on the button walks through the tunables by toast."""
         modes = ORDER_MODES
@@ -197,6 +208,7 @@ class App:
             "cycle_corner": self.cycle_corner,
             "toggle_preview": self.toggle_preview,
             "toggle_button": self.toggle_button,
+            "toggle_winbtn": self.toggle_window_buttons,
             "restart": self.restart,
             "quit": self.request_quit,
         }
@@ -306,13 +318,42 @@ class App:
 
     def toggle_button(self) -> bool:
         self.settings.show_floating_button = not self.settings.show_floating_button
-        self.ui.button_visible(self.settings.show_floating_button)
+        self._apply_button_modes()
         self._toast(
             f"floating button {'on' if self.settings.show_floating_button else 'off'}"
         )
         self._sync_tray()
         save_settings(self.settings)
         return self.settings.show_floating_button
+
+    def toggle_window_buttons(self) -> bool:
+        self.settings.window_buttons = not self.settings.window_buttons
+        if not self.settings.window_buttons and self.ui.winbtns:
+            self.ui.post(self.ui.winbtns.clear)
+        self._apply_button_modes()
+        self._toast(
+            f"window buttons "
+            f"{'on - every caption gets one' if self.settings.window_buttons else 'off'}"
+        )
+        self._sync_tray()
+        save_settings(self.settings)
+        return self.settings.window_buttons
+
+    def _apply_button_modes(self) -> None:
+        """The floating master button yields when captions carry buttons."""
+        visible = (self.settings.show_floating_button
+                   and not self.settings.window_buttons)
+        log(f"button modes: floating={visible} "
+            f"(floating_pref={self.settings.show_floating_button} "
+            f"window_buttons={self.settings.window_buttons})")
+        self.ui.button_visible(visible)
+
+    def _sync_window_buttons(self) -> None:
+        """Re-attach caption buttons to the current window set."""
+        if not self.settings.window_buttons or not self.ui.winbtns:
+            return
+        infos = w.list_windows(include_minimized=False)
+        self.ui.post(lambda: self.ui.winbtns.sync(infos))
 
     def restart(self) -> None:
         """Relaunch a fresh process, then let this one die."""
@@ -371,6 +412,7 @@ class App:
             state={
                 "preview": self.settings.show_preview,
                 "button": self.settings.show_floating_button,
+                "winbtn": self.settings.window_buttons,
                 "layout": self.settings.layout_mode,
                 "order": self.settings.order,
                 "corner": self.settings.button_corner,

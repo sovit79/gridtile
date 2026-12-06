@@ -133,7 +133,7 @@ def test_five_rank_mapping_is_transposed():
 
 
 def test_all_counts_both_orientations_partition():
-    for count in range(1, 11):
+    for count in range(1, 13):
         for orientation in ("h", "v"):
             cells = plan_oriented(count, AREA, OPTS, orientation)
             assert len(cells) == count, f"count {count} {orientation}"

@@ -100,6 +100,82 @@ def draw_button(theme: ButtonTheme, state: str, count: int, scale: float) -> Ima
     return image
 
 
+@dataclass(frozen=True)
+class CaptionTheme:
+    """Metrics for the per-window caption button (native Win11 look).
+
+    No plate, no circle: just a thin 4-pane window glyph, like the glyphs
+    Windows itself paints between the caption icons.
+    """
+
+    width: int = 46
+    height: int = 31
+    #: Caption buttons before this one (minimise, maximise, close).
+    buttons_right_of_it: int = 3
+    glyph_light: tuple = (252, 252, 254, 225)   # on dark title bars
+    glyph_dark: tuple = (28, 30, 36, 215)       # on light title bars
+    hover_light: tuple = (255, 255, 255, 34)
+    hover_dark: tuple = (0, 0, 0, 26)
+    press_boost: int = 26
+    stroke: int = 2  # glyph stroke width in logical px at 100%
+
+
+def caption_slot(rect: Cell, scale: float, theme: CaptionTheme | None = None
+                 ) -> Cell:
+    """Where the button sits for a window whose visible bounds are *rect*.
+
+    *rect* is (left, top, right, bottom) physical pixels. The button takes
+    one caption-button slot directly left of the minimise button.
+    """
+    theme = theme or CaptionTheme()
+    bw = max(20, int(round(theme.width * scale)))
+    bh = max(16, int(round(theme.height * scale)))
+    x = rect[2] - bw * (theme.buttons_right_of_it + 1)
+    y = rect[1]
+    # never leave the window itself
+    x = max(x, rect[0] + int(4 * scale))
+    return (int(x), int(y), bw, bh)
+
+
+def draw_caption_button(w: int, h: int, state: str, dark_title: bool,
+                        scale: float,
+                        theme: CaptionTheme | None = None) -> Image.Image:
+    """Flat, native-feeling caption glyph: a window split into four panes."""
+    theme = theme or CaptionTheme()
+    image = Image.new("RGBA", (max(1, w), max(1, h)), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    if state in ("hover", "press"):
+        base = theme.hover_light if dark_title else theme.hover_dark
+        alpha = base[3] + (theme.press_boost if state == "press" else 0)
+        fill = base[:3] + (min(255, alpha),)
+        r = max(3, int(4 * scale))
+        # Windows paints the hover plate inset like the caption buttons.
+        m = int(3 * scale)
+        draw.rounded_rectangle([m, m, w - m - 1, h - m - 1], radius=r, fill=fill)
+
+    glyph = min(int(16 * scale), w - int(10 * scale), h - int(9 * scale))
+    glyph = max(9, glyph)
+    gx0 = (w - glyph) / 2
+    gy0 = (h - glyph) / 2
+    stroke = max(1, int(round(theme.stroke * scale)))
+    colour = theme.glyph_light if dark_title else theme.glyph_dark
+    x1, y1 = gx0, gy0
+    x2, y2 = gx0 + glyph, gy0 + glyph
+    # outer frame
+    draw.rounded_rectangle([x1, y1, x2 - 1, y2 - 1],
+                           radius=max(2, int(2.5 * scale)),
+                           outline=colour, width=stroke)
+    # inner split: one vertical, one horizontal -> four panes
+    mid_x = int((x1 + x2) / 2) - stroke // 2
+    mid_y = int((y1 + y2) / 2) - stroke // 2
+    inset = stroke * 2
+    draw.line([mid_x, y1 + inset, mid_x, y2 - 1 - inset], fill=colour,
+              width=stroke)
+    draw.line([x1 + inset, mid_y, x2 - 1 - inset, mid_y], fill=colour,
+              width=stroke)
+    return image
+
+
 def draw_preview(cells: list[Cell], area: Cell, theme: PreviewTheme,
                  scale: float) -> Image.Image:
     """Ghost outline of the grid that is about to happen, inside *area*."""

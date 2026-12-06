@@ -8,7 +8,6 @@ every other Windows 11 tray app.
 from __future__ import annotations
 
 import ctypes
-import struct
 
 from PIL import Image
 
@@ -42,6 +41,7 @@ ID_PREVIEW = 6
 ID_BUTTON = 7
 ID_RESTART = 8
 ID_QUIT = 9
+ID_WINBTN = 10
 
 CLASS = "GridTileTrayWindow"
 
@@ -98,18 +98,106 @@ def make_icon_image(size: int = 32) -> Image.Image:
 
 
 def icon_from_image(image: Image.Image, size: int) -> int:
-    """Convert a PIL RGBA image into an HICON (0 on failure)."""
-    header = struct.pack("<IiiHHIIiiII", 40, size, size * 2, 2, 32, 0, 0, 0, 0, 0, 0)
-    pixels = image.convert("RGBA").tobytes("raw", "BGRA")
-    # Icons store the XOR image bottom-up. A zeroed AND mask means the alpha
-    # channel is what decides visibility, which is what we want here.
-    stride = ((size + 31) // 32) * 4
-    rows = [pixels[y * size * 4:(y + 1) * size * 4] for y in range(size - 1, -1, -1)]
-    data = header + b"".join(rows) + (b"\x00" * stride) * size
-    buffer = ctypes.create_string_buffer(data, len(data))
-    handle = api.user32.CreateIconFromResourceEx(buffer, len(data), True,
-                                                0x00030000, size, size, 0)
-    return api.as_handle(handle)
+    """Convert a PIL RGBA image into an HICON (0 on failure).
+
+    Uses CreateIconIndirect with a 32-bpp colour DIB and a 1-bpp AND mask
+    derived from the alpha channel. The older CreateIconFromResourceEx
+    shortcut silently returned NULL here (bad biPlanes in the hand-rolled
+    BITMAPINFOHEADER), which is why the tray showed a blank icon.
+    """
+    if image.size != (size, size):
+        resample = getattr(Image, "Resampling", Image)
+        image = image.resize((size, size), resample.LANCZOS)
+    rgba = image.convert("RGBA").tobytes("raw", "BGRA")
+
+    class BITMAPINFOHEADER(ctypes.Structure):
+        _fields_ = [
+            ("biSize", api.wintypes.DWORD), ("biWidth", ctypes.c_long),
+            ("biHeight", ctypes.c_long), ("biPlanes", api.wintypes.WORD),
+            ("biBitCount", api.wintypes.WORD),
+            ("biCompression", api.wintypes.DWORD),
+            ("biSizeImage", api.wintypes.DWORD),
+            ("biXPelsPerMeter", ctypes.c_long),
+            ("biYPelsPerMeter", ctypes.c_long),
+            ("biClrUsed", api.wintypes.DWORD),
+            ("biClrImportant", api.wintypes.DWORD),
+        ]
+
+    class ICONINFO(ctypes.Structure):
+        _fields_ = [
+            ("fIcon", api.wintypes.BOOL),
+            ("xHotspot", api.wintypes.DWORD),
+            ("yHotspot", api.wintypes.DWORD),
+            ("hbmMask", api.wintypes.HBITMAP),
+            ("hbmColor", api.wintypes.HBITMAP),
+        ]
+
+    user32 = api.user32
+    gdi32 = ctypes.windll.gdi32
+    gdi32.CreateDIBSection.argtypes = [
+        ctypes.c_void_p, ctypes.POINTER(BITMAPINFOHEADER),
+        api.wintypes.UINT, ctypes.POINTER(ctypes.c_void_p),
+        ctypes.c_void_p, api.wintypes.UINT,
+    ]
+    gdi32.CreateDIBSection.restype = api.wintypes.HBITMAP
+    gdi32.CreateBitmap.argtypes = [ctypes.c_int, ctypes.c_int,
+                                   api.wintypes.UINT, api.wintypes.UINT,
+                                   ctypes.c_void_p]
+    gdi32.CreateBitmap.restype = api.wintypes.HBITMAP
+    gdi32.DeleteObject.argtypes = [ctypes.c_void_p]
+    user32.CreateIconIndirect.argtypes = [ctypes.POINTER(ICONINFO)]
+    user32.CreateIconIndirect.restype = ctypes.c_void_p
+
+    hdc = user32.GetDC(None)
+    try:
+        # Top-down 32-bpp colour DIB: BGRA bytes straight from PIL.
+        header = BITMAPINFOHEADER()
+        header.biSize = ctypes.sizeof(header)
+        header.biWidth = size
+        header.biHeight = -size          # top-down
+        header.biPlanes = 1
+        header.biBitCount = 32
+        pixels = ctypes.c_void_p()
+        hbm_color = gdi32.CreateDIBSection(hdc, ctypes.byref(header), 0,
+                                           ctypes.byref(pixels), None, 0)
+        if not hbm_color or not pixels:
+            return 0
+        row_bytes = size * 4
+        src = rgba
+        base = pixels.value
+        if not base:
+            gdi32.DeleteObject(hbm_color)
+            return 0
+        for row in range(size):
+            ctypes.memmove(base + row * row_bytes,
+                           src[row * row_bytes:(row + 1) * row_bytes],
+                           row_bytes)
+
+        # AND mask, bottom-up like CreateBitmap wants it: a bit is set only
+        # where the source pixel is fully transparent.
+        stride = ((size + 31) // 32) * 4
+        mask = bytearray(stride * size)
+        for y in range(size):                 # mask row 0 = bottom row
+            source_row = size - 1 - y
+            for x in range(size):
+                alpha = src[(source_row * size + x) * 4 + 3]
+                if alpha == 0:
+                    mask[y * stride + (x >> 3)] |= 0x80 >> (x & 7)
+        hbm_mask = gdi32.CreateBitmap(size, size, 1, 1,
+                                      ctypes.cast(ctypes.create_string_buffer(
+                                          bytes(mask), len(mask)),
+                                          ctypes.c_void_p))
+        if not hbm_mask:
+            gdi32.DeleteObject(hbm_color)
+            return 0
+
+        info = ICONINFO(1, 0, 0, hbm_mask, hbm_color)
+        handle = user32.CreateIconIndirect(ctypes.byref(info))
+        gdi32.DeleteObject(hbm_mask)
+        gdi32.DeleteObject(hbm_color)
+        return api.as_handle(handle) or 0
+    finally:
+        user32.ReleaseDC(None, hdc)
 
 
 class TrayIcon(api.MessageThread):
@@ -121,7 +209,8 @@ class TrayIcon(api.MessageThread):
         self.tooltip = tooltip
         self.icon = 0
         self.added = False
-        self.state = {"preview": True, "button": True, "layout": "balanced",
+        self.state = {"preview": True, "button": True, "winbtn": True,
+                      "layout": "balanced",
                       "order": "zorder", "corner": "top-right"}
         self._proc = None
 
@@ -231,6 +320,8 @@ class TrayIcon(api.MessageThread):
         item(f"Cell order: {self.state['order']}  (click to switch)", ID_ORDER)
         item(f"Button corner: {self.state['corner']}  (click to move)", ID_CORNER)
         item("Ghost grid preview", ID_PREVIEW, checked=bool(self.state["preview"]))
+        item("Buttons on every window", ID_WINBTN,
+             checked=bool(self.state.get("winbtn", True)))
         item("Floating button", ID_BUTTON, checked=bool(self.state["button"]))
         divider()
         item("Restart GridTile", ID_RESTART)
@@ -257,6 +348,7 @@ class TrayIcon(api.MessageThread):
             ID_CORNER: "cycle_corner",
             ID_PREVIEW: "toggle_preview",
             ID_BUTTON: "toggle_button",
+            ID_WINBTN: "toggle_winbtn",
             ID_RESTART: "restart",
             ID_QUIT: "quit",
         }.get(int(choice))

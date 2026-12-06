@@ -46,6 +46,10 @@ class Settings:
     tile_hotkey: str = "win+ctrl+g"
     undo_hotkey: str = "win+ctrl+shift+g"
     cycle_hotkey: str = "win+ctrl+shift+t"
+    #: A grid glyph attached to every window's caption, left of minimise.
+    #: When on, the single floating button hides itself so there is no
+    #: duplicate on the foreground window.
+    window_buttons: bool = True
     show_floating_button: bool = True
     #: "top-right", "top-left", "bottom-right"
     button_corner: str = "top-right"

@@ -293,16 +293,20 @@ class OverlayHost:
 
 
 class UiThread(api.MessageThread):
-    """Owns the button and overlays; runs their Win32 calls on itself."""
+    """Owns the floating button, the overlays and the caption buttons."""
 
     def __init__(self) -> None:
         super().__init__("GridTileUI")
         self.button: FloatingButton | None = None
         self.overlays: OverlayHost | None = None
+        self.winbtns = None
         self._factory = None
+        self._winbtn_factory = None
 
-    def launch(self, button_factory, timeout: float = 5.0) -> bool:
+    def launch(self, button_factory, winbtn_factory=None,
+               timeout: float = 5.0) -> bool:
         self._factory = button_factory
+        self._winbtn_factory = winbtn_factory
         return self.start(timeout)
 
     # ---------------------------------------------------- MessageThread hooks
@@ -320,9 +324,17 @@ class UiThread(api.MessageThread):
             api.register_class("GridTileUIHost", self._host_message)
             self.hwnd = api.create_window("GridTileUIHost", "GridTile UI",
                                          style=0, message_only=True)
+        if self._winbtn_factory:
+            try:
+                self.winbtns = self._winbtn_factory(scale)
+            except Exception as exc:
+                log(f"caption buttons unavailable: {exc!r}")
+                self.winbtns = None
         return bool(self.hwnd)
 
     def on_stop(self) -> None:
+        if self.winbtns:
+            self.winbtns.clear()
         if self.button:
             self.button.destroy()
         if self.overlays:
