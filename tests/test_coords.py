@@ -102,7 +102,7 @@ def test_tile_now_records_cells_not_bounds():
     )
 
     engine.windows_for_monitor = lambda _m, _s: [fake]
-    engine.monitor_areas = lambda _s: [monitor]
+    engine.monitor_areas = lambda _s, _h=0: [monitor]
     w.set_window_rect = lambda hwnd, x, y, cw, ch, **k: captured.append((x, y, cw, ch)) or True
     w.user32.IsWindow = lambda _h: True
     w.is_maximized = lambda _h: False

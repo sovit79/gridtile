@@ -71,6 +71,33 @@ def main() -> int:
     print(f"caption buttons already on screen: {pre}")
 
     print(f"\nstarting host with {count} windows...")
+    # deterministic engine behaviour for this test (the resident app reloads
+    # the config file on every press)
+    cfg = load_settings()
+    cfg.animate = False
+    cfg.show_preview = False
+    cfg.include_minimized = True
+    from gridtile.config import save_settings
+    save_settings(cfg)
+    # the app caches Settings at startup; restart it so the test's config
+    # (animate off, preview off) is actually in force
+    import os, subprocess, psutil
+    me = os.getpid()
+    for pr in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            nm = (pr.info["name"] or "").lower()
+            cl = pr.info["cmdline"] or []
+            if pr.pid == me:
+                continue
+            if nm == "gridtile.exe" or (
+                    cl and cl[-1].lower() == "gridtile" and "-m" in cl):
+                pr.kill()
+        except Exception:
+            pass
+    time.sleep(1.1)
+    subprocess.Popen([sys.executable, "-u", "-m", "gridtile"],
+                     cwd=ROOT, creationflags=0x00000010)
+    time.sleep(4.5)
     host = TestHost(count)
     host.__enter__()
     with host:
@@ -131,6 +158,8 @@ def main() -> int:
             failures.append("click 1 moved nothing")
         if overlapping([a1[h] for h in ours]):
             failures.append("click 1 left overlaps")
+            for h in ours:
+                print("   a1", h, a1[h])
         shot("winbtn-1")
 
         print("CLICK 2 (flip v)")

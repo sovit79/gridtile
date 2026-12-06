@@ -92,10 +92,24 @@ class Snapshot:
 
 
 # ---------------------------------------------------------------- collection
-def monitor_areas(settings: Settings) -> list[w.MonitorInfo]:
+def monitor_areas(settings: Settings,
+                  source_hwnd: int = 0) -> list[w.MonitorInfo]:
+    """Monitors a press may act on.
+
+    A click carries its source window: the press then affects only the
+    monitor that window sits on, which is what clicking a caption button
+    on one screen should do. Hotkeys and the floating/tray button carry
+    no source and follow monitor_scope (current foreground screen, or
+    every screen when set to all).
+    """
     monitors = w.list_monitors(refresh=True)
     if not monitors:
         return []
+    if source_hwnd:
+        try:
+            return [w.monitor_for_window(source_hwnd)]
+        except Exception:
+            pass
     if settings.monitor_scope == "all":
         return monitors
     return [w.foreground_monitor()]
@@ -167,7 +181,8 @@ def tile_now(settings: Settings | None = None, *,
              orientations: "dict[int, str] | None" = None,
              chain: int = 0,
              preview_cb=None,
-             assignments: "dict[int, list[int]] | None" = None) -> TileResult:
+             assignments: "dict[int, list[int]] | None" = None,
+             source_hwnd: int = 0) -> TileResult:
     """Arrange the currently open windows into a grid sized to their count.
 
     *orientations* maps monitor index to "h"/"v"; anything missing plans
@@ -179,7 +194,7 @@ def tile_now(settings: Settings | None = None, *,
     settings = (settings or Settings()).normalized()
     opts = settings.grid_options()
     result = TileResult()
-    monitors = monitor_areas(settings)
+    monitors = monitor_areas(settings, source_hwnd)
     if not monitors:
         result.message = "No monitor found."
         return result
@@ -208,12 +223,24 @@ def tile_now(settings: Settings | None = None, *,
                 ordered = _apply_priority(ordered, pinned)
             assignments[monitor.index] = [win.hwnd for win in ordered]
 
+        # Windows refuse to shrink under their min-track size; pick a grid
+        # whose cells can actually hold them (no off-screen overflow).
+        min_w = min_h = 0
+        try:
+            tracks = [w.min_track(win.hwnd) for win in ordered[:12]]
+            min_w = max((t[0] for t in tracks), default=0)
+            min_h = max((t[1] for t in tracks), default=0)
+        except Exception:
+            pass
+        import dataclasses
+        opts2 = dataclasses.replace(opts, min_cell_width=min_w,
+                                    min_cell_height=min_h) if (min_w or min_h) else opts
         orientation = (orientations or {}).get(monitor.index, "h")
-        cells = plan_oriented(len(ordered), area, opts, orientation)
+        cells = plan_oriented(len(ordered), area, opts2, orientation)
         if len(cells) != len(ordered):
             cells = cells[: len(ordered)]
 
-        rows, cols = _shape_of(len(ordered), area, opts)
+        rows, cols = _shape_of(len(ordered), area, opts2)
         if orientation == "v":
             rows, cols = cols, rows
         shape_labels.append(f"{rows}x{cols}" + ("V" if orientation == "v" else "H"))
@@ -231,6 +258,7 @@ def tile_now(settings: Settings | None = None, *,
                             win.maximized)
             )
             try:
+                cell = _clamp_to_monitor(win.hwnd, cell, area, settings)
                 if settings.animate and not win.minimized:
                     _animate(win.hwnd, w.as_cell(win.rect), cell,
                              settings.animation_steps)
@@ -324,11 +352,15 @@ def _apply_priority(ordered: list, priority: list[int]) -> list:
 def tile_press(settings: Settings | None = None,
                snapshot_store: "list[Snapshot] | None" = None,
                state: PressState | None = None, *,
-               preview_cb=None) -> TileResult:
-    """The one-button action: tile, or flip what is already tiled."""
+               preview_cb=None, source_hwnd: int = 0) -> TileResult:
+    """The one-button action: tile, or flip what is already tiled.
+
+    *source_hwnd* is the window whose caption button was clicked; the press
+    then stays on that window's monitor only.
+    """
     settings = (settings or Settings()).normalized()
     state = state or PressState()
-    monitors = monitor_areas(settings)
+    monitors = monitor_areas(settings, source_hwnd)
     if not monitors:
         result = TileResult()
         result.message = "No monitor found."
@@ -341,7 +373,8 @@ def tile_press(settings: Settings | None = None,
     orientations = state.decide(counts)
     return tile_now(settings, snapshot_store=snapshot_store,
                     orientations=orientations, chain=state.chain,
-                    preview_cb=preview_cb, assignments=state.assignments)
+                    preview_cb=preview_cb, assignments=state.assignments,
+                    source_hwnd=source_hwnd)
 
 
 def chain_undo(store: "list[Snapshot]", chain_id: int) -> int:
@@ -361,6 +394,24 @@ def chain_undo(store: "list[Snapshot]", chain_id: int) -> int:
         return 0
 
 
+def _clamp_to_monitor(hwnd: int, cell: Cell, area: Cell,
+                      settings: Settings) -> Cell:
+    """Never leave a window hanging off the right/left edge.
+
+    Apps clamp their own size to a minimum; when a cell is smaller than
+    that, SetWindowPos grows the window past the cell. Pull the x back so
+    the grown window still ends inside the monitor.
+    """
+    x, y, wd, ht = cell
+    min_w, _min_h = w.min_track(hwnd)
+    if not min_w:
+        return cell
+    right = area[0] + area[2]
+    if wd < min_w:
+        x = max(area[0], right - min_w)
+    return (x, y, wd, ht)
+
+
 def _shape_of(count: int, area: Cell, opts: GridOptions) -> tuple[int, int]:
     from .layout import grid_shape
 
@@ -370,6 +421,8 @@ def _shape_of(count: int, area: Cell, opts: GridOptions) -> tuple[int, int]:
         max(1, area[3] - 2 * opts.margin),
         opts.target_aspect,
         opts.mode,
+        opts.min_cell_width,
+        opts.min_cell_height,
     )
 
 

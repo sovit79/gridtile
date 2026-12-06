@@ -1,0 +1,32 @@
+test_caption.py: 5 test(s)
+  ok   as_cell width is a delta
+  ok   as_cell height is a delta
+  ok   as_cell keeps the origin
+  ok   round trip (0, 0, 640, 480)
+  ok   round trip (1920, -15, 2560, 1017)
+  ok   round trip (-8, -8, 8, 8)
+  ok   restore called once
+  ok   restore passes the cell unchanged
+  ok   engine moved the window
+  ok   snapshot taken
+  ok   snapshot stores width as delta
+  ok   snapshot stores height as delta
+  ok   snapshot origin preserved
+test_coords.py: 4 test(s)
+test_layout.py: 27 test(s)
+test_orient.py: 10 test(s)
+  FAIL test_source_hwnd_scopes_press_to_its_monitor
+test_press.py: 13 test(s)
+
+58 passed, 1 failed
+
+--- test_press.py::test_source_hwnd_scopes_press_to_its_monitor ---
+Traceback (most recent call last):
+  File "C:\Users\sovit\Downloads\gridtile\scripts\test.py", line 62, in main
+    func()
+    ~~~~^^
+  File "C:\Users\sovit\Downloads\gridtile\tests\test_press.py", line 142, in test_source_hwnd_scopes_press_to_its_monitor
+    settings = Settings(monitor_scope="all")
+               ^^^^^^^^
+NameError: name 'Settings' is not defined
+

@@ -80,19 +80,24 @@ class _Button:
         if not self.hwnd:
             return False
         x, y, w, h = self.slot
-        user32.SetWindowPos(wintypes.HWND(self.hwnd),
-                            wintypes.HWND(self.target),
+        user32.SetWindowPos(wintypes.HWND(self.hwnd), None,
                             x, y, w, h,
                             SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS)
         self.paint()
         return True
 
     def restack(self) -> None:
-        """Sit directly above the target window in z-order."""
+        """Raise inside the normal z band (never TOPMOST).
+
+        Inserting the layered button directly above the target produced
+        windows DWM never painted. HWND-TOP raising keeps it visible; the
+        WinEvents and poll re-raise it after any z change, and anything
+        the user raises later still covers it (no always-on-top).
+        """
         if self.hwnd and api.user32.IsWindow(wintypes.HWND(self.target)):
             x, y, w, h = self.slot
             user32.SetWindowPos(wintypes.HWND(self.hwnd),
-                                wintypes.HWND(self.target),
+                                None,
                                 x, y, w, h,
                                 SWP_NOACTIVATE | SWP_ASYNCWINDOWPOS)
 
@@ -102,10 +107,15 @@ class _Button:
             self.hwnd = 0
 
     def move(self, slot) -> None:
-        if slot == self.slot or not self.hwnd:
+        if not self.hwnd:
             return
-        self.slot = slot
-        self.restack()
+        if slot != self.slot:
+            self.slot = slot
+            self.restack()
+        # Re-blit every sync even when the slot is unchanged: the first
+        # UpdateLayeredWindow right after creation can be dropped silently,
+        # and a caption that never paints would stay invisible forever.
+        # (46x31 DIB per button per 0.4 s tick is free.)
         self.paint()
 
     def paint(self) -> None:
@@ -114,11 +124,18 @@ class _Button:
         _x, _y, wpx, hpx = self.slot
         image = draw_caption_button(wpx, hpx, self.state, self.dark,
                                     self.host.scale, self.host.theme)
-        api.blit_image(self.hwnd, image, self.slot[0], self.slot[1])
+        if not api.blit_image(self.hwnd, image, self.slot[0], self.slot[1]):
+            from gridtile.util import log
+            log(f"caption blit failed hwnd={self.hwnd} slot={self.slot} "
+                f"gle={ctypes.get_last_error()}")
 
     # ---------------------------------------------------------------- input
     def message(self, hwnd, msg, wparam, lparam) -> int:
         msg = int(msg)
+        if msg == 0x0113:  # WM_TIMER: second chance at the first paint
+            api.user32.KillTimer(wintypes.HWND(hwnd), 1)
+            self.paint()
+            return 0
         if msg == api.WM_MOUSEMOVE:
             if self.state != "hover":
                 self.state = "hover"
@@ -256,6 +273,10 @@ class WindowButtonHost:
                 btn.dark = self._sample_dark_title(slot)
                 if btn.create():
                     self.buttons[hwnd] = btn
+                    # A layered window is not repainted on the screen DC by
+                    # GDI BitBlt until it settles; paint twice so DWM and any
+                    # screen capture agree on the final content.
+                    self._repaint_later(btn)
                 else:
                     btn.destroy()
                     continue
@@ -265,6 +286,12 @@ class WindowButtonHost:
                 if dark != btn.dark:
                     btn.dark = dark
                     btn.paint()
+
+    def _repaint_later(self, btn) -> None:
+        try:
+            api.user32.SetTimer(wintypes.HWND(btn.hwnd), 1, 60, None)
+        except Exception:
+            pass
 
     def clear(self) -> None:
         self._remove_hooks()

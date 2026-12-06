@@ -50,9 +50,13 @@ class GridOptions:
     #: "uniform" makes every cell exactly the same size and centers the block.
     mode: str = "balanced"
     #: Pixels between neighbouring cells.
-    gap: int = 8
+    gap: int = 0
     #: Pixels of empty space around the whole grid.
-    margin: int = 8
+    margin: int = 0
+    #: Smallest cell width/height the windows can actually take (min track).
+    #: Shapes whose cells would be smaller are avoided when possible.
+    min_cell_width: int = 0
+    min_cell_height: int = 0
 
 
 # --------------------------------------------------------------------- shapes
@@ -72,7 +76,9 @@ def _aspect_cost(cell_w: float, cell_h: float, target: float) -> float:
 
 
 def grid_shape(count: int, area_w: int, area_h: int,
-               target_aspect: float = 1.18, mode: str = "balanced") -> tuple[int, int]:
+               target_aspect: float = 1.18, mode: str = "balanced",
+               min_cell_width: int = 0,
+               min_cell_height: int = 0) -> tuple[int, int]:
     """Choose (rows, cols) for *count* windows inside an area.
 
     Two things are scored. How square the cells come out relative to
@@ -98,6 +104,10 @@ def grid_shape(count: int, area_w: int, area_h: int,
                     + ROW_EXCESS_WEIGHT * excess * excess)
         if mode == "uniform":
             cols = math.ceil(count / rows)
+            if min_cell_width and area_w / cols < min_cell_width:
+                continue
+            if min_cell_height and area_h / rows < min_cell_height:
+                continue
             cost = ASPECT_WEIGHT * _aspect_cost(area_w / cols, area_h / rows,
                                                 target_aspect)
             cost += 0.35 * (rows * cols - count)  # dead cells in the matrix
@@ -105,6 +115,10 @@ def grid_shape(count: int, area_w: int, area_h: int,
         else:
             sizes = balanced_rows(count, rows)
             cols = max(sizes)
+            if min_cell_width and area_w / cols < min_cell_width:
+                continue
+            if min_cell_height and area_h / rows < min_cell_height:
+                continue
             aspect = 0.0
             for size in sizes:
                 # Weight by how many cells actually look like this.
@@ -116,7 +130,9 @@ def grid_shape(count: int, area_w: int, area_h: int,
         key = (round(cost, 6), rows, cols)
         if best is None or key < best:
             best = key
-    assert best is not None
+    if best is None:
+        # Nothing satisfies the minimums in this area; fall back unconstrained.
+        return grid_shape(count, area_w, area_h, target_aspect, mode)
     return (best[1], best[2])
 
 

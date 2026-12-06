@@ -111,6 +111,12 @@ def test_four_windows_make_a_square_matrix():
 
 def test_single_window_fills_the_screen():
     (x, y, w, h), = plan_grid(1, FHD, GridOptions())
+    assert (x, y) == FHD[:2]
+    assert (w, h) == (FHD[2] - FHD[0], FHD[3] - FHD[1])
+
+
+def test_margin_option_offsets_the_grid():
+    (x, y, w, h), = plan_grid(1, FHD, GridOptions(gap=0, margin=8))
     assert (x, y) == (FHD[0] + 8, FHD[1] + 8)
     assert (w, h) == (FHD[2] - 16, FHD[3] - 16)
 

@@ -181,7 +181,7 @@ class App:
     def _make_winbtn_host(self, scale: float):
         from .winbuttons import WindowButtonHost
         return WindowButtonHost(
-            on_click=lambda target: self.submit(self.tile),
+            on_click=lambda target: self.submit(lambda: self.tile(target)),
             on_double=lambda target: self.submit(self.undo_chain),
             on_menu=lambda target: self.submit(self._announce_button_menu),
             scale=scale,
@@ -233,14 +233,18 @@ class App:
                 log(f"job {getattr(job, '__name__', job)} failed: {exc!r}")
 
     # ------------------------------------------------------------- commands
-    def tile(self) -> engine.TileResult:
-        """One button: tile fresh, or flip the existing grid h <-> v."""
+    def tile(self, source_hwnd: int = 0) -> engine.TileResult:
+        """One button: tile fresh, or flip the existing grid h <-> v.
+
+        source_hwnd (a caption button's window) scopes the press to that
+        window's monitor; 0 follows the configured monitor_scope.
+        """
         with self._tile_lock:
             self._set_busy(True)
             try:
                 result = engine.tile_press(
                     self.settings, self.snapshots, self.press,
-                    preview_cb=self._flash_preview)
+                    preview_cb=self._flash_preview, source_hwnd=source_hwnd)
             finally:
                 self._set_busy(False)
         self.last_result = result

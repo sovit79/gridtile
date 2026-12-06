@@ -24,6 +24,7 @@ __all__ = [
     "as_cell",
     "as_bounds",
     "get_visible_bounds",
+    "min_track",
     "set_window_rect",
     "is_maximized",
     "is_minimized",
@@ -582,6 +583,29 @@ def as_bounds(cell: tuple[int, int, int, int]) -> tuple[int, int, int, int]:
 
 
 # ------------------------------------------------------------- window moves
+class MINMAXINFO(ctypes.Structure):
+    _fields_ = [("ptReserved", _POINT), ("ptMaxSize", _POINT),
+                ("ptMaxPosition", _POINT), ("ptMinTrackSize", _POINT),
+                ("ptMaxTrackSize", _POINT)]
+
+
+def min_track(hwnd: int) -> tuple[int, int]:
+    """The smallest width/height this window will accept."""
+    info = MINMAXINFO()
+    user32.SendMessageTimeoutW.restype = ctypes.c_size_t
+    user32.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT,
+        wintypes.WPARAM, wintypes.LPARAM, ctypes.c_uint, ctypes.c_uint,
+        ctypes.POINTER(ctypes.c_size_t)]
+    res = ctypes.c_size_t(0)
+    ok = bool(user32.SendMessageTimeoutW(
+        wintypes.HWND(hwnd), 0x0024,  # WM_GETMINMAXINFO
+        0, ctypes.addressof(info),
+        0x0002, 100, ctypes.byref(res)))
+    if ok and info.ptMinTrackSize.x > 0:
+        return (int(info.ptMinTrackSize.x), int(info.ptMinTrackSize.y))
+    return (0, 0)
+
+
 def set_window_rect(hwnd: int, x: int, y: int, width: int, height: int, *,
                     no_activate: bool = True, show: bool = False) -> bool:
     """Place a window using *x, y, width, height*, i.e. a cell not bounds."""

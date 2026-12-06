@@ -185,7 +185,7 @@ and for binding the action to a hardware key or a AutoHotkey script.
 | --- | --- | --- |
 | `layout_mode` | `"balanced"` | `balanced` fills the screen with rows of equal height. `uniform` makes every cell identical and centers the block. |
 | `target_aspect` | `1.18` | Preferred cell shape. `1.0` = square, higher = wider cells. |
-| `gap` / `margin` | `8` / `8` | Pixels between cells / around the grid. |
+| `gap` / `margin` | `0` / `0` | Pixels between cells / around the grid. |
 | `order` | `"zorder"` | Which window gets which cell: `zorder`, `area`, `position`, `title`. |
 | `pin_focused` | `true` | Keep the window you were using in the top-left cell. |
 | `include_minimized` | `true` | Pull minimized windows back onto the grid. |

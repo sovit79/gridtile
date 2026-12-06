@@ -29,8 +29,8 @@ class Settings:
     layout_mode: str = "balanced"
     #: 1.0 == square cells; larger favours wide cells.
     target_aspect: float = 1.18
-    gap: int = 8
-    margin: int = 8
+    gap: int = 0
+    margin: int = 0
 
     # --- window selection -------------------------------------------------
     #: Which window lands in which cell.
