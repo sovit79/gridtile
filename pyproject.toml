@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gridtile"
+version = "1.0.0"
+description = "Tile the windows you already have open into a grid, on demand, for Windows 10/11."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "GridTile contributors" }]
+keywords = ["windows", "window-manager", "tiling", "grid", "productivity", "tray"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment :: Window Managers",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gridtile = "gridtile.app:main"
+gridtile-once = "gridtile.app:main_once"
+
+[project.urls]
+Homepage = "https://github.com/sovit79/gridtile"
+Repository = "https://github.com/sovit79/gridtile"
+Issues = "https://github.com/sovit79/gridtile/issues"
+
+[tool.setuptools]
+packages = ["gridtile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
