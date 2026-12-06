@@ -3,9 +3,9 @@
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
          IgnorableNamespaces="uap rescap">
-  <Identity Name="GridTile.WindowsTiler"
-            Publisher="CN=GridTile"
-            Version="1.3.3.0"
+  <Identity Name="sovit79.GridTile"
+            Publisher="CN=73CF937F-D87A-4EAB-8406-C3A4A396982F"
+            Version="1.3.4.0"
             ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>GridTile - one-button window grid</DisplayName>
@@ -25,7 +25,7 @@
                  Executable="content/GridTile/GridTile.exe"
                  EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-          DisplayName="GridTile"
+          DisplayName="GridTile - one-button window grid"
           Description="One-button window grid: tile, flip, restore."
           Square150x150Logo="images/Square150x150Logo.png"
           Square44x44Logo="images/Square44x44Logo.png"

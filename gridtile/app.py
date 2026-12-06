@@ -468,6 +468,11 @@ class App:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
+    from . import license as _license
+    if not _license.enforce():
+        log("license gate: purchase needed, exiting")
+        return 2
+
     parser = argparse.ArgumentParser(
         prog="gridtile",
         description="Tile the windows you have open into a grid, on demand.",

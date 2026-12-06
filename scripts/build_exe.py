@@ -34,6 +34,8 @@ def main(argv: list[str]) -> int:
         "--icon", icon,
         "--paths", ROOT,
     ]
+    cmd += ["--add-data",
+            os.path.join(ROOT, "gridtile", "licensecheck.ps1") + ";."]
     cmd += ["--onefile" if onefile else "--onedir"]
     cmd += [entry]
     print("$", " ".join(cmd))

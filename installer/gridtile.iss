@@ -3,7 +3,7 @@
 ; Source tree: dist\GridTile\ (PyInstaller onedir)
 
 #define MyAppName "GridTile"
-#define MyAppVersion "1.3.3"
+#define MyAppVersion "1.3.4"
 #define MyAppPublisher "sovit79"
 #define MyAppURL "https://github.com/sovit79/gridtile"
 #define MyAppExeName "GridTile.exe"

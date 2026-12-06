@@ -5,7 +5,7 @@ a = Analysis(
     ['C:/Users/sovit/Downloads/gridtile/launcher.py'],
     pathex=['C:/Users/sovit/Downloads/gridtile'],
     binaries=[],
-    datas=[],
+    datas=[('C:/Users/sovit/Downloads/gridtile/gridtile/licensecheck.ps1', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
