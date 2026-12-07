@@ -1,0 +1,21 @@
+# GridTile
+
+> One-button window grids for Windows 11. A grid glyph in every title bar: click to tile all
+> windows into an even grid, click again to flip rows/columns, double-click to undo the chain.
+> Price $0.99, sold on the Microsoft Store. No data collection, no auto-tiling, multi-monitor aware.
+
+## Product
+- Website: https://gridtile.xyz/
+- Microsoft Store: https://apps.microsoft.com/detail/9P6PKGV0WQ3Z
+- Privacy policy: https://gridtile.xyz/privacy.html
+- Platform: Windows 11 (x64)
+- Category: Utilities / window management
+- Hotkeys: Win+Ctrl+G (tile), Win+Ctrl+Shift+G (undo), Alt+Shift+T (cycle layout)
+
+## Behavior summary
+- On-demand only: nothing moves unless the user clicks the caption button or presses a hotkey.
+- 2 windows: swap horizontal/vertical split. 4 windows: keep cells, exchange positions.
+  5+: re-split into a new grid. Double-click restores the pre-tile layout (chained undo).
+- Caption button follows each window's z-order and adapts to light/dark Windows 11 themes.
+- Per-monitor orientation state; supports mixed-DPI multi-monitor desktops.
+- Collects zero personal data; no network traffic from the app itself.

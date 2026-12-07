@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridTile — one-button window grids for Windows 11</title>
+<meta name="description" content="GridTile turns scattered windows into a perfect grid with one click. A button in every title bar: tile, flip rows and columns, undo. $0.99 on the Microsoft Store.">
+<link rel="canonical" href="https://gridtile.xyz/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GridTile — one-button window grids for Windows 11">
+<meta property="og:description" content="Tile every window into a perfect grid with one click. Flip, swap, undo — from a button in each title bar.">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:url" content="https://gridtile.xyz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "GridTile",
+      "operatingSystem": "Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "GridTile is a one-button window tiling utility for Windows 11. It arranges all visible windows into an even grid, flips rows and columns from a button in every title bar, and restores the previous layout with chained undo.",
+      "url": "https://gridtile.xyz/",
+      "image": "https://gridtile.xyz/assets/hero.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.99",
+        "priceCurrency": "USD",
+        "url": "https://apps.microsoft.com/detail/9P6PKGV0WQ3Z"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "What does GridTile do?", "acceptedAnswer": {"@type": "Answer", "text": "One click (or Win+Ctrl+G) arranges every visible window on the monitor into an even grid. Click again to flip the grid orientation, again to flip back, and double-click to undo the whole chain."}},
+        {"@type": "Question", "name": "How many windows can it tile?", "acceptedAnswer": {"@type": "Answer", "text": "Any number. Two windows swap between horizontal and vertical split, four windows exchange positions inside the same 2x2 cells, five or more are re-split into a fresh grid."}},
+        {"@type": "Question", "name": "Does it work on multiple monitors?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each monitor keeps its own orientation state, and per-monitor scope is configurable."}},
+        {"@type": "Question", "name": "Is GridTile free to try?", "acceptedAnswer": {"@type": "Answer", "text": "The Microsoft Store version costs $0.99 and supports the project. Purchases include trial support through the Store."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#4cc2ff; --acc2:#a374ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6fd0ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:72px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.18rem;max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shot{margin:44px auto 10px;max-width:960px}
+.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 26px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .5em;font-size:1.08rem}
+.card p{margin:0;color:var(--dim);font-size:.97rem}
+.ic{font-size:1.5rem;line-height:1;color:var(--acc)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:.1em .45em;font-family:Consolas,monospace;font-size:.9em;color:var(--tx)}
+ol.steps{padding-left:1.3em;color:var(--dim)}
+ol.steps b{color:var(--tx)}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:.7em 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/assets/icon-64.png" alt="">GridTile</a>
+      <div class="links">
+        <a class="link" href="#features">Features</a>
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="link" href="/privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Every window, a perfect grid.<br><span class="g">One click.</span></h1>
+      <p class="sub">GridTile puts a small grid button in every Windows&nbsp;11 title bar.
+        Click it and your scattered windows snap into an even layout — click again to flip
+        rows and columns, double-click to undo.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">Get GridTile — $0.99</a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <figure class="shot" style="margin-inline:auto">
+        <img src="/assets/hero.png" width="1600" height="1000"
+             alt="Six windows arranged in an even 3x2 grid on a dark desktop; each title bar shows the GridTile button next to the minimize control.">
+      </figure>
+    </div>
+
+    <section id="features" aria-labelledby="h-features">
+      <h2 id="h-features">Why one button is enough</h2>
+      <div class="grid3">
+        <div class="card"><div class="ic">⊞</div><h3>Caption button on every window</h3>
+          <p>A Windows 11-styled grid glyph sits just left of the minimize button, follows the window, and adapts to light and dark themes.</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>Flip, don't re-shuffle</h3>
+          <p>Two windows swap between split directions. Four windows keep their cells and exchange positions. Five or more re-split into a fresh grid.</p></div>
+        <div class="card"><div class="ic">⟲</div><h3>Chained undo</h3>
+          <p>Double-click to walk the whole click chain back — every window returns to exactly where it started.</p></div>
+        <div class="card"><div class="ic">🖥</div><h3>Multi-monitor aware</h3>
+          <p>Each display keeps its own orientation state. Portrait, mixed-DPI and per-monitor scope all work.</p></div>
+        <div class="card"><div class="ic">⌨</div><h3>Keyboard-first</h3>
+          <p>Hotkeys included: <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>G</kbd> tile, <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> undo, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> cycle layout.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>On-demand only</h3>
+          <p>No hooks into your shell, nothing permanent, no data collection. It sits in the tray and waits until you ask.</p></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="h-how">
+      <h2 id="h-how">How it works</h2>
+      <div class="grid2">
+        <div class="card">
+          <ol class="steps">
+            <li><b>Click the grid button</b> in any title bar — all tilable windows on that monitor snap into an even grid.</li>
+            <li><b>Click again</b> — the layout flips (horizontal ⇄ vertical) without moving windows to new cells.</li>
+            <li><b>Click a third time</b> — flip back.</li>
+            <li><b>Double-click</b> — the entire chain undoes; your original mess is restored.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Who it's for</h3>
+          <p>Developers with an editor and three terminals, analysts with dashboards and a browser,
+          anyone who has ever said "I wish these windows were just… even." Windows 11, 64-bit.
+          Installed from the Microsoft Store, licensed per account.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq">FAQ</h2>
+      <details><summary>Does it resize or move windows without asking?</summary>
+        <p>No. Tiling happens only when you click the button or press the hotkey. GridTile never auto-arranges anything.</p></details>
+      <details><summary>What happens to fullscreen games and dialogs?</summary>
+        <p>Tool windows, dialogs, and non-tilable surfaces are skipped automatically. Only normal app windows join the grid.</p></details>
+      <details><summary>Why $0.99?</summary>
+        <p>Enough to keep the project alive, cheap enough that buying it is faster than complaining about it. The Store handles trials, refunds and updates.</p></details>
+      <details><summary>Does it collect any data?</summary>
+        <p>None. There is no analytics, no account, no network traffic from the app. See the <a href="/privacy.html">privacy policy</a>.</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 GridTile</span>
+      <a class="link" href="/privacy.html">Privacy Policy</a>
+      <a class="link" href="https://github.com/sovit79">Contact</a>
+      <span style="margin-left:auto">Made for Windows 11.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
