@@ -4,6 +4,26 @@
 그대로 따라하면 올라가도록 쓴 체크리스트다. 2026-12-06 이 PC에서 패키징과
 설치/실행 검증까지 실제로 마쳤다.
 
+## 실제 진행 상태 (2026-12-07 갱신)
+
+- 제품 등록 완료: ProductId `9P6PKGV0WQ3Z`, Submission 1 (초안) — 내부 ID
+  `00014615591982248784`, submissionId `1152921505702617774`.
+- 패키지 `GridTile_1.3.6.x64.msix` 업로드 + **Validated**.
+- Store 목록 **7개 언어 완료**: en-US, ko-KR, de-DE, es-ES, ja-JP,
+  fr-FR, zh-Hans-CN — 각 언어 설명/간단설명/기능 텍스트 + 데스크톱
+  스크린샷 1장 이상. 추가 언어는 목록 관리에서 체크 → **업데이트** → 저장
+  (업데이트 생략 시 조용히 0개 저장됨).
+- 제출 섹션 전부 완료: 가격/속성/연령/패키지/Store 목록/제출 옵션.
+  제출 옵션의 runFullTrust 근거는 **500자 이하**여야 완료로 바뀐다.
+- 사이트: gridtile.xyz (Firebase `gridtile-aba57`) 7개 언어 LIVE,
+  `site/index.{ko,ja,zh,de,fr,es}.html` + hreflang + sitemap.
+- **남은 차단 1건 (계정 수준, 사람 필수)**: 제출 클릭 시
+  `무효한 지급, 보류 중인 지급 또는 무효한 세금` — W-8BEN은 제출됨
+  (Pending Microsoft validation), 지급 프로필(은행 계좌) 미등록,
+  계정 확인(Action required). 파트너 센터 → 계정 설정 → 수익에서
+  은행 등록 + 확인 완료되면 "인증를 위해 제출" 재클릭으로 끝.
+  절차 디테일은 skill `microsoft-partner-center` 참조.
+
 ## 이미 준비된 것 (자동 검증 완료)
 
 | 항목 | 값 | 검증 |
@@ -39,8 +59,8 @@ powershell -File scripts\build_msix.ps1 -SelfSign  # + 로컬 테스트 서명�
 1. Dashboard → **Overview → New product → Apps**.
 2. Product name = **GridTile.WindowsTiler** (패키지 Identity Name과 동일해야
    업로드 시 자동 인식. 표시 이름(Display name)은 `GridTile - One-Button Window Grid`).
-3. Store languages: English + Korean 추가.
-4. **Packages** 탭에 `build\GridTile_1.3.3.x64.msix` 업로드.
+3. Store languages: 현재 en/ko/de/es/ja/fr/zh-hans 7개 완료 (아래 절차는 과거 기준).
+4. **Packages** 탭에 `build\GridTile_1.3.6.x64.msix` 업로드 — 완료, Validated.
    - 서명 없음 경고가 뜨면 "Continue" — Store가 자체 인증서로 재서명하므로
      EV 코드서명 인증서가 필요 없다.
 5. **Properties**
