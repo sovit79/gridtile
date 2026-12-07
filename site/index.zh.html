@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridTile — Windows 11 一键窗口网格</title>
+<meta name="description" content="GridTile 用一次点击把杂乱的窗口排列成均匀网格。每个标题栏都有按钮：排列、行列翻转、撤销。Microsoft Store 售价 $0.99。">
+<link rel="canonical" href="https://gridtile.xyz/index.zh.html">
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/index.ja.html">
+<link rel="alternate" hreflang="zh" href="https://gridtile.xyz/index.zh.html">
+<link rel="alternate" hreflang="de" href="https://gridtile.xyz/index.de.html">
+<link rel="alternate" hreflang="fr" href="https://gridtile.xyz/index.fr.html">
+<link rel="alternate" hreflang="es" href="https://gridtile.xyz/index.es.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GridTile — Windows 11 一键窗口网格">
+<meta property="og:description" content="GridTile 用一次点击把杂乱的窗口排列成均匀网格。每个标题栏都有按钮：排列、行列翻转、撤销。Microsoft Store 售价 $0.99。">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#4cc2ff; --acc2:#a374ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6fd0ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:72px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.18rem;max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shot{margin:44px auto 10px;max-width:960px}
+.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 26px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .5em;font-size:1.08rem}
+.card p{margin:0;color:var(--dim);font-size:.97rem}
+.ic{font-size:1.5rem;line-height:1;color:var(--acc)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:.1em .45em;font-family:Consolas,monospace;font-size:.9em;color:var(--tx)}
+ol.steps{padding-left:1.3em;color:var(--dim)}
+ol.steps b{color:var(--tx)}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:.7em 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
+
+
+.lang-switch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  font-size:.85rem;margin:0 0 8px}
+.lang-switch a{color:var(--dim);text-decoration:none;padding:2px 6px;border-radius:6px}
+.lang-switch a:hover{color:var(--tx)}
+.lang-switch a[aria-current="page"]{color:var(--acc);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/assets/icon-64.png" alt="">GridTile</a>
+      <div class="links">
+        <a class="link" href="#features">一个按钮就够了</a>
+        <a class="link" href="#how">使用方法</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="link" href="/privacy.html">隐私政策</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="lang-switch" aria-label="Language"><a href="/index.zh.html">English</a> · <a href="/index.ko.html">한국어</a> · <a href="/index.ja.html">日本語</a> · <a href="/index.zh.html" aria-current="page">中文</a> · <a href="/index.de.html">Deutsch</a> · <a href="/index.fr.html">Français</a> · <a href="/index.es.html">Español</a></nav>
+    <div class="hero">
+      <h1>所有窗口，完美网格。<br><span class="g">一次点击。</span></h1>
+      <p class="sub">GridTile 在每个 Windows 11 标题栏中加入一个小小的网格按钮。点击后，杂乱的窗口立即排成整齐的布局——再次点击切换行列方向，双击撤销。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">获取 GridTile — $0.99</a>
+        <a class="btn btn-ghost" href="#how">查看用法</a>
+      </div>
+      <figure class="shot" style="margin-inline:auto">
+        <img src="/assets/hero.png" width="1600" height="1000" alt="深色桌面上六个窗口排成 3×2 均匀网格；每个标题栏在最小化按钮旁显示 GridTile 按钮。">
+      </figure>
+    </div>
+    <section id="features" aria-labelledby="h-features"><h2 id="h-features">一个按钮就够了</h2>
+      <div class="grid3">
+        <div class="card"><div class="ic">⊞</div><h3>每个窗口都有标题栏按钮</h3>
+          <p>Windows 11 风格的网格图标位于最小化按钮左侧，跟随窗口层级，自动适配浅色/深色主题。</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>翻转，而不是重排</h3>
+          <p>两个窗口切换分屏方向；四个窗口保持格子位置互换；五个以上重新划分网格。</p></div>
+        <div class="card"><div class="ic">⟲</div><h3>链式撤销</h3>
+          <p>双击撤销整个点击链——所有窗口回到最初的位置和大小。</p></div>
+        <div class="card"><div class="ic">🖥</div><h3>多显示器感知</h3>
+          <p>每个显示器保存独立的方向状态，支持竖屏与混合 DPI。</p></div>
+        <div class="card"><div class="ic">⌨</div><h3>键盘优先</h3>
+          <p>快捷键：Win+Ctrl+G 排列，Win+Ctrl+Shift+G 撤销，Alt+Shift+T 切换布局。</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>仅按需运行</h3>
+          <p>不常驻钩子、不自动排列、不收集数据。它在系统托盘待命，直到你按下按钮。</p></div>
+      </div>
+    </section>
+    <section id="how" aria-labelledby="h-how"><h2 id="h-how">使用方法</h2>
+      <div class="grid2">
+        <div class="card"><ol class="steps">
+            <li>点击标题栏的网格按钮——该显示器上所有可排列窗口进入均匀网格。</li>
+            <li>再次点击——布局在水平⇄垂直之间翻转，格子位置不变。</li>
+            <li>第三次点击——翻回原方向。</li>
+            <li>双击——撤销整条点击链，恢复你原来的桌面。</li>
+        </ol></div>
+        <div class="card"><h3>适合谁</h3><p>编辑器加三个终端的开发者、仪表盘加浏览器的分析师、以及任何说过“真希望这些窗口整齐一点”的人。Windows 11 (64 位)，Microsoft Store 发售，按账户授权。</p></div>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">FAQ</h2>
+      <details><summary>它会擅自移动窗口吗？</summary>
+        <p>不会。只有点击按钮或按快捷键时才会排列，绝不自动布局。</p></details>
+      <details><summary>全屏游戏和对话框呢？</summary>
+        <p>工具窗口、对话框与不可排列的表面会自动跳过，只有普通应用窗口参与网格。</p></details>
+      <details><summary>为什么 $0.99？</summary>
+        <p>足以维持项目，又比抱怨更快——直接买下即可。试用、退款和更新均由商店处理。</p></details>
+      <details><summary>收集数据吗？</summary>
+        <p>完全不。无分析、无账户、无网络请求。详见隐私政策。</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 GridTile</span>
+      <a class="link" href="/privacy.html">隐私政策</a>
+      <a class="link" href="https://github.com/sovit79">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps by sovit79 — Windows utilities</title>
+<meta name="description" content="Every app sovit79 has built for Windows: GridTile one-click window grids and IconNest automatic desktop-icon sorting. Paid utilities on the Microsoft Store, no data collection.">
+<link rel="canonical" href="https://gridtile.xyz/apps.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apps by sovit79">
+<meta property="og:description" content="GridTile and IconNest — small, sharp Windows utilities. No accounts, no tracking, no data collection.">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:url" content="https://gridtile.xyz/apps.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Apps by sovit79",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "url": "https://gridtile.xyz/", "name": "GridTile — one-button window grids for Windows 11"},
+    {"@type": "ListItem", "position": 2, "url": "https://gridtile.xyz/iconnest.html", "name": "IconNest — desktop icons, sorted by themselves"}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#4cc2ff; --acc2:#a374ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6fd0ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:64px 0 10px}
+.hero h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.15;margin:0 0 14px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.12rem;max-width:600px;margin:0 auto}
+main{flex:1}
+section{padding:46px 0}
+.app{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;margin-bottom:30px}
+.app:nth-child(even) .fig{order:-1}
+.app .fig img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.app h2{display:flex;align-items:center;gap:12px;font-size:1.55rem;margin:0 0 4px}
+.app h2 img{width:34px;height:34px;border-radius:9px}
+.tag{font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acc2)}
+.app p.desc{color:var(--dim);margin:.6em 0 1.1em}
+.app ul{list-style:none;margin:0 0 20px;padding:0;color:var(--dim);font-size:.95rem}
+.app ul li{padding:4px 0 4px 24px;position:relative}
+.app ul li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.price{color:var(--tx);font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.app{grid-template-columns:1fr;padding:22px}.app:nth-child(even) .fig{order:0}
+  .hero{padding-top:44px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/apps.html">sovit79 — Apps</a>
+      <div class="links">
+        <a class="link" href="/#features">GridTile</a>
+        <a class="link" href="/iconnest.html">IconNest</a>
+        <a class="link" href="/privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Small apps that do <span class="g">one job well.</span></h1>
+      <p class="sub">Utilities sovit79 built for Windows and sells on the Microsoft Store — no
+        accounts, no analytics, no data leaves your PC.</p>
+    </div>
+    <section aria-label="All apps">
+      <div class="app">
+        <div>
+          <h2><img src="/assets/icon-64.png" alt="">GridTile</h2>
+          <span class="tag">Window manager · Windows 11</span>
+          <p class="desc">A grid button in every title bar: click once to tile all windows into an
+            even grid, again to flip rows and columns, double-click to undo the whole chain.</p>
+          <ul>
+            <li>One button on every window, no shell hooks</li>
+            <li>Chained undo restores your exact original layout</li>
+            <li>Multi-monitor and mixed-DPI aware</li>
+            <li>Hotkeys: Win+Ctrl+G to tile</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">Get on the Microsoft Store</a>
+            <span class="price">$0.99</span>
+            <a class="link" href="/">Full page →</a>
+          </div>
+        </div>
+        <div class="fig">
+          <img src="/assets/hero.png" width="1600" height="1000" alt="Six windows arranged in an even 3x2 grid on a dark desktop; each title bar shows the GridTile button next to the minimize control.">
+        </div>
+      </div>
+
+      <div class="app">
+        <div>
+          <h2><img src="/assets/iconnest-64.png" alt="">IconNest</h2>
+          <span class="tag">Desktop organizer · Windows 10/11</span>
+          <p class="desc">Scans your desktop icons, works out which are games, apps, documents or
+            personal files, then sorts them into a clean grid across every monitor — reversibly,
+            without ever touching the files themselves.</p>
+          <ul>
+            <li>Classifies with real evidence: shortcut targets + installed-program data</li>
+            <li>Grid, grouped-column and dock layouts with same-kind clustering</li>
+            <li>Per-category screen assignment for multi-monitor setups</li>
+            <li>Full undo — one click brings back the old pile</li>
+            <li>Interface in 33 languages, auto-detected at launch</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Get on the Microsoft Store</a>
+            <span class="price">$0.99</span>
+            <a class="link" href="/iconnest.html">Full page →</a>
+          </div>
+        </div>
+        <div class="fig">
+          <img src="/assets/iconnest-hero.webp" width="1600" height="900" loading="lazy" alt="A Windows desktop after IconNest: icons grouped and aligned into an even grid, each icon marked with a colored category dot.">
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 sovit79</span>
+      <a class="link" href="/privacy.html">Privacy Policy</a>
+      <a class="link" href="https://github.com/sovit79">GitHub</a>
+      <span style="margin-left:auto">More apps coming.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

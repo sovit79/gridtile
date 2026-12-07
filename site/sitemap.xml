@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gridtile.xyz/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://gridtile.xyz/</loc><xhtml:link rel="alternate" hreflang="en" href="https://gridtile.xyz/"/><xhtml:link rel="alternate" hreflang="ko" href="https://gridtile.xyz/index.ko.html"/><xhtml:link rel="alternate" hreflang="ja" href="https://gridtile.xyz/index.ja.html"/><xhtml:link rel="alternate" hreflang="zh" href="https://gridtile.xyz/index.zh.html"/><xhtml:link rel="alternate" hreflang="de" href="https://gridtile.xyz/index.de.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://gridtile.xyz/index.fr.html"/><xhtml:link rel="alternate" hreflang="es" href="https://gridtile.xyz/index.es.html"/><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gridtile.xyz/apps.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/iconnest.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.ko.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.ja.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.zh.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.de.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.fr.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gridtile.xyz/index.es.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://gridtile.xyz/privacy.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
 </urlset>

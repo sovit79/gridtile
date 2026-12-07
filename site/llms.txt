@@ -1,4 +1,8 @@
-# GridTile
+# sovit79 apps
+
+Small Windows utilities by sovit79 on the Microsoft Store. Apps hub: https://gridtile.xyz/apps.html
+
+## GridTile
 
 > One-button window grids for Windows 11. A grid glyph in every title bar: click to tile all
 > windows into an even grid, click again to flip rows/columns, double-click to undo the chain.
@@ -19,3 +23,20 @@
 - Caption button follows each window's z-order and adapts to light/dark Windows 11 themes.
 - Per-monitor orientation state; supports mixed-DPI multi-monitor desktops.
 - Collects zero personal data; no network traffic from the app itself.
+
+## IconNest
+
+> Scans desktop icons, classifies each as game / application / document / personal from the
+> shortcut target and the installed-program list, then lays them into a grid, grouped columns,
+> or a dock across all monitors. One click undoes the layout. $0.99, Microsoft Store.
+
+- Website: https://gridtile.xyz/iconnest.html
+- Microsoft Store: https://apps.microsoft.com/detail/9NXLTNRFBF19
+- Privacy policy: https://gist.github.com/sovit79/3b83b223400a22b45cf51ac18502532e
+- Platform: Windows 10 (1809+) and Windows 11 (x64). Interface in 33 languages, auto-detected.
+- Classification evidence: .lnk targets, steam:// / Battle.net / Epic paths, registry
+  installed-program list, file extensions; each icon shows the reason it was assigned.
+- Optional "web lookup" (off by default) sends one icon name to DuckDuckGo per explicit user action.
+- Layouts change only icon screen coordinates in the desktop list-view; files are never
+  renamed, moved or deleted, and every layout is fully reversible via position snapshots.
+- Local-only data in %APPDATA%\IconNest. No ads, no analytics, no tracking.

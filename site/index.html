@@ -102,6 +102,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);fon
 footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 @media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
 </style>
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/index.ja.html">
+<link rel="alternate" hreflang="zh" href="https://gridtile.xyz/index.zh.html">
+<link rel="alternate" hreflang="de" href="https://gridtile.xyz/index.de.html">
+<link rel="alternate" hreflang="fr" href="https://gridtile.xyz/index.fr.html">
+<link rel="alternate" hreflang="es" href="https://gridtile.xyz/index.es.html">
+<style>
+.lang-switch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  font-size:.85rem;margin:0 0 8px}
+.lang-switch a{color:var(--dim);text-decoration:none;padding:2px 6px;border-radius:6px}
+.lang-switch a:hover{color:var(--tx)}
+.lang-switch a[aria-current="page"]{color:var(--acc);border:1px solid var(--line)}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -110,6 +125,7 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
     <nav aria-label="Main">
       <a class="logo" href="/"><img src="/assets/icon-64.png" alt="">GridTile</a>
       <div class="links">
+        <a class="link" href="/apps.html">Apps</a>
         <a class="link" href="#features">Features</a>
         <a class="link" href="#how">How it works</a>
         <a class="link" href="#faq">FAQ</a>
@@ -120,6 +136,7 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 </header>
 <main id="main">
   <div class="wrap">
+    <div class="wrap"><nav class="lang-switch" aria-label="Language"><a href="/index.html" aria-current="page">English</a> · <a href="/index.ko.html">한국어</a> · <a href="/index.ja.html">日本語</a> · <a href="/index.zh.html">中文</a> · <a href="/index.de.html">Deutsch</a> · <a href="/index.fr.html">Français</a> · <a href="/index.es.html">Español</a></nav></div>
     <div class="hero">
       <h1>Every window, a perfect grid.<br><span class="g">One click.</span></h1>
       <p class="sub">GridTile puts a small grid button in every Windows&nbsp;11 title bar.
@@ -183,6 +200,26 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
         <p>Enough to keep the project alive, cheap enough that buying it is faster than complaining about it. The Store handles trials, refunds and updates.</p></details>
       <details><summary>Does it collect any data?</summary>
         <p>None. There is no analytics, no account, no network traffic from the app. See the <a href="/privacy.html">privacy policy</a>.</p></details>
+    </section>
+
+    <section id="apps" aria-labelledby="h-apps">
+      <h2 id="h-apps">More apps by sovit79</h2>
+      <div class="grid2">
+        <div class="card">
+          <div class="logo" style="margin-bottom:10px"><img src="/assets/iconnest-64.png" alt="">IconNest</div>
+          <p>Sorts a messy desktop by itself — detects games, apps and documents from what
+          you have installed, then lays the icons into a grid across every monitor. 33 languages.
+          <a href="/iconnest.html">Learn more →</a></p>
+          <p style="margin-top:14px"><a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Get IconNest — $0.99</a></p>
+        </div>
+        <div class="card">
+          <div class="logo" style="margin-bottom:10px"><img src="/assets/icon-64.png" alt="">GridTile</div>
+          <p>The window manager that started it all — one button in every title bar tiles your
+          windows into a perfect grid, flips, and undoes. Windows 11.
+          <a href="/#features">Back to the top ↑</a></p>
+          <p style="margin-top:14px"><a class="btn btn-ghost" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">Get GridTile — $0.99</a></p>
+        </div>
+      </div>
     </section>
   </div>
 </main>

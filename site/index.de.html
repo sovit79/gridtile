@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridTile — Ein-Klick-Fensterraster für Windows 11</title>
+<meta name="description" content="GridTile ordnet verstreute Fenster mit einem Klick in ein gleichmäßiges Raster. Button in jeder Titelleiste: anordnen, drehen, rückgängig machen. 0,99 $ im Microsoft Store.">
+<link rel="canonical" href="https://gridtile.xyz/index.de.html">
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/index.ja.html">
+<link rel="alternate" hreflang="zh" href="https://gridtile.xyz/index.zh.html">
+<link rel="alternate" hreflang="de" href="https://gridtile.xyz/index.de.html">
+<link rel="alternate" hreflang="fr" href="https://gridtile.xyz/index.fr.html">
+<link rel="alternate" hreflang="es" href="https://gridtile.xyz/index.es.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GridTile — Ein-Klick-Fensterraster für Windows 11">
+<meta property="og:description" content="GridTile ordnet verstreute Fenster mit einem Klick in ein gleichmäßiges Raster. Button in jeder Titelleiste: anordnen, drehen, rückgängig machen. 0,99 $ im Microsoft Store.">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#4cc2ff; --acc2:#a374ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6fd0ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:72px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.18rem;max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shot{margin:44px auto 10px;max-width:960px}
+.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 26px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .5em;font-size:1.08rem}
+.card p{margin:0;color:var(--dim);font-size:.97rem}
+.ic{font-size:1.5rem;line-height:1;color:var(--acc)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:.1em .45em;font-family:Consolas,monospace;font-size:.9em;color:var(--tx)}
+ol.steps{padding-left:1.3em;color:var(--dim)}
+ol.steps b{color:var(--tx)}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:.7em 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
+
+
+.lang-switch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  font-size:.85rem;margin:0 0 8px}
+.lang-switch a{color:var(--dim);text-decoration:none;padding:2px 6px;border-radius:6px}
+.lang-switch a:hover{color:var(--tx)}
+.lang-switch a[aria-current="page"]{color:var(--acc);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/assets/icon-64.png" alt="">GridTile</a>
+      <div class="links">
+        <a class="link" href="#features">Warum ein Button genügt</a>
+        <a class="link" href="#how">So funktioniert's</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="link" href="/privacy.html">Datenschutz</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="lang-switch" aria-label="Language"><a href="/index.de.html">English</a> · <a href="/index.ko.html">한국어</a> · <a href="/index.ja.html">日本語</a> · <a href="/index.zh.html">中文</a> · <a href="/index.de.html" aria-current="page">Deutsch</a> · <a href="/index.fr.html">Français</a> · <a href="/index.es.html">Español</a></nav>
+    <div class="hero">
+      <h1>Alle Fenster, perfektes Raster.<br><span class="g">Ein Klick.</span></h1>
+      <p class="sub">GridTile setzt einen kleinen Raster-Button in jede Windows-11-Titelleiste. Ein Klick ordnet alle Fenster in ein gleichmäßiges Layout — nochmal klicken dreht Zeilen und Spalten, Doppelklick macht alles rückgängig.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">GridTile holen — 0,99 $</a>
+        <a class="btn btn-ghost" href="#how">So funktioniert's</a>
+      </div>
+      <figure class="shot" style="margin-inline:auto">
+        <img src="/assets/hero.png" width="1600" height="1000" alt="Sechs Fenster in einem gleichmäßigen 3×2-Raster auf einem dunklen Desktop; in jeder Titelleiste der GridTile-Button neben dem Minimieren-Button.">
+      </figure>
+    </div>
+    <section id="features" aria-labelledby="h-features"><h2 id="h-features">Warum ein Button genügt</h2>
+      <div class="grid3">
+        <div class="card"><div class="ic">⊞</div><h3>Titelleisten-Button in jedem Fenster</h3>
+          <p>Windows-11-Stil neben dem Minimieren-Button, folgt dem Fenster und passt sich hellen/dunklen Themes an.</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>Drehen statt neu würfeln</h3>
+          <p>Zwei Fenster tauschen die Splittrichtung. Vier Fenster tauschen nur die Positionen in denselben Zellen. Fünf+ werden neu aufgeteilt.</p></div>
+        <div class="card"><div class="ic">⟲</div><h3>Kettiges Rückgängig</h3>
+          <p>Doppelklick rollt die gesamte Klick-Kette zurück — jedes Fenster ist wieder an seinem Ausgangspunkt.</p></div>
+        <div class="card"><div class="ic">🖥</div><h3>Mehrmonitor-fähig</h3>
+          <p>Jeder Monitor behält seinen eigenen Orientierungszustand; Hochformat und gemischtes DPI werden unterstützt.</p></div>
+        <div class="card"><div class="ic">⌨</div><h3>Tastatur zuerst</h3>
+          <p>Hotkeys: Win+Ctrl+G anordnen, Win+Ctrl+Shift+G zurück, Alt+Shift+T Layout wechseln.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>Nur auf Abruf</h3>
+          <p>Keine Dauer-Hooks, nichts Statisches, keine Datensammlung. Liegt in der Tray-Bar und wartet.</p></div>
+      </div>
+    </section>
+    <section id="how" aria-labelledby="h-how"><h2 id="h-how">So funktioniert's</h2>
+      <div class="grid2">
+        <div class="card"><ol class="steps">
+            <li>Raster-Button in der Titelleiste klicken — alle kachelbaren Fenster des Monitors rastern gleichmäßig.</li>
+            <li>Nochmal klicken — das Layout dreht horizontal ⇄ vertikal, die Zellen bleiben.</li>
+            <li>Dritter Klick — zurück drehen.</li>
+            <li>Doppelklick — die ganze Kette wird rückgängig gemacht.</li>
+        </ol></div>
+        <div class="card"><h3>Für wen</h3><p>Entwickler mit Editor und drei Terminals, Analysten mit Dashboards und Browser — alle, die schon „wären diese Fenster doch nur gleichmäßig“ gesagt haben. Windows 11, 64-Bit, Microsoft Store, Lizenz pro Konto.</p></div>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">FAQ</h2>
+      <details><summary>Verschiebt es Fenster unaufgefordert?</summary>
+        <p>Nein. Nur bei Klick oder Hotkey — niemals automatisch.</p></details>
+      <details><summary>Vollbildspiele und Dialoge?</summary>
+        <p>Tool-Fenster, Dialoge und nicht kachelbare Flächen werden automatisch übersprungen.</p></details>
+      <details><summary>Warum 0,99 $?</summary>
+        <p>Genug, um das Projekt am Leben zu halten, und billiger als sich zu ärgern. Trial, Rückerstattung und Updates laufen über den Store.</p></details>
+      <details><summary>Werden Daten gesammelt?</summary>
+        <p>Keine. Kein Analytics, kein Konto, kein Netzwerktraffic der App. Siehe Datenschutz.</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 GridTile</span>
+      <a class="link" href="/privacy.html">Datenschutz</a>
+      <a class="link" href="https://github.com/sovit79">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

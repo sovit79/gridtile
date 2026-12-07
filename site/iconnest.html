@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IconNest — desktop icons, sorted by themselves</title>
+<meta name="description" content="IconNest scans your Windows desktop, tells games from apps from documents, and lays every icon out in a clean grid — across all your monitors. 33 languages. $0.99 on the Microsoft Store.">
+<link rel="canonical" href="https://gridtile.xyz/iconnest.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IconNest — desktop icons, sorted by themselves">
+<meta property="og:description" content="Auto-classifies your desktop icons into games, apps and documents, then arranges them into a clean grid on every monitor. 33 UI languages.">
+<meta property="og:image" content="https://gridtile.xyz/assets/iconnest-hero.webp">
+<meta property="og:url" content="https://gridtile.xyz/iconnest.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/iconnest-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "IconNest",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "IconNest scans the desktop icons on your Windows PC, classifies each one as a game, an application, a document or a personal file by reading shortcut targets and the installed-program list, and arranges them into a grid, column or dock layout across any number of monitors. Same-kind icons cluster together, each category can be pinned to a screen, and one click undoes the whole layout. The interface is available in 33 languages.",
+  "url": "https://gridtile.xyz/iconnest.html",
+  "image": "https://gridtile.xyz/assets/iconnest-hero.webp",
+  "creator": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"},
+  "offers": {
+    "@type": "Offer",
+    "price": "0.99",
+    "priceCurrency": "USD",
+    "url": "https://apps.microsoft.com/detail/9NXLTNRFBF19"
+  }
+}
+</script>
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#a374ff; --acc2:#4cc2ff;
+  --game:#4cc2ff; --app:#a374ff; --doc:#ffb454; --pers:#66d9a6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#16082b;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#16082b}
+.btn-primary:hover{background:#b893ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:72px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.18rem;max-width:660px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.badge{display:inline-block;font-size:.8rem;font-weight:600;color:var(--acc2);
+  border:1px solid var(--acc2);border-radius:999px;padding:.2em .9em;margin-bottom:18px}
+.shot{margin:44px auto 10px;max-width:960px}
+.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 26px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .5em;font-size:1.08rem}
+.card p{margin:0;color:var(--dim);font-size:.97rem}
+.ic{font-size:1.5rem;line-height:1;color:var(--acc)}
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.kinds span{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--tx);
+  background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35em 1em}
+.dot{width:10px;height:10px;border-radius:50%}
+figure.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0}
+figure.pair img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+figcaption{color:var(--dim);font-size:.9rem;margin-top:8px}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:.1em .45em;font-family:Consolas,monospace;font-size:.9em;color:var(--tx)}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.grid3,.grid2,figure.pair{grid-template-columns:1fr}.hero{padding-top:48px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/iconnest.html"><img src="/assets/iconnest-64.png" alt="">IconNest</a>
+      <div class="links">
+        <a class="link" href="#features">Features</a>
+        <a class="link" href="#gallery">Gallery</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="link" href="/apps.html">All apps</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">by sovit79 — maker of GridTile</span>
+      <h1>A messy desktop,<br><span class="g">sorted by itself.</span></h1>
+      <p class="sub">IconNest reads every desktop icon, works out whether it's a game, an app, a
+        document or a personal file — then lays them into a clean grid across all your monitors.
+        One click to tidy. One click to put it all back.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Get IconNest — $0.99</a>
+        <a class="btn btn-ghost" href="#features">See what it does</a>
+      </div>
+      <figure class="shot" style="margin-inline:auto">
+        <img src="/assets/iconnest-hero.webp" width="1600" height="900" alt="A Windows desktop after IconNest: icons grouped and aligned into an even grid, each icon marked with a colored category dot — blue for games, purple for applications, orange for documents, green for personal files.">
+      </figure>
+    </div>
+
+    <section id="kinds" aria-labelledby="h-kinds">
+      <h2 id="h-kinds">It knows what your icons actually are</h2>
+      <div class="kinds">
+        <span><span class="dot" style="background:var(--game)"></span>Games — via Steam, Battle.net, Epic launchers and publisher paths</span>
+        <span><span class="dot" style="background:var(--app)"></span>Applications — matched against your installed programs</span>
+        <span><span class="dot" style="background:var(--doc)"></span>Documents — by file type and name</span>
+        <span><span class="dot" style="background:var(--pers)"></span>Personal — everything that's yours</span>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="ic">🔎</div><h3>Real evidence, not guesswork</h3>
+          <p>Each verdict shows its basis: the shortcut target, the installed-program match, the file extension. An optional web lookup (DuckDuckGo, off by default) only ever sends one icon's name.</p></div>
+        <div class="card"><div class="ic">⊞</div><h3>Three layouts</h3>
+          <p>Even grid, grouped columns, or a dock along one edge. Same-kind icons cluster together automatically, or force one icon size across the board.</p></div>
+        <div class="card"><div class="ic">🖥</div><h3>Every monitor</h3>
+          <p>Split icons across screens by count or by category — games on the big one, documents on the vertical one. Mixed DPI works.</p></div>
+        <div class="card"><div class="ic">⟲</div><h3>Full undo</h3>
+          <p>Layouts are reversible: IconNest snapshots exact positions first, so one click restores the pile you had before. Nothing is ever lost.</p></div>
+        <div class="card"><div class="ic">🌐</div><h3>33 languages</h3>
+          <p>The interface speaks 33 languages and picks yours automatically at first launch — including Korean, Japanese, Arabic and Hindi. Switchable anytime from the tray.</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>Files never move</h3>
+          <p>IconNest only changes where icons sit on screen. It never renames, moves, copies or deletes a file, and it sends nothing anywhere unless you turn on web lookup.</p></div>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="h-gallery">
+      <h2 id="h-gallery">The window</h2>
+      <figure class="pair">
+        <div>
+          <img src="/assets/iconnest-desktop.webp" width="1280" height="720" loading="lazy"
+            alt="IconNest main window on a dark desktop: a color-coded list of scanned icons with category badges and a layout toolbar.">
+          <figcaption>Scan results — every icon, its category, and why.</figcaption>
+        </div>
+        <div>
+          <img src="/assets/iconnest-window.webp" width="1280" height="720" loading="lazy"
+            alt="IconNest window showing grouped desktop icons with colored category dots.">
+          <figcaption>Same-kind clustering keeps games next to games.</figcaption>
+        </div>
+        <div>
+          <img src="/assets/iconnest-assign.webp" width="1280" height="720" loading="lazy"
+            alt="IconNest screen-assignment dialog listing monitors and category-to-screen options.">
+          <figcaption>Pin categories to specific monitors.</figcaption>
+        </div>
+        <div>
+          <img src="/assets/iconnest-langs.webp" width="1280" height="720" loading="lazy"
+            alt="IconNest language picker window listing interface languages in their native scripts.">
+          <figcaption>33 languages, named in their own script.</figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <section id="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq">FAQ</h2>
+      <details><summary>Does it delete or move my files?</summary>
+        <p>No. It only sets the on-screen coordinates of desktop icons — the same thing you do by dragging them. Undo restores the exact previous positions.</p></details>
+      <details><summary>How does it know what a game is?</summary>
+        <p>From the shortcut target: steam:// protocol links, Battle.net/Epic install paths, publisher folders, and a built-in installed-program database (registry). No icon name is sent anywhere unless you enable the optional web lookup.</p></details>
+      <details><summary>Windows 11's "auto arrange icons" fights it — does this too?</summary>
+        <p>No. IconNest turns that setting off for you, and respects it if you set it back on manually. It writes positions directly to the desktop list-view.</p></details>
+      <details><summary>What does it collect?</summary>
+        <p>Nothing. No account, no analytics, no network calls by default. Settings and the local classification cache stay in your own AppData folder. See the <a href="https://gist.github.com/sovit79/3b83b223400a22b45cf51ac18502532e">privacy policy</a>.</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 sovit79</span>
+      <a class="link" href="https://gist.github.com/sovit79/3b83b223400a22b45cf51ac18502532e">Privacy Policy</a>
+      <a class="link" href="https://github.com/sovit79">Contact</a>
+      <a class="link" href="/">More apps by sovit79</a>
+      <span style="margin-left:auto">Made for Windows.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

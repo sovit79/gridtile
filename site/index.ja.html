@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridTile — Windows 11 のワンクリック整列</title>
+<meta name="description" content="GridTile は散らばったウィンドウをワンクリックで均等なグリッドに整列させる Windows 11 ユーティリティです。タイトルバーのボタンで整列・反転・取り消し。Microsoft Store で $0.99。">
+<link rel="canonical" href="https://gridtile.xyz/index.ja.html">
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/index.ja.html">
+<link rel="alternate" hreflang="zh" href="https://gridtile.xyz/index.zh.html">
+<link rel="alternate" hreflang="de" href="https://gridtile.xyz/index.de.html">
+<link rel="alternate" hreflang="fr" href="https://gridtile.xyz/index.fr.html">
+<link rel="alternate" hreflang="es" href="https://gridtile.xyz/index.es.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GridTile — Windows 11 のワンクリック整列">
+<meta property="og:description" content="GridTile は散らばったウィンドウをワンクリックで均等なグリッドに整列させる Windows 11 ユーティリティです。タイトルバーのボタンで整列・反転・取り消し。Microsoft Store で $0.99。">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#4cc2ff; --acc2:#a374ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(13,17,23,.82);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.12rem;color:var(--tx);text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+nav .links{margin-left:auto;display:flex;gap:20px}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.95rem}
+nav a.link:hover{color:var(--tx)}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6fd0ff}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.btn-ghost:hover{border-color:var(--acc)}
+.hero{text-align:center;padding:72px 0 30px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px;font-weight:750}
+.hero h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.18rem;max-width:640px;margin:0 auto 30px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shot{margin:44px auto 10px;max-width:960px}
+.shot img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(0,0,0,.5)}
+section{padding:56px 0}
+h2{font-size:1.7rem;margin:0 0 26px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:.2em 0 .5em;font-size:1.08rem}
+.card p{margin:0;color:var(--dim);font-size:.97rem}
+.ic{font-size:1.5rem;line-height:1;color:var(--acc)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;
+  border-radius:6px;padding:.1em .45em;font-family:Consolas,monospace;font-size:.9em;color:var(--tx)}
+ol.steps{padding-left:1.3em;color:var(--dim)}
+ol.steps b{color:var(--tx)}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--panel);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:.7em 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:.92rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.grid3,.grid2{grid-template-columns:1fr}.hero{padding-top:48px}}
+
+
+.lang-switch{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+  font-size:.85rem;margin:0 0 8px}
+.lang-switch a{color:var(--dim);text-decoration:none;padding:2px 6px;border-radius:6px}
+.lang-switch a:hover{color:var(--tx)}
+.lang-switch a[aria-current="page"]{color:var(--acc);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="/"><img src="/assets/icon-64.png" alt="">GridTile</a>
+      <div class="links">
+        <a class="link" href="#features">ボタン1つで十分な理由</a>
+        <a class="link" href="#how">使い方</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="link" href="/privacy.html">プライバシーポリシー</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="lang-switch" aria-label="Language"><a href="/index.ja.html">English</a> · <a href="/index.ko.html">한국어</a> · <a href="/index.ja.html" aria-current="page">日本語</a> · <a href="/index.zh.html">中文</a> · <a href="/index.de.html">Deutsch</a> · <a href="/index.fr.html">Français</a> · <a href="/index.es.html">Español</a></nav>
+    <div class="hero">
+      <h1>すべてのウィンドウを、完璧なグリッドに。<br><span class="g">ワンクリックで。</span></h1>
+      <p class="sub">GridTile は Windows 11 のすべてのタイトルバーに小さなグリッドボタンを追加します。クリックで散らばったウィンドウが均等なレイアウトに整列。もう一度クリックで行と列を反転、ダブルクリックで元に戻ります。</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">GridTile を入手 — $0.99</a>
+        <a class="btn btn-ghost" href="#how">使い方を見る</a>
+      </div>
+      <figure class="shot" style="margin-inline:auto">
+        <img src="/assets/hero.png" width="1600" height="1000" alt="暗いデスクトップの3×2グリッドに整列した6つのウィンドウ。各タイトルバーに最小化ボタン隣のグリッドボタンが表示されています。">
+      </figure>
+    </div>
+    <section id="features" aria-labelledby="h-features"><h2 id="h-features">ボタン1つで十分な理由</h2>
+      <div class="grid3">
+        <div class="card"><div class="ic">⊞</div><h3>すべてのウィンドウにキャプションボタン</h3>
+          <p>Windows 11 スタイルのグリッドglyphが最小化ボタンの左に常駐。ウィンドウに追従し、ライト/ダークテーマに自動対応します。</p></div>
+        <div class="card"><div class="ic">⇄</div><h3>並べ替えず、反転だけ</h3>
+          <p>ウィンドウ2つは分割方向の入れ替え。4つはセルを維持したまま位置交換。5つ以上は新しいグリッドに再分割。</p></div>
+        <div class="card"><div class="ic">⟲</div><h3>チェーン取り消し</h3>
+          <p>ダブルクリックでクリック連鎖全体を巻き戻し。すべてのウィンドウが開始時の位置に戻ります。</p></div>
+        <div class="card"><div class="ic">🖥</div><h3>マルチモニター対応</h3>
+          <p>モニターごとに方向状態を保持。縦型・混在DPIの環境でも正しく動作します。</p></div>
+        <div class="card"><div class="ic">⌨</div><h3>キーボード対応</h3>
+          <p>ホットキー: Win+Ctrl+G 整列、Win+Ctrl+Shift+G 取り消し、Alt+Shift+T レイアウト切替。</p></div>
+        <div class="card"><div class="ic">🔒</div><h3>必要なときだけ</h3>
+          <p>シェルへの常設フックなし、常時動作なし、データ収集なし。トレイに待機し、指示があるまで動きません。</p></div>
+      </div>
+    </section>
+    <section id="how" aria-labelledby="h-how"><h2 id="h-how">使い方</h2>
+      <div class="grid2">
+        <div class="card"><ol class="steps">
+            <li>タイトルバーのグリッドボタンをクリック — そのモニターのすべての整列対象ウィンドウが均等なグリッドにスナップ。</li>
+            <li>もう一度クリック — レイアウトが行⇄列で反転し、セルの位置は変わりません。</li>
+            <li>3回目のクリック — 反転を戻します。</li>
+            <li>ダブルクリック — クリック連鎖全体を取り消し、元の状態に復元。</li>
+        </ol></div>
+        <div class="card"><h3>対象ユーザー</h3><p>エディタとターミナルを並べる開発者、ダッシュボードとブラウザを並べる分析担当者、「このウィンドウを整列させたい」と呟いたことがあるすべての方。Windows 11 (64-bit)、Microsoft Store 配布、アカウント単位ライセンス。</p></div>
+      </div>
+    </section>
+    <section id="faq" aria-labelledby="h-faq"><h2 id="h-faq">FAQ</h2>
+      <details><summary>勝手にウィンドウを動かしませんか？</summary>
+        <p>いいえ。ボタンまたはホットキーを押したときだけ整列します。自動配置は一切行いません。</p></details>
+      <details><summary>全画面ゲームやダイアログは？</summary>
+        <p>ツールウィンドウ・ダイアログ・整列不可の表面は自動的にスキップされます。通常のアプリウィンドウのみグリッドに参加します。</p></details>
+      <details><summary>価格は？</summary>
+        <p>$0.99 です。プロジェクト継続に十分な金額で、不満を言うより買うほうが早い価格です。トライアル・返金・更新はストアが処理します。</p></details>
+      <details><summary>データ収集は？</summary>
+        <p>まったくありません。アナリティクスなし、アカウントなし、アプリからの通信なし。プライバシーポリシーをご確認ください。</p></details>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 GridTile</span>
+      <a class="link" href="/privacy.html">プライバシーポリシー</a>
+      <a class="link" href="https://github.com/sovit79">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
