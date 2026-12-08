@@ -268,6 +268,15 @@ dwmapi.DwmGetWindowAttribute.restype = ctypes.HRESULT
 dwmapi.DwmGetWindowAttribute.argtypes = [
     wintypes.HWND, wintypes.DWORD, ctypes.c_void_p, wintypes.DWORD,
 ]
+user32.SendMessageTimeoutW.restype = ctypes.c_size_t
+user32.SendMessageTimeoutW.argtypes = [
+    wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+    ctypes.c_uint, ctypes.c_uint, ctypes.POINTER(ctypes.c_size_t),
+]
+user32.EnumChildWindows.restype = wintypes.BOOL
+user32.EnumChildWindows.argtypes = [
+    wintypes.HWND, _enum_windows_proc, wintypes.LPARAM,
+]
 
 
 # --------------------------------------------------------------- process/misc
@@ -304,14 +313,19 @@ def get_pid(hwnd: int) -> int:
     return int(pid.value)
 
 
-_NAME_CACHE: dict[int, str] = {}
+_NAME_CACHE: dict[int, tuple[float, str]] = {}
+_NAME_CACHE_TTL = 5.0
+_NAME_CACHE_MAX = 512
 
 
 def process_name(pid: int) -> str:
     """Executable name for a pid ('' when it cannot be read)."""
+    import time
+
+    now = time.monotonic()
     cached = _NAME_CACHE.get(pid)
-    if cached is not None:
-        return cached
+    if cached is not None and now - cached[0] < _NAME_CACHE_TTL:
+        return cached[1]
     PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
     name = ""
     handle = kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, False, pid)
@@ -327,7 +341,9 @@ def process_name(pid: int) -> str:
             name = ""
         finally:
             kernel32.CloseHandle(handle)
-    _NAME_CACHE[pid] = name
+    if len(_NAME_CACHE) >= _NAME_CACHE_MAX:
+        _NAME_CACHE.clear()
+    _NAME_CACHE[pid] = (now, name)
     return name
 
 
@@ -380,48 +396,32 @@ def _get_class(hwnd: int) -> str:
 
 
 # ------------------------------------------------------- Store package ids
-class _GUID(ctypes.Structure):
-    _fields_ = [("Data1", wintypes.DWORD), ("Data2", wintypes.WORD),
-                ("Data3", wintypes.WORD),
-                ("Data4", wintypes.BYTE * 8)]
-
-
-class _PropertyKey(ctypes.Structure):
-    _fields_ = [("fmtid", _GUID), ("pid", wintypes.DWORD)]
-
-
-class _PropVariant(ctypes.Structure):
-    class _U(ctypes.Union):
-        _fields_ = [("pwszVal", wintypes.LPWSTR),
-                    ("uhValQuad", ctypes.c_ulonglong)]
-    _anonymous_ = ("u",)
-    _fields_ = [("vt", wintypes.WORD), ("wReserved1", wintypes.WORD),
-                ("wReserved2", wintypes.WORD), ("wReserved3", wintypes.WORD),
-                ("u", _U)]
-
-
-def _guid(data1: int, data2: int, data3: int, tail: bytes) -> _GUID:
-    g = _GUID()
-    g.Data1 = data1
-    g.Data2 = data2
-    g.Data3 = data3
-    for i, v in enumerate(tail):
-        g.Data4[i] = v
-    return g
-
-
-_IID_IPropertyStore = _guid(0x886D8EEB, 0x8CF2, 0x4446,
-                            bytes([0x8D, 0x02, 0xCD, 0xBA, 0x1D, 0xBD,
-                                   0xCF, 0x99]))
-_PKEY_AppUserModel_ID = _PropertyKey(
-    _guid(0x9F4C2855, 0x9F79, 0x4B39,
-          bytes([0xA8, 0xD7, 0xE1, 0xD4, 0x2D, 0x1A, 0x15, 0xEC])), 5)
-
 #: Microsoft Corporation's Store publisher hash.
 MICROSOFT_PUBLISHER_HASH = "8wekyb3d8bbwe"
 
-
 PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+
+
+def _uwp_child_pid(hwnd: int) -> int:
+    """For UWP apps hosted inside ApplicationFrameHost.exe, find the real app PID."""
+    host_pid = get_pid(hwnd)
+    found = [0]
+
+    def _cb(child, _lparam):
+        handle = int(ctypes.cast(child, ctypes.c_void_p).value or 0)
+        if not handle:
+            return True
+        cpid = get_pid(handle)
+        if cpid and cpid != host_pid:
+            found[0] = cpid
+            return False
+        return True
+
+    try:
+        user32.EnumChildWindows(wintypes.HWND(hwnd), _enum_windows_proc(_cb), 0)
+    except Exception:
+        pass
+    return found[0]
 
 
 def process_image_path(pid: int) -> str:
@@ -473,6 +473,10 @@ def app_user_model_id(hwnd: int) -> str:
     """The packaged app identity of *hwnd* ("Family!App"), "" for Win32."""
     pid = get_pid(hwnd)
     fam = package_family(pid)
+    if not fam and process_name(pid) == "applicationframehost.exe":
+        child_pid = _uwp_child_pid(hwnd)
+        if child_pid:
+            fam = package_family(child_pid)
     return (fam + "!App") if fam else ""
 
 
@@ -653,13 +657,32 @@ def list_monitors(*, refresh: bool = False) -> list[MonitorInfo]:
     return monitors
 
 
+def _fallback_monitor() -> MonitorInfo:
+    """Non-recursive fallback monitor when Win32 monitor lookup returns NULL."""
+    monitors = list_monitors()
+    if monitors:
+        return next((m for m in monitors if m.is_primary), monitors[0])
+    return MonitorInfo(1, 0, 0, 1920, 1080, 0, 0, 1920, 1040, True, "DEFAULT")
+
+
+def _match_monitor_index(info: MonitorInfo) -> MonitorInfo:
+    """Attach the canonical 1-based index from list_monitors() to *info*."""
+    for m in list_monitors():
+        if (m.name and m.name == info.name) or (
+            m.left == info.left and m.top == info.top
+            and m.right == info.right and m.bottom == info.bottom
+        ):
+            return MonitorInfo(**{**vars(info), "index": m.index})
+    return info
+
+
 def monitor_for_window(hwnd: int) -> MonitorInfo:
     handle = int(ctypes.cast(
         user32.MonitorFromWindow(wintypes.HWND(hwnd), MONITOR_DEFAULTTONEAREST),
         ctypes.c_void_p,
     ).value or 0)
     info = _monitor_from_handle(handle) if handle else None
-    return info or foreground_monitor()
+    return _match_monitor_index(info) if info else _fallback_monitor()
 
 
 def monitor_for_point(x: int, y: int) -> MonitorInfo:
@@ -668,7 +691,7 @@ def monitor_for_point(x: int, y: int) -> MonitorInfo:
         ctypes.c_void_p,
     ).value or 0)
     info = _monitor_from_handle(handle) if handle else None
-    return info or foreground_monitor()
+    return _match_monitor_index(info) if info else _fallback_monitor()
 
 
 def foreground_monitor() -> MonitorInfo:
@@ -707,10 +730,6 @@ class MINMAXINFO(ctypes.Structure):
 def min_track(hwnd: int) -> tuple[int, int]:
     """The smallest width/height this window will accept."""
     info = MINMAXINFO()
-    user32.SendMessageTimeoutW.restype = ctypes.c_size_t
-    user32.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT,
-        wintypes.WPARAM, wintypes.LPARAM, ctypes.c_uint, ctypes.c_uint,
-        ctypes.POINTER(ctypes.c_size_t)]
     res = ctypes.c_size_t(0)
     ok = bool(user32.SendMessageTimeoutW(
         wintypes.HWND(hwnd), 0x0024,  # WM_GETMINMAXINFO

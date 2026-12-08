@@ -183,7 +183,8 @@ def _balanced_cells(count: int, ax: int, ay: int, aw: int, ah: int,
     inner_w = max(1, aw - 2 * opts.margin)
     inner_h = max(1, ah - 2 * opts.margin)
     rows, _cols = grid_shape(count, inner_w, inner_h,
-                             opts.target_aspect, "balanced")
+                             opts.target_aspect, "balanced",
+                             opts.min_cell_width, opts.min_cell_height)
     sizes = balanced_rows(count, rows)
 
     heights = _split_track(inner_h, len(sizes), opts.gap)
@@ -199,7 +200,9 @@ def _uniform_cells(count: int, ax: int, ay: int, aw: int, ah: int,
                    opts: GridOptions) -> list[Cell]:
     inner_w = max(1, aw - 2 * opts.margin)
     inner_h = max(1, ah - 2 * opts.margin)
-    rows, cols = grid_shape(count, inner_w, inner_h, opts.target_aspect, "uniform")
+    rows, cols = grid_shape(count, inner_w, inner_h, opts.target_aspect,
+                            "uniform", opts.min_cell_width,
+                            opts.min_cell_height)
     col_w = (inner_w - opts.gap * (cols - 1)) // cols
     row_h = (inner_h - opts.gap * (rows - 1)) // rows
     if col_w < 1 or row_h < 1:
@@ -268,7 +271,8 @@ def plan_oriented(count: int, area: Cell, opts: GridOptions | None = None,
 
     if opts.mode == "uniform":
         rows, cols = grid_shape(count, inner_w, inner_h,
-                                opts.target_aspect, "uniform")
+                                opts.target_aspect, "uniform",
+                                opts.min_cell_width, opts.min_cell_height)
         new_rows, new_cols = cols, rows
         col_w = (inner_w - opts.gap * (new_cols - 1)) // new_cols
         row_h = (inner_h - opts.gap * (new_rows - 1)) // new_rows
@@ -282,11 +286,12 @@ def plan_oriented(count: int, area: Cell, opts: GridOptions | None = None,
         for k in range(count):
             r, c = divmod(k, cols)
             cells.append((ox + r * (col_w + opts.gap),
-                          oy + c * (row_h + opts.gap), row_h, col_w))
+                          oy + c * (row_h + opts.gap), col_w, row_h))
         return cells
 
     rows, _cols = grid_shape(count, inner_w, inner_h,
-                             opts.target_aspect, "balanced")
+                             opts.target_aspect, "balanced",
+                             opts.min_cell_width, opts.min_cell_height)
     sizes = balanced_rows(count, rows)
     vsizes = transposed_structure(sizes)
     heights = _split_track(inner_h, len(vsizes), opts.gap)
@@ -315,7 +320,9 @@ def layout_report(count: int, area: Cell, opts: GridOptions | None = None) -> st
     if not cells:
         return "0 windows -> nothing to do"
     rows, cols = grid_shape(count, area[2] - 2 * opts.margin,
-                            area[3] - 2 * opts.margin, opts.target_aspect, opts.mode)
+                            area[3] - 2 * opts.margin, opts.target_aspect,
+                            opts.mode, opts.min_cell_width,
+                            opts.min_cell_height)
     widths = sorted({c[2] for c in cells})
     heights = sorted({c[3] for c in cells})
     return (f"{count} windows -> {rows}x{cols} grid "

@@ -145,6 +145,34 @@ def test_count_zero_and_bad_area():
     assert plan_oriented(3, (0, 0, 0, 500), OPTS, "v") == []
 
 
+def test_uniform_vertical_keeps_width_and_height_in_order():
+    uopts = GridOptions(mode="uniform", gap=8, margin=8)
+    for count in (2, 3, 4, 6):
+        cells = plan_oriented(count, AREA, uopts, "v")
+        assert len(cells) == count
+        ax, ay, aw, ah = AREA
+        for x, y, cw, ch in cells:
+            assert x >= ax and y >= ay
+            assert x + cw <= ax + aw + 1
+            assert y + ch <= ay + ah + 1
+        for i in range(len(cells)):
+            for j in range(i + 1, len(cells)):
+                assert _overlap(cells[i], cells[j]) == 0
+    # 2 windows in uniform v must be wide stacked rows, not tall thin strips
+    v2 = plan_oriented(2, (0, 0, 1920, 1040), GridOptions(mode="uniform"), "v")
+    assert v2 == [(0, 0, 1920, 520), (0, 520, 1920, 520)], v2
+
+
+def test_min_cell_constraints_reach_plan_grid_and_oriented():
+    opts = GridOptions(min_cell_width=1000)
+    # 1920 wide with min_cell_width=1000 can only fit 1 column -> 4 stacked rows
+    cells = plan_grid(4, (0, 0, 1920, 1040), opts)
+    assert len(cells) == 4
+    assert all(c[2] == 1920 for c in cells), cells
+    cells_h = plan_oriented(4, (0, 0, 1920, 1040), opts, "h")
+    assert cells_h == cells
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted(globals().items()):

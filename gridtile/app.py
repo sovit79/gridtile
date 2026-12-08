@@ -29,7 +29,7 @@ from .layout import plan_grid
 from .uiwin import FloatingButton, UiThread
 from .traywin import TrayIcon
 
-CORNERS = ("top-right", "top-left", "bottom-right")
+CORNERS = ("top-right", "top-left", "bottom-right", "bottom-left")
 
 
 class SingleInstance:
@@ -40,8 +40,14 @@ class SingleInstance:
 
         self._ctypes = ctypes
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        kernel32.CreateMutexW.argtypes = [
+            ctypes.c_void_p, ctypes.c_int, ctypes.c_wchar_p,
+        ]
+        kernel32.CreateMutexW.restype = ctypes.c_void_p
+        kernel32.CloseHandle.argtypes = [ctypes.c_void_p]
+        kernel32.CloseHandle.restype = ctypes.c_int
         self._handle = kernel32.CreateMutexW(None, False, f"Local\\{name}")
-        self._already = kernel32.GetLastError() == 183  # ERROR_ALREADY_EXISTS
+        self._already = ctypes.get_last_error() == 183  # ERROR_ALREADY_EXISTS
         self._kernel32 = kernel32
 
     @property
@@ -51,7 +57,6 @@ class SingleInstance:
     def release(self) -> None:
         try:
             if self._handle:
-                self._kernel32.ReleaseMutex(self._handle)
                 self._kernel32.CloseHandle(self._handle)
         except Exception:
             pass
@@ -59,8 +64,10 @@ class SingleInstance:
 
 
 class App:
-    def __init__(self, settings: Settings | None = None) -> None:
+    def __init__(self, settings: Settings | None = None,
+                 instance_lock: SingleInstance | None = None) -> None:
         self.settings = (settings or load_settings()).normalized()
+        self._instance_lock = instance_lock
         self.snapshots: list[engine.Snapshot] = []
         self.press = engine.PressState()
         self.hotkeys = HotkeyManager()
@@ -124,8 +131,8 @@ class App:
         self._quit.set()
 
     # ------------------------------------------------------------- bindings
-    def _bind_hotkeys(self) -> dict[str, str]:
-        """Bind the three actions, falling back when one is already owned.
+    def _bind_hotkeys(self, only: "list[str] | None" = None) -> dict[str, str]:
+        """Bind the requested actions, falling back when one is already owned.
 
         Returns the specs that actually took effect, which also become the new
         saved settings so the tray tooltip and the config stay truthful.
@@ -140,9 +147,12 @@ class App:
             "undo": lambda: self.submit(self.undo),
             "cycle": lambda: self.submit(self.cycle),
         }
+        already_bound = self.hotkeys.bound()
+        targets = only if only is not None else list(configured.keys())
         bound: dict[str, str] = {}
-        for name, spec in configured.items():
-            if not spec:
+        for name in targets:
+            spec = configured.get(name, "")
+            if not spec or name in already_bound:
                 continue
             # The user's choice first, then the shipped alternates.
             candidates = [spec] + [s for s in HOTKEY_FALLBACKS[name] if s != spec]
@@ -205,11 +215,11 @@ class App:
             "undo": lambda: self.submit(self.undo),
             "cycle_layout": lambda: self.submit(self.cycle),
             "cycle_order": lambda: self.submit(self.cycle_order),
-            "cycle_corner": self.cycle_corner,
-            "toggle_preview": self.toggle_preview,
-            "toggle_button": self.toggle_button,
-            "toggle_winbtn": self.toggle_window_buttons,
-            "toggle_msonly": self.toggle_ms_only,
+            "cycle_corner": lambda: self.submit(self.cycle_corner),
+            "toggle_preview": lambda: self.submit(self.toggle_preview),
+            "toggle_button": lambda: self.submit(self.toggle_button),
+            "toggle_winbtn": lambda: self.submit(self.toggle_window_buttons),
+            "toggle_msonly": lambda: self.submit(self.toggle_ms_only),
             "restart": self.restart,
             "quit": self.request_quit,
         }
@@ -257,7 +267,11 @@ class App:
         return result
 
     def undo(self) -> int:
-        count = engine.undo_last(self.snapshots)
+        count = 0
+        if self.press.chain > 0:
+            count = engine.chain_undo(self.snapshots, self.press.chain)
+        if not count:
+            count = engine.undo_last(self.snapshots)
         self.press.reset()
         if count:
             self._toast(f"restored {count} windows")
@@ -373,22 +387,26 @@ class App:
         self.ui.post(lambda: self.ui.winbtns.sync(infos))
 
     def restart(self) -> None:
-        """Relaunch a fresh process, then let this one die."""
+        """Release the single-instance mutex, relaunch a fresh process, then quit."""
         import os
         import subprocess
         import sys
 
         log("restarting")
-        flags = 0x00000008 if hasattr(subprocess, "DETACHED_PROCESS") else 0
+        # Release the mutex first so the new process does not think we are
+        # still holding the slot and exit immediately.
+        if self._instance_lock is not None:
+            self._instance_lock.release()
+        flags = getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
         try:
             if getattr(sys, "frozen", False):
-                subprocess.Popen([sys.executable], creationflags=0x00000008)
+                subprocess.Popen([sys.executable], creationflags=flags)
             else:
                 env = dict(os.environ)
                 subprocess.Popen(
                     [sys.executable, "-m", "gridtile"],
                     cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    creationflags=0x00000008,
+                    creationflags=flags,
                     env=env,
                 )
         except Exception as exc:
@@ -454,15 +472,22 @@ class App:
         """Retry unclaimed hotkeys occasionally.
 
         Another app may own the key at startup and release it later, and the
-        tray should not be permanently stuck on "no hotkey".
+        tray should not be permanently stuck on "no hotkey". Disabled (empty)
+        hotkeys and already-bound hotkeys are never touched.
         """
         if time.time() - self._last_rebind < 20:
             return
         self._last_rebind = time.time()
-        missing = [n for n in ("tile", "undo", "cycle")
-                   if n not in self.hotkeys.bound()]
+        configured = {
+            "tile": self.settings.tile_hotkey,
+            "undo": self.settings.undo_hotkey,
+            "cycle": self.settings.cycle_hotkey,
+        }
+        bound = self.hotkeys.bound()
+        missing = [n for n, spec in configured.items()
+                   if spec and n not in bound]
         if missing:
-            self._bind_hotkeys()
+            self._bind_hotkeys(only=missing)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -499,7 +524,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.list or args.dry_run:
         w.enable_dpi_awareness()
-        windows = w.list_windows(include_minimized=settings.include_minimized)
+        windows = [
+            win for win in w.list_windows(include_minimized=settings.include_minimized)
+            if engine.passes_filter(win, settings)
+        ]
         if args.list:
             print(f"{len(windows)} tilable window(s)")
             for win in windows:
@@ -538,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
         print("GridTile is already running (check the system tray).")
         return 0
     try:
-        return App(settings).run()
+        return App(settings, instance_lock=lock).run()
     finally:
         lock.release()
 

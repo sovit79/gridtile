@@ -30,6 +30,9 @@ WNDPROC = ctypes.WINFUNCTYPE(
 )
 
 # ----------------------------------------------------------------- constants
+CS_DBLCLKS = 0x0008
+GW_HWNDPREV = 3
+
 WS_POPUP = 0x80000000
 WS_VISIBLE = 0x10000000
 WS_CHILD = 0x40000000
@@ -200,6 +203,15 @@ def _declare() -> None:
     u.IsWindow.argtypes = [HWND_T]
     u.SetForegroundWindow.argtypes = [HWND_T]
     u.GetForegroundWindow.restype = HWND_T
+    u.GetWindow.argtypes = [HWND_T, wintypes.UINT]
+    u.GetWindow.restype = HWND_T
+    u.ValidateRect.argtypes = [HWND_T, ctypes.POINTER(RECT)]
+    u.ValidateRect.restype = wintypes.BOOL
+    u.RegisterWindowMessageW.argtypes = [wintypes.LPCWSTR]
+    u.RegisterWindowMessageW.restype = wintypes.UINT
+    if hasattr(u, "GetDpiForWindow"):
+        u.GetDpiForWindow.argtypes = [HWND_T]
+        u.GetDpiForWindow.restype = wintypes.UINT
 
     # Careful with the order here: UpdateLayeredWindow takes the BLENDFUNCTION
     # pointer *before* dwFlags. Swapping them hands GDI a small integer where it
@@ -320,7 +332,8 @@ def unpack_lparam(lparam) -> tuple[int, int]:
 _registered: dict[str, WNDPROC] = {}
 
 
-def register_class(class_name: str, wndproc, *, cursor: int | None = IDC_HAND) -> None:
+def register_class(class_name: str, wndproc, *, cursor: int | None = IDC_HAND,
+                   style: int = CS_DBLCLKS) -> None:
     """Register a window class once per process.
 
     *wndproc* is a Python callable; the WNDPROC wrapper is kept alive in
@@ -332,6 +345,7 @@ def register_class(class_name: str, wndproc, *, cursor: int | None = IDC_HAND) -
     proc = wndproc if isinstance(wndproc, WNDPROC) else WNDPROC(wndproc)
     wc = WNDCLASSEXW()
     wc.cbSize = ctypes.sizeof(wc)
+    wc.style = style
     wc.lpfnWndProc = proc
     wc.hInstance = instance()
     wc.hCursor = as_handle(user32.LoadCursorW(None, cursor)) if cursor else None
@@ -433,7 +447,30 @@ def dpi_scale() -> float:
     return max(1.0, dpi / 96.0)
 
 
+def dpi_scale_for_window(hwnd: int) -> float:
+    """Per-window DPI scale (falls back to primary monitor scale)."""
+    if hwnd and hasattr(user32, "GetDpiForWindow"):
+        try:
+            dpi = int(user32.GetDpiForWindow(h(hwnd)) or 0)
+            if dpi > 0:
+                return max(1.0, dpi / 96.0)
+        except Exception:
+            pass
+    return dpi_scale()
+
+
 # ------------------------------------------------------- layered window paint
+def premultiply_bgra(image) -> bytes:
+    """Convert a PIL image to premultiplied BGRA bytes for UpdateLayeredWindow.
+
+    Win32 AC_SRC_ALPHA requires RGB channels to be pre-multiplied by alpha;
+    passing straight RGBA causes overbright halos and milky translucent plates.
+    """
+    if image.mode != "RGBA":
+        image = image.convert("RGBA")
+    return image.convert("RGBa").tobytes("raw", "BGRa")
+
+
 def blit_image(hwnd, image, x: int, y: int) -> bool:
     """Push an RGBA PIL image onto a layered window at physical coordinates."""
     if image.mode != "RGBA":
@@ -461,7 +498,7 @@ def blit_image(hwnd, image, x: int, y: int) -> bool:
         return False
     original = gdi32.SelectObject(mem_dc, bitmap)
     try:
-        raw = image.tobytes("raw", "BGRA")
+        raw = premultiply_bgra(image)
         ctypes.memmove(bits, raw, len(raw))
         size = SIZE(width, height)
         source = POINTL(0, 0)

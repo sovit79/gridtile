@@ -33,7 +33,7 @@ T = {
  "cta": "GridTile 구매 — $0.99",
  "cta2": "작동 방식 보기",
  "h_features": "버튼 하나로 충분한 이유",
- "f": [["⊞","모든 창에 캡션 버튼","윈도우 11 스타일의 그리드 글자가 최소화 버튼 바로 왼쪽에 자리하며 창을 따라다니고 라이트·다크 테마에 자동 대응합니다."],
+ "f": [["⊞","모든 창에 캡션 버튼","윈도우 11 스타일의 그리드 아이콘이 최소화 버튼 바로 왼쪽에 자리하며 창을 따라다니고 라이트·다크 테마에 자동 대응합니다."],
        ["⇄","재배치가 아닌 전환","창 2개는 분할 방향만 바뀌고, 4개는 칸을 유지한 채 위치를 교환하며, 5개 이상은 새 그리드로 재분할됩니다."],
        ["⟲","연쇄 되돌리기","더블클릭하면 클릭 체인 전체가 되돌아가 모든 창이 시작 위치와 크기로 돌아옵니다."],
        ["🖥","멀티 모니터 지원","모니터마다 방향 상태가 따로 저장되어 세로 화면·혼합 DPI·모니터별 범위를 모두 지원합니다."],
@@ -61,7 +61,7 @@ T = {
  "cta": "GridTile を入手 — $0.99",
  "cta2": "使い方を見る",
  "h_features": "ボタン1つで十分な理由",
- "f": [["⊞","すべてのウィンドウにキャプションボタン","Windows 11 スタイルのグリッドglyphが最小化ボタンの左に常駐。ウィンドウに追従し、ライト/ダークテーマに自動対応します。"],
+ "f": [["⊞","すべてのウィンドウにキャプションボタン","Windows 11 スタイルのグリッドアイコンが最小化ボタンの左に常駐。ウィンドウに追従し、ライト/ダークテーマに自動対応します。"],
        ["⇄","並べ替えず、反転だけ","ウィンドウ2つは分割方向の入れ替え。4つはセルを維持したまま位置交換。5つ以上は新しいグリッドに再分割。"],
        ["⟲","チェーン取り消し","ダブルクリックでクリック連鎖全体を巻き戻し。すべてのウィンドウが開始時の位置に戻ります。"],
        ["🖥","マルチモニター対応","モニターごとに方向状態を保持。縦型・混在DPIの環境でも正しく動作します。"],
@@ -145,7 +145,7 @@ T = {
  "cta": "Obtenir GridTile — 0,99 $",
  "cta2": "Comment ça marche",
  "h_features": "Pourquoi un bouton suffit",
- "f": [["⊞","Un bouton dans chaque barre de titre","Glyph grille style Windows 11 à gauche du bouton réduire, suit la fenêtre et s'adapte aux thèmes clair/sombre."],
+ "f": [["⊞","Un bouton dans chaque barre de titre","Icône de grille style Windows 11 à gauche du bouton réduire, suit la fenêtre et s'adapte aux thèmes clair/sombre."],
        ["⇄","Retourner, pas remélanger","Deux fenêtres : la direction change. Quatre : les cellules restent, les fenêtres s'échangent. Cinq et plus : nouvelle grille."],
        ["⟲","Annulation en chaîne","Double-cliquez pour défaire toute la chaîne de clics — chaque fenêtre retrouve sa place."],
        ["🖥","Multi-écran","Chaque moniteur garde son propre état d'orientation ; format portrait et DPI mixtes pris en charge."],
@@ -198,9 +198,8 @@ SWITCH_CLASS = "lang-switch"
 
 
 def build_switcher(current: str) -> str:
-    en_href = "index.html" if current == "en" else f"index.{current}.html"
     en_cur = ' aria-current="page"' if current == "en" else ""
-    parts = [f'<a href="/{en_href}"{en_cur}>English</a>']
+    parts = [f'<a href="/"{en_cur}>English</a>']
     for code, (label, _) in LANGS.items():
         cur = ' aria-current="page"' if code == current else ""
         parts.append(f'<a href="/index.{code}.html"{cur}>{label}</a>')
@@ -221,8 +220,7 @@ def hreflang_block(canonical_lang: str) -> str:
     lines = ['<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/">',
              '<link rel="alternate" hreflang="en" href="https://gridtile.xyz/">']
     for code in LANGS:
-        href = ("https://gridtile.xyz/" if code == "ko"
-                else f"https://gridtile.xyz/index.{code}.html")
+        href = f"https://gridtile.xyz/index.{code}.html"
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{href}">')
     return "\n".join(lines)
 
@@ -243,7 +241,7 @@ def render(lang: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{d["title"]}</title>
 <meta name="description" content="{d["desc"]}">
-<link rel="canonical" href="{"https://gridtile.xyz/" if lang=="ko" else f"https://gridtile.xyz/index.{lang}.html"}">
+<link rel="canonical" href="{f"https://gridtile.xyz/index.{lang}.html"}">
 {hreflang_block(lang)}
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d1117">
@@ -335,7 +333,7 @@ def main() -> None:
     if SWITCH_CLASS not in eng:
         inject = hreflang_block("en") + "\n<style>" + HEAD_CSS + "</style>"
         eng = eng.replace("</head>", inject + "\n</head>")
-        sw = '<div class="wrap">' + build_switcher("en") + "</div>"
+        sw = build_switcher("en")
         eng = eng.replace('<div class="hero">', sw + '\n    <div class="hero">')
         open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(eng)
         print("updated index.html")

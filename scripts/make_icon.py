@@ -59,6 +59,13 @@ def main() -> int:
         path = os.path.join(ASSETS, name)
         img.save(path)
         print("wrote", path)
+    # MSIX Wide310x150Logo: true 310x150 wide banner with centered glyph.
+    wide = Image.new("RGBA", (310, 150), (0, 0, 0, 0))
+    wide_glyph = render(112)
+    wide.paste(wide_glyph, ((310 - 112) // 2, (150 - 112) // 2), wide_glyph)
+    wide_path = os.path.join(ASSETS, "gridtile-310x150.png")
+    wide.save(wide_path)
+    print("wrote", wide_path)
     # Inno wizard image: tall canvas with the glyph centered near the top.
     wiz = Image.new("RGBA", (164, 314), (16, 19, 26, 255))
     glyph = render(120)

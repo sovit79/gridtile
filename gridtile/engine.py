@@ -133,16 +133,18 @@ def windows_for_monitor(monitor: w.MonitorInfo,
                         settings: Settings) -> list[w.WindowInfo]:
     """Windows whose centre currently sits on *monitor*."""
     out: list[w.WindowInfo] = []
+    fg = w.get_foreground_window()
+    fg_monitor_index = (w.monitor_for_window(fg).index if fg else 0)
     for win in w.list_windows(include_minimized=settings.include_minimized):
         if not passes_filter(win, settings):
             continue
         if win.minimized:
-            # A minimized window has no usable position; attach it to the
-            # monitor that owns the foreground window so it gets un-hidden.
-            if w.get_foreground_window() and w.monitor_for_window(
-                w.get_foreground_window()
-            ).index == monitor.index:
-                out.append(win)
+            # A minimized window has no usable position; attach it to a single
+            # monitor (the foreground monitor when known, else primary) so
+            # monitor_scope="all" never tiles the same window twice.
+            if fg_monitor_index:
+                if monitor.index == fg_monitor_index:
+                    out.append(win)
             elif monitor.is_primary:
                 out.append(win)
             continue
@@ -173,6 +175,8 @@ def _place(hwnd: int, cell: Cell, settings: Settings) -> None:
 def _animate(hwnd: int, start: Cell, target: Cell, steps: int,
              frame_ms: float = 0.008) -> None:
     """Glide a window from *start* to *target* (small, cheap frames)."""
+    if w.is_maximized(hwnd) or w.is_minimized(hwnd):
+        w.restore(hwnd)
     if steps <= 0:
         w.set_window_rect(hwnd, *target)
         return
@@ -412,19 +416,22 @@ def chain_undo(store: "list[Snapshot]", chain_id: int) -> int:
 
 def _clamp_to_monitor(hwnd: int, cell: Cell, area: Cell,
                       settings: Settings) -> Cell:
-    """Never leave a window hanging off the right/left edge.
+    """Never leave a window hanging off the right or bottom edge.
 
     Apps clamp their own size to a minimum; when a cell is smaller than
-    that, SetWindowPos grows the window past the cell. Pull the x back so
-    the grown window still ends inside the monitor.
+    that, SetWindowPos grows the window past the cell. Pull x/y back only
+    when the grown window would actually overflow the monitor edge.
     """
     x, y, wd, ht = cell
-    min_w, _min_h = w.min_track(hwnd)
-    if not min_w:
-        return cell
+    min_w, min_h = w.min_track(hwnd)
     right = area[0] + area[2]
-    if wd < min_w:
-        x = max(area[0], right - min_w)
+    bottom = area[1] + area[3]
+    eff_w = max(wd, min_w) if min_w else wd
+    eff_h = max(ht, min_h) if min_h else ht
+    if min_w and x + eff_w > right:
+        x = max(area[0], right - eff_w)
+    if min_h and y + eff_h > bottom:
+        y = max(area[1], bottom - eff_h)
     return (x, y, wd, ht)
 
 

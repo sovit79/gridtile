@@ -211,16 +211,21 @@ class TrayIcon(api.MessageThread):
         self.icon = 0
         self.added = False
         self.state = {"preview": True, "button": True, "winbtn": True,
-                      "layout": "balanced",
+                      "msonly": False, "layout": "balanced",
                       "order": "zorder", "corner": "top-right"}
         self._proc = None
+        self._taskbar_created = 0
 
     # ------------------------------------------------------- MessageThread
     def on_start(self) -> bool:
         self._proc = api.WNDPROC(self._message)
-        api.register_class(CLASS, self._proc, cursor=None)
-        self.hwnd = api.create_window(CLASS, "GridTile tray", style=0,
-                                     message_only=True)
+        api.register_class(CLASS, self._proc, cursor=None, style=0)
+        # Hidden top-level window (not HWND_MESSAGE) so we receive the
+        # TaskbarCreated broadcast when explorer.exe restarts.
+        self.hwnd = api.create_window(CLASS, "GridTile tray", style=0)
+        self._taskbar_created = int(
+            api.user32.RegisterWindowMessageW("TaskbarCreated") or 0
+        )
         self.icon = self._make_icon()
         self.added = bool(shell32.Shell_NotifyIconW(NIM_ADD,
                                                    ctypes.byref(self._data())))
@@ -246,6 +251,10 @@ class TrayIcon(api.MessageThread):
         msg = int(msg)
         if msg == WM_TRAY:
             self._on_event(int(lparam) & 0xFFFF)
+            return 0
+        if self._taskbar_created and msg == self._taskbar_created:
+            self.added = bool(shell32.Shell_NotifyIconW(
+                NIM_ADD, ctypes.byref(self._data())))
             return 0
         if msg == api.WM_DESTROY:
             return 0
@@ -339,6 +348,7 @@ class TrayIcon(api.MessageThread):
             api.h(self.hwnd), None,
         )
         api.user32.DestroyMenu(api.h(menu))
+        api.user32.PostMessageW(api.h(self.hwnd), api.WM_NULL, 0, 0)
         if choice:
             self._dispatch(int(choice))
 

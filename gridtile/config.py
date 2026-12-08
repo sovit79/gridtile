@@ -90,7 +90,7 @@ class Settings:
         )
         self.button_corner = (
             self.button_corner
-            if self.button_corner in ("top-right", "top-left", "bottom-right")
+            if self.button_corner in ("top-right", "top-left", "bottom-right", "bottom-left")
             else "top-right"
         )
         def _names(value):
@@ -126,13 +126,19 @@ def config_path() -> str:
 
 
 _LOG = os.path.join(config_dir(), "gridtile.log")
+_LOG_MAX_BYTES = 1024 * 1024  # 1 MiB
 
 
 def log(message: str) -> None:
-    """Append to the log file; the app runs without a console."""
+    """Append to the log file with simple rotation; the app has no console."""
     try:
         import datetime
 
+        if os.path.exists(_LOG) and os.path.getsize(_LOG) >= _LOG_MAX_BYTES:
+            try:
+                os.replace(_LOG, _LOG + ".1")
+            except OSError:
+                pass
         stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open(_LOG, "a", encoding="utf-8") as handle:
             handle.write(f"[{stamp}] {message}\n")

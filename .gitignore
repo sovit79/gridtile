@@ -17,6 +17,7 @@ venv/
 !docs/**/*.png
 _run.log
 *.log
+scratch-*.out
 
 # Local only
 config.local.json  

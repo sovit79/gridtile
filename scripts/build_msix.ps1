@@ -36,11 +36,14 @@ if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory -Path "$stage\images" -Force | Out-Null
 Copy-Item (Join-Path $root "installer\AppxManifest.xml") "$stage\AppxManifest.xml"
 Copy-Item $dist "$stage\content\GridTile" -Recurse
-Copy-Item (Join-Path $root "assets\gridtile-44.png")  "$stage\images\Square44x44Logo.png"
-Copy-Item (Join-Path $root "assets\gridtile-150.png") "$stage\images\Square150x150Logo.png"
-Copy-Item (Join-Path $root "assets\gridtile-310.png") "$stage\images\Square310x310Logo.png"
-Copy-Item (Join-Path $root "assets\gridtile-150.png") "$stage\images\Wide310x150Logo.png"
-Copy-Item (Join-Path $root "assets\gridtile-50.png")  "$stage\images\storelogo.png"
+if (-not (Test-Path (Join-Path $root "assets\gridtile-310x150.png"))) {
+    python (Join-Path $root "scripts\make_icon.py")
+}
+Copy-Item (Join-Path $root "assets\gridtile-44.png")      "$stage\images\Square44x44Logo.png"
+Copy-Item (Join-Path $root "assets\gridtile-150.png")     "$stage\images\Square150x150Logo.png"
+Copy-Item (Join-Path $root "assets\gridtile-310.png")     "$stage\images\Square310x310Logo.png"
+Copy-Item (Join-Path $root "assets\gridtile-310x150.png") "$stage\images\Wide310x150Logo.png"
+Copy-Item (Join-Path $root "assets\gridtile-50.png")      "$stage\images\storelogo.png"
 
 # --- pack -------------------------------------------------------------------
 if (Test-Path $out) { Remove-Item $out -Force }
@@ -49,10 +52,13 @@ Write-Host "packed: $out  size: $((Get-Item $out).Length)"
 
 # --- optional self-signing (local test only) --------------------------------
 if ($SelfSign) {
+    [xml]$manifestXml = Get-Content (Join-Path $root "installer\AppxManifest.xml")
+    $publisher = $manifestXml.Package.Identity.Publisher
+    if (-not $publisher) { $publisher = "CN=GridTile" }
     $cert = Get-ChildItem Cert:\CurrentUser\My |
-        Where-Object { $_.Subject -eq "CN=GridTile" } | Select-Object -First 1
+        Where-Object { $_.Subject -eq $publisher } | Select-Object -First 1
     if (-not $cert) {
-        $cert = New-SelfSignedCertificate -Type Custom -Subject "CN=GridTile" `
+        $cert = New-SelfSignedCertificate -Type Custom -Subject $publisher `
             -KeyUsage DigitalSignature -FriendlyName "GridTile test" `
             -CertStoreLocation "Cert:\CurrentUser\My" `
             -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")

@@ -57,8 +57,12 @@ class HotkeyError(ValueError):
 
 
 def parse_spec(spec: str) -> tuple[int, int]:
-    """Convert "win+ctrl+g" into a (modifiers, virtual-key) pair."""
-    parts = [p.strip().lower() for p in str(spec).replace("-", "+").split("+")]
+    """Convert "win+ctrl+g" (or "win-ctrl-g" / "ctrl+alt+-") into (mods, vk)."""
+    text = str(spec).strip()
+    if "+" in text:
+        parts = [p.strip().lower() for p in text.split("+")]
+    else:
+        parts = [p.strip().lower() for p in text.split("-")]
     parts = [p for p in parts if p]
     if not parts:
         raise HotkeyError("empty hotkey")
@@ -168,6 +172,12 @@ class HotkeyManager(api.MessageThread):
         mods, vk = parse_spec(spec)  # validate before touching the thread
 
         def work() -> int:
+            old_ident = self._idents.get(name)
+            if old_ident is not None:
+                api.user32.UnregisterHotKey(api.h(self._host), old_ident)
+                self._by_id.pop(old_ident, None)
+                self._idents.pop(name, None)
+                self._specs.pop(name, None)
             ident = self._next
             self._next += 1
             ok = api.user32.RegisterHotKey(api.h(self._host), ident, mods, vk)

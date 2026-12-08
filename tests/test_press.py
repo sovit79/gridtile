@@ -114,6 +114,33 @@ def test_chain_undo_zero_chain_is_noop():
     assert len(store) == 1
 
 
+def test_source_hwnd_scopes_press_to_its_monitor():
+    """A caption-button click tiles only the clicked window's monitor."""
+    import types
+    from gridtile import engine
+    from gridtile.config import Settings
+
+    m1 = types.SimpleNamespace(index=1, is_primary=True)
+    m2 = types.SimpleNamespace(index=2, is_primary=False)
+    real_list = engine.w.list_monitors
+    real_for = engine.w.monitor_for_window
+    real_fg = engine.w.foreground_monitor
+    try:
+        engine.w.list_monitors = lambda **_kw: [m1, m2]
+        engine.w.monitor_for_window = lambda hwnd: m2
+        engine.w.foreground_monitor = lambda: m2
+        settings = Settings(monitor_scope="all")
+        got = engine.monitor_areas(settings, source_hwnd=42)
+        assert got == [m2], got
+        # without a source the configured scope still rules
+        assert engine.monitor_areas(settings) == [m1, m2]
+        assert engine.monitor_areas(Settings(monitor_scope="current")) == [m2]
+    finally:
+        engine.w.list_monitors = real_list
+        engine.w.monitor_for_window = real_for
+        engine.w.foreground_monitor = real_fg
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted(globals().items()):
@@ -125,27 +152,3 @@ if __name__ == "__main__":
                 failed += 1
                 print(f"FAIL {name}: {exc!r}")
     sys.exit(1 if failed else 0)
-
-
-def test_source_hwnd_scopes_press_to_its_monitor():
-    """A caption-button click tiles only the clicked window's monitor."""
-    import types
-    from gridtile import engine
-    from gridtile.config import Settings
-
-    m1 = types.SimpleNamespace(index=1, is_primary=True)
-    m2 = types.SimpleNamespace(index=2, is_primary=False)
-    real_list = engine.w.list_monitors
-    real_for = engine.w.monitor_for_window
-    try:
-        engine.w.list_monitors = lambda **_kw: [m1, m2]
-        engine.w.monitor_for_window = lambda hwnd: m2
-        settings = Settings(monitor_scope="all")
-        got = engine.monitor_areas(settings, source_hwnd=42)
-        assert got == [m2], got
-        # without a source the configured scope still rules
-        assert engine.monitor_areas(settings) == [m1, m2]
-        assert engine.monitor_areas(Settings(monitor_scope="current")) == [m2]
-    finally:
-        engine.w.list_monitors = real_list
-        engine.w.monitor_for_window = real_for

@@ -95,7 +95,6 @@ def main() -> int:
 
     print(f"\nstarting host with {count} windows...")
     host = TestHost(count)
-    host.__enter__()
     failures: list[str] = []
     with host:
         ours = [hwnd for hwnd in host.handles if hwnd in rects()]

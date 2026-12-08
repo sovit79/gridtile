@@ -69,6 +69,9 @@ class FloatingButton:
         offset = max(6, int(self.theme.top_offset * self.scale))
         if self.corner == "top-left":
             x, y = ax + offset, ay + offset
+        elif self.corner == "bottom-left":
+            x = ax + offset
+            y = ay + ah - self.side - offset
         elif self.corner == "bottom-right":
             x = ax + aw - self.side - offset
             y = ay + ah - self.side - offset
@@ -154,6 +157,7 @@ class FloatingButton:
         if msg == api.WM_ERASEBKGND:
             return 1
         if msg == api.WM_PAINT:
+            api.user32.ValidateRect(api.h(hwnd), None)
             self.paint()
             return 0
         if msg == api.WM_DESTROY:
@@ -162,23 +166,23 @@ class FloatingButton:
         return api.user32.DefWindowProcW(api.h(hwnd), msg, wparam, lparam)
 
     def _begin_drag(self, lparam) -> None:
-        x, y = api.unpack_lparam(lparam)
+        sx, sy = api.cursor_pos()
         self.dragging = True
         self.moved = False
-        self.press_origin = (x, y)
-        self.drag_last = (x, y)
+        self.press_origin = (sx, sy)
+        self.drag_last = (sx, sy)
         self.state = "press"
         self.paint()
         api.user32.SetCapture(api.h(self.hwnd))
 
     def _on_move(self, lparam) -> None:
-        x, y = api.unpack_lparam(lparam)
         if self.dragging:
-            if abs(x - self.press_origin[0]) + abs(y - self.press_origin[1]) > 6:
+            sx, sy = api.cursor_pos()
+            if abs(sx - self.press_origin[0]) + abs(sy - self.press_origin[1]) > 6:
                 self.moved = True
             px, py = self.position
-            self.position = (px + x - self.drag_last[0], py + y - self.drag_last[1])
-            self.drag_last = (x, y)
+            self.position = (px + sx - self.drag_last[0], py + sy - self.drag_last[1])
+            self.drag_last = (sx, sy)
             self._place()
             self.paint()
             return
@@ -186,7 +190,7 @@ class FloatingButton:
             self.hovered = True
             self.state = "hover"
             self.paint()
-        api.start_mouse_leave_tracking(self.hwnd)
+            api.start_mouse_leave_tracking(self.hwnd)
 
     def _end_drag(self) -> None:
         if self.dragging:

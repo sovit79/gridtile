@@ -9,7 +9,9 @@ try {
     function Await($op, $t) {
         $m = $asTask.MakeGenericMethod($t)
         $task = $m.Invoke($null, @($op))
-        $task.Wait(15000) | Out-Null
+        if (-not $task.Wait(15000)) {
+            throw "Store license check timed out"
+        }
         return $task.Result
     }
     [Windows.Services.Store.StoreContext, Windows.Services.Store, ContentType=WindowsRuntime] | Out-Null

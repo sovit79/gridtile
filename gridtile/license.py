@@ -65,7 +65,7 @@ def store_page_uri() -> str:
 
 def enforce() -> bool:
     """Return False when the app must not run. Never blocks dev/exe builds."""
-    if os.environ.get("GRIDTILE_SKIP_LICENSE") == "1":
+    if not getattr(sys, "frozen", False) and os.environ.get("GRIDTILE_SKIP_LICENSE") == "1":
         return True
     if not _packaged():
         return True
