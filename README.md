@@ -71,7 +71,7 @@ SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 
 
 ```powershell
 # 방법 1 (권장): 릴리스 설치 파일 — python 불필요
-# GitHub Releases에서 GridTile-Setup-1.3.6.exe 내려받아 실행 (per-user, 제거도 깔끔)
+# GitHub Releases에서 GridTile-Setup-1.3.7.exe 내려받아 실행 (per-user, 제거도 깔끔)
 
 # 방법 2: 소스에서 (Python 3.9+, 의존성은 Pillow 하나)
 git clone https://github.com/sovit79/gridtile.git
@@ -89,9 +89,9 @@ python scripts\autostart.py            # 등록 (--remove 로 해제)
 | --- | --- | --- |
 | 74개 단위 테스트 | `python scripts\test.py` 전부 통과 | `74 passed, 0 failed` |
 | 실창 왕복 | `scripts\flipcheck.py`·`clicktest.py` — 타일→회전→원복→체인 되돌리기 실제 Win32 좌표로 검증 | PASS, 단계별 스크린샷 `%APPDATA%\GridTile` |
-| 격자가 창 개수를 exactly 따름 | 1–12개 셀 모양 테이블 (`scripts\shapes.py`) + 세로/울트라와이드 어댑션 | 5개→3+2, 세로 모니터 1080×1920에서 3개→3행 확인 |
+| 격자가 창 개수를 정확히 따름 | 1–12개 셀 모양 테이블 (`scripts\shapes.py`) + 세로/울트라와이드 어댑션 | 5개→3+2, 세로 모니터 1080×1920에서 3개→3행 확인 |
 | 프리즈 안전 | 모든 이동에 `SWP_ASYNCWINDOWPOS` — 응답 없는 앱이 전체 작업을 멈추지 않음 | 코드 리뷰 + clicktest |
-| 스토어 패키지 | `GridTile_1.3.6.x64.msix` makeappx 스키마 통과, test-sign 설치→실행→clicktest PASS | 12-07 (절차 `STORE.md`) |
+| 스토어 패키지 | `GridTile_1.3.7.x64.msix` makeappx 스키마 통과 + Partner Center 업로드·유효성 검사 (기존 runFullTrust 근거 유지) | 12-08 (절차 `STORE.md`) |
 
 ## 동작 구조
 

@@ -104,7 +104,7 @@ uninstall. Builds are produced by `scripts\build_exe.py` (PyInstaller) +
 ### Verify it on your machine
 
 ```powershell
-python scripts\test.py           # 52 assertions, no windows touched
+python scripts\test.py           # 74 assertions, no windows touched
 python scripts\status.py         # is the resident app healthy right now?
 python scripts\selfcheck.py 4    # tile 4 real windows, verify, undo
 python scripts\flipcheck.py 2    # press/flip/flip-back/chain-undo on live windows

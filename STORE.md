@@ -4,11 +4,14 @@
 그대로 따라하면 올라가도록 쓴 체크리스트다. 2026-12-06 이 PC에서 패키징과
 설치/실행 검증까지 실제로 마쳤다.
 
-## 실제 진행 상태 (2026-12-07 갱신)
+## 실제 진행 상태 (2026-12-08 갱신)
 
+- **1.3.7 재빌드 (Antigravity 전면 수정분 포함)**: `build\GridTile_1.3.7.x64.msix`
+  + `build\GridTile-Setup-1.3.7.exe`, `scripts\test.py` 74 passed.
+  Partner Center 패키지 섹션에 1.3.7 업로드·저장 완료 (구 1.3.6 자동 제거).
+  *경험: Store는 revision≠0 거부 (1.3.6.1 불가) — build 자릿수를 올린다.*
 - 제품 등록 완료: ProductId `9P6PKGV0WQ3Z`, Submission 1 (초안) — 내부 ID
   `00014615591982248784`, submissionId `1152921505702617774`.
-- 패키지 `GridTile_1.3.6.x64.msix` 업로드 + **Validated**.
 - Store 목록 **7개 언어 완료**: en-US, ko-KR, de-DE, es-ES, ja-JP,
   fr-FR, zh-Hans-CN — 각 언어 설명/간단설명/기능 텍스트 + 데스크톱
   스크린샷 1장 이상. 추가 언어는 목록 관리에서 체크 → **업데이트** → 저장
