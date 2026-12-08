@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GridTile — 윈도우 원버튼 격자 정리</title>
+<meta name="description" content="Windows 11용 원버튼 창 격자. 열려 있는 창만 세어서 개수 그대로 격자에 맞추고, 한 번 더 누르면 그 자리에서 90° 회전, 더블클릭으로 원복. 훅 없음, 관리자 없음.">
+<link rel="canonical" href="https://gridtile.xyz/">
+<meta property="og:title" content="GridTile — 윈도우 원버튼 격자 정리">
+<meta property="og:description" content="지금 열려 있는 창만 격자로. 한 버튼으로 타일링·회전·원복. 훅 없음, 관리자 없음. GitHub에서 무료.">
+<meta property="og:image" content="https://raw.githubusercontent.com/sovit79/gridtile/main/docs/images/banner.png">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0A1628;--panel:#101E33;--panel2:#16233A;--stroke:#2A3A55;--stroke2:#2E4A6F;--txt:#E8EEF7;--mut:#8FA3BF;--or:#FF8C1A;--or2:#FFB347;--cy:#2EC4D6}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Pretendard','-Apple-system-font','Segoe UI',sans-serif;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:24px 20px 60px}
+.hero img{width:100%;border-radius:14px;border:1px solid var(--stroke)}
+h1{font-size:2.1rem;margin:26px 0 6px}
+.sub{color:var(--mut);font-size:1.05rem;max-width:760px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+a.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none}
+a.or{background:linear-gradient(180deg,var(--or2),var(--or));color:#0A1628}
+a.gh{border:1px solid var(--stroke2);color:var(--txt)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--stroke);border-radius:12px;padding:18px}
+.card b{color:var(--or2)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+th,td{border:1px solid var(--stroke);padding:9px 12px;text-align:left}
+th{background:var(--panel2);color:var(--or2)}
+.shot{width:100%;border-radius:12px;border:1px solid var(--stroke);margin:10px 0}
+.langs{color:var(--mut);font-size:.9rem;margin:10px 0}
+.langs a{color:var(--cy);text-decoration:none;margin:0 4px}
+footer{margin-top:38px;color:var(--mut);font-size:.9rem;border-top:1px solid var(--stroke);padding-top:16px}
+footer a{color:var(--cy);text-decoration:none}
+h2{font-size:1.3rem;margin:30px 0 8px;color:var(--or2)}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero"><img src="images/banner.png" alt="GridTile — 어지러운 창들이 한 번의 클릭으로 2×2 격자로 정리되는 순간"></div>
+<h1>GridTile</h1>
+<p class="sub">Windows 11용 <b>원버튼 창 격자</b>. 지금 열려 있는 창만 세어서 개수 그대로 격자에 맞춥니다 — 3개면 3칸, 4개면 2×2, 5개면 3+2, 빈칸 없이. 한 번 더 누르면 같은 격자가 그 자리에서 90° 회전하고, 더블클릭하면 원래대로.</p>
+<p class="langs">7개 언어 공식 사이트: <a href="https://gridtile.xyz/index.ko.html">한국어</a> · <a href="https://gridtile.xyz/index.html">English</a> · <a href="https://gridtile.xyz/index.ja.html">日本語</a> · <a href="https://gridtile.xyz/index.zh.html">中文</a> · <a href="https://gridtile.xyz/index.de.html">Deutsch</a> · <a href="https://gridtile.xyz/index.fr.html">Français</a> · <a href="https://gridtile.xyz/index.es.html">Español</a></p>
+<div class="cta">
+<a class="btn or" href="https://github.com/sovit79/gridtile/releases/download/v1.3.6/GridTile-Setup-1.3.6.exe">⬇ GridTile-Setup-1.3.6.exe (무료)</a>
+<a class="btn gh" href="https://github.com/sovit79/gridtile">GitHub 저장소</a>
+<a class="btn gh" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">$1 응원 (Store, 승인 후 활성)</a>
+</div>
+<div class="grid2">
+<div class="card"><b>훅 없음</b><br>창을 감시하지 않습니다. 버튼을 누르는 순간에만 상태를 읽고 움직입니다. 상주 메모리가 거의 0.</div>
+<div class="card"><b>관리자 없음</b><br>per-user 설치. RegisterHotKey 하나, 그 외 시스템 건드림 없음.</div>
+<div class="card"><b>정확한 되돌리기</b><br>타일 전 각 창의 좌표·최대화·최소화 상태를 기록해 근사가 아니라 복원합니다.</div>
+<div class="card"><b>DPI 정확</b><br>per-monitor-v2. 125%/150%/혼합 DPI 멀티 모니터에서 격자가 틀어지지 않습니다.</div>
+</div>
+<h2>한 버튼 계약</h2>
+<table>
+<tr><th>화면 상태</th><th>누르면</th></tr>
+<tr><td>창이 겹쳐 있음</td><td>개수 모양 격자로 타일링</td></tr>
+<tr><td>타일링됨, 개수 그대로</td><td>같은 영역에서 90° 회전 (2×2는 셀 유지, 자리만 교환)</td></tr>
+<tr><td>창을 열거나 닫음</td><td>새 개수에 맞춰 재분할</td></tr>
+<tr><td>더블클릭</td><td>첫 누르기 이전으로 전부 복원</td></tr>
+</table>
+<h2>실전</h2>
+<img class="shot" src="images/shot-tiled.png" alt="5개 창이 3+2 격자로 타일된 모습, 우상단에 버튼">
+<img class="shot" src="images/shot-flipped.png" alt="한 번 더 눌러 그 자리에서 회전한 격자">
+<footer>
+MIT 라이선스 · 데이터 수집 0 (<a href="https://gridtile.xyz/privacy.html">개인정보 처리방침</a>) · 자매 앱 <a href="https://github.com/sovit79/iconnest">IconNest</a> · © 2026 <a href="https://github.com/sovit79">sovit79</a>
+</footer>
+</div>
+</body>
+</html>
