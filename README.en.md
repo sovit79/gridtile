@@ -27,6 +27,14 @@ desktop permanently. GridTile is the middle ground:
   +----+---+                  +------------------+-----------------+
 ```
 
+## ☕ Support (Solana)
+
+```
+7ezFFRe8fvEPPFySXcgUZoh9sHWN7De7gDCEVceVgDGm
+```
+
+SOL, USDC and USDT all arrive at this one address (SPL network). **Sending over any other network is unrecoverable**, and anyone asking you to use a different address is a scam. A Store purchase is the best support; coins come next.
+
 ## Install
 
 Requires **Python 3.9+** on Windows 10/11. The only dependency is Pillow.
