@@ -1,299 +1,118 @@
-# GridTile
+<p align="center"><img src="docs/images/banner.png" alt="GridTile — 열려 있는 창만 세어 격자로 정리, 한 번 더 누르면 그 자리에서 회전" width="100%"/></p>
 
-**Tile the windows you already have open into a grid — only when you ask for it.**
+<h1 align="center">GridTile — 윈도우 원버튼 격자 정리</h1>
 
-Windows 11 removed the old right-click *"Show windows side by side"* menu, and
-always-on tiling managers (GlazeWM, komorebi, FancyZones) restructure your
-desktop permanently. GridTile is the middle ground:
+<p align="center">
+  <a href="README.md">한국어</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.es.md">Español</a>
+</p>
 
-- Your windows stay free-floating and overlapping as normal.
-- One click on the floating button (or one hotkey) snaps **exactly the windows
-  that are open right now** into a grid that matches their **count**.
-  3 windows → 3 equal cells. 4 → 2×2. 5 → 3+2. 7 → 3+2+2. No empty slots.
-- Press it again and the **same grid turns sideways in place**: two windows
-  swap side-by-side ⇄ stacked, four windows keep their exact 2×2 cells and
-  only exchange seats. Open a fifth window, press, and it re-partitions.
-- Double-click (or the undo hotkey) puts everything back, down to which
-  windows were maximized or minimized beforehand.
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows-0ea5e9" alt="Platform: Windows"/>
+  <img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="License: MIT"/>
+  <img src="https://img.shields.io/badge/admin-not%20required-b026d3" alt="No admin required"/>
+  <a href="https://github.com/sovit79/gridtile/releases"><img src="https://img.shields.io/github/v/release/sovit79/gridtile?color=FF8C1A&label=release" alt="Release"/></a>
+</p>
+
+Windows 11이 우클릭 *창 나란히 정렬* 메뉴를 없앴고, 상시 타이링 매니저(GlazeWM, komorebi, FancyZones)는 데스크톱을 영구히 재구성한다. GridTile은 그 중간이다 — **창은 자유롭게 두고, 버튼을 누르는 순간에만** 지금 열려 있는 창 개수 그대로 격자에 맞춘다. 3개면 3칸, 4개면 2×2, 5개면 3+2. 빈칸이 없다. 한 번 더 누르면 **같은 격자가 그 자리에서 90° 회전**하고, 더블클릭하면 최대화/최소화 상태까지 그대로 되돌아온다.
+
+> **💜 응원은 $1로** — 설치 파일은 이 저장소 [릴리스](https://github.com/sovit79/gridtile/releases)에서 **누구나 무료로** 내려받을 수 있다. 써 보고 만족했다면 [Microsoft Store에서 $1 구매](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)로 응원해 줬으면 좋겠다. *(스토어 목록은 승인 완료 후 활성 — 기능은 동일, 구매는 오직 개발과 업데이트의 원동력.)*
+
+- 홈페이지: https://gridtile.xyz (7개 언어) · GitHub Pages 미러: https://sovit79.github.io/gridtile/
+- 개인정보 처리방침: https://gridtile.xyz/privacy.html (수집 0 — 계정·분석·네트워크 호출 없음)
+- 릴리스(설치 파일, 무료): https://github.com/sovit79/gridtile/releases
+- 자매 앱: [IconNest — 바탕화면 아이콘 자동 분류·정리](https://github.com/sovit79/iconnest)
+
+## ☕ 후원 (Solana)
 
 ```
-  before (messy overlap)              after  (5 windows -> 3+2 grid)
-  +--------+                 +-----------+-----------+-----------+
-  |  ___   |                 |           |           |           |
-  | |  +-==-==-+             |     A     |     B     |     C     |
-  | |  |  ___| |             |           |           |           |
-  | +==|==|===+ |    --->     +-----------+-----------+-----------+
-  |    |  +----+              |      D           |      E          |
-  +----+---+                  +------------------+-----------------+
+7ezFFRe8fvEPPFySXcgUZoh9sHWN7De7gDCEVceVgDGm
 ```
 
-## Install
+SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 외 네트워크로 보내면 회수 불가**이며, 이 주소와 다른 주소를 요구하는 사람은 전부 사기다. 스토어 구매가 가장 좋은 후원, 코인은 그 다음이다.
 
-Requires **Python 3.9+** on Windows 10/11. The only dependency is Pillow.
+## 스크린샷
+
+<p align="center"><img src="docs/images/shot-tiled.png" alt="5개 창을 3+2 격자로 타일링 (우상단 버튼 확인)" width="900"/></p>
+
+| 한 번 더 눌러 그 자리에서 회전 (2×2 → 열/행 교환) | 4개 창 2×2 |
+|---|---|
+| <img src="docs/images/shot-flipped.png" alt="회전 후" width="460"/> | <img src="docs/images/shot-2x2.png" alt="2x2 격자" width="460"/> |
+
+## 한 버튼 계약
+
+플로팅 버튼이 제품의 전부다. 규칙은 의도적으로 밋밋하다.
+
+| 화면 상태 | 누르면 |
+| --- | --- |
+| 창이 자유롭게 겹쳐 있음 | 개수 모양 격자로 타일링 (`2x2H`) |
+| 타일링됨, 창 개수 그대로 | **같은 영역 안에서 격자를 90° 회전** (`2x2H → 2x2V`): 2개는 나란히 ⇄ 위아래, 4개는 셀을 유지하고 자리만 맞바꿈, 5개는 3+2가 2+2+1로 |
+| 창을 열거나 닫았음 | 새 개수에 맞춰 다시 분할 |
+| 더블클릭 | 첫 누르기 이전의 플로팅 좌표·최대화·최소화 상태를 전부 복원 |
+
+처음 누르기의 창→셀 배정은 체인 동안 고정된다. 중간에 z-순서나 포커스가 바뀌어도 되돌리면 각 창이 원래 셀로 돌아온다. 버튼은 포커스된 창이 있는 모니터의 **최소화 버튼 바로 왼쪽**에 도킹한다.
+
+| 동작 | 방법 |
+| --- | --- |
+| 타일링 / 회전 | 버튼 클릭 · 트레이 왼쪽 클릭 · `Win+Ctrl+G` |
+| 전체 되돌리기 | 버튼 더블클릭 · 트레이 *Undo* · `Win+Ctrl+Shift+G` |
+| 레이아웃 전환 (balanced ⇄ uniform) | 트레이 · `Win+Ctrl+Shift+T` |
+| 셀 순서 변경 | 버튼 우클릭 · 트레이 |
+| 버튼 이동/숨김 | 드래그 · 트레이 *Show floating button* |
+
+핫키를 다른 프로그램이 점유하면 GridTile은 포기하지 않는다 — 대체 키 목록을 돌아 처음 빈 키를 바인딩하고 토스트로 알려준다.
+
+## 설치
+
+**Windows 10/11, 관리자 불필요, 상시 훅 없음.**
 
 ```powershell
+# 방법 1 (권장): 릴리스 설치 파일 — python 불필요
+# GitHub Releases에서 GridTile-Setup-1.3.6.exe 내려받아 실행 (per-user, 제거도 깔끔)
+
+# 방법 2: 소스에서 (Python 3.9+, 의존성은 Pillow 하나)
 git clone https://github.com/sovit79/gridtile.git
 cd gridtile
-pip install -e .
-gridtile
-```
-
-No-install option — just run it from the repo:
-
-```powershell
 pip install pillow
 python -m gridtile
+
+# 부팅 시 자동 시작
+python scripts\autostart.py            # 등록 (--remove 로 해제)
 ```
 
-### Start with Windows
+## 이 PC에서 검증한 것 (성공 판정은 결과물로만)
 
-```powershell
-python scripts\autostart.py          # adds a per-user startup entry
-python scripts\autostart.py --remove # takes it back out
-```
-
-## Use it
-
-| Action | How |
-| --- | --- |
-| **Tile / flip orientation** | Click the floating button · tray icon left-click · `Win+Ctrl+G` |
-| **Restore everything (undo whole chain)** | Double-click the button · tray → *Undo last tile* · `Win+Ctrl+Shift+G` |
-| **Flip layout** (balanced ⇄ uniform) | Tray · `Win+Ctrl+Shift+T` |
-| **Change cell order** | Right-click the button · tray → *Cell order* |
-| **Move / hide the button** | Drag it anywhere · tray → *Show floating button* |
-| **Move to another monitor** | Focus a window on that monitor; the button follows |
-
-### The one-button contract
-
-The button is the whole product; the rules are deliberately boring:
-
-| Screen state | Press does |
-| --- | --- |
-| windows overlapping freely | tiles them into the count-shaped grid (`2x2H`) |
-| tiled, same window count | **turns the grid 90° inside the same monitor area** (`2x2H → 2x2V`): 2 windows go side-by-side ⇄ top/bottom, 4 windows keep their exact cells and only swap which window sits in which, 5 windows turn their 3+2 rows into 2+2+1 |
-| window count changed (new window opened/closed) | re-partitions fresh for the new count |
-| tiled, double-click | restores every window of the chain to exactly where it floated before the first press |
-
-The seat assignment from the first press is pinned for the chain, so flipping
-back always returns each window to the cell it had — even if the z-order or
-focus changed in between. The button docks top-right **just left of the
-window minimise button**, on whatever monitor holds the foreground window.
-
-This mirrors what the open-source tiling community settled on — Winland's
-*flip the split direction* (`Win+J`), spacewin's *flip root split axis*,
-Tessera's *arrange columns ↔ rows* (`Win+Alt+O`) and the old
-Win11AutoHotKeyFixes *tile H / tile V* pair — except reached with a single
-visible button instead of hotkey archaeology.
-
-Hotkeys are configurable in `%APPDATA%\GridTile\config.json` (see
-[Settings](#settings)) — `GridTile` will rebind them on next start.
-
-If a hotkey is already owned by another program, GridTile does not give up: it
-walks a short list of alternates, binds the first free one, and tells you in a
-toast which key took effect. `Win+Ctrl+Shift+T` is a frequent casualty because
-Windows and various vendors reserve `Win+Ctrl+Shift+*` sets.
-
-### Install (Windows, no Python needed)
-
-Grab **GridTile Setup x.y.z.exe** from the GitHub Releases page (or the store).
-Per-user install (no admin), optional *Start with Windows*, and a clean
-uninstall. Builds are produced by `scripts\build_exe.py` (PyInstaller) +
-`installer\gridtile.iss` (Inno Setup); the store package is produced by
-`scripts\build_msix.ps1` — see [STORE.md](STORE.md).
-
-### Verify it on your machine
-
-```powershell
-python scripts\test.py           # 52 assertions, no windows touched
-python scripts\status.py         # is the resident app healthy right now?
-python scripts\selfcheck.py 4    # tile 4 real windows, verify, undo
-python scripts\flipcheck.py 2    # press/flip/flip-back/chain-undo on live windows
-python scripts\clicktest.py 4    # the same, driven by real messages to the button window
-python scripts\overlays.py       # flash the ghost grid and toast, capture them
-```
-
-`scripts\test.py` runs the suite without needing pytest installed; the same
-files also work under `pytest -q`.
-
-`status.py` enumerates the windows each component is supposed to own (button,
-hotkey sink, tray), prints the effective settings and the tail of
-`%APPDATA%\GridTile\gridtile.log`, and exits non-zero if anything is missing.
-Useful because the app has no console of its own.
-
-`flipcheck.py` walks the one-button contract against real windows and real
-Win32 moves: press (h grid) → press (v flip, same area, seats transposed) →
-press (exact h again) → chain undo (original free rects). `clicktest.py`
-repeats it but drives the actual `GridTileButton` window with posted mouse
-messages, so it covers the full UI-thread → worker → engine path, including
-the double-click restore. Screenshots of every stage land in
-`%APPDATA%\GridTile`.
-
-`selfcheck.py` spawns `scripts\testhost.py` as a separate process so the tiler's
-own-process filter cannot mistake the test windows for GridTile's UI. It then
-asserts that every window lands exactly on its planned cell, that no two tiled
-windows overlap, that undo restores the original rectangles, and that the
-resident process really created its button window. It writes a screenshot into
-the `%APPDATA%\GridTile` folder so you can look at the result.
-
-`overlays.py` is the visual check: it draws the ghost grid and the toast pill
-through the same layered-window path the app uses, samples the screen pixels
-where they should have appeared, and saves crops you can open. Layered windows
-fail silently, which is exactly the bug class this catches.
-
-### What "grid sized to the count" means
-
-Measured on a 1920x1040 work area with the defaults (`python scripts\shapes.py`
-prints this table for any screen size):
-
-| Windows | Shape | Windows | Shape |
-| --- | --- | --- | --- |
-| 1 | full screen | 7 | 4 + 3 |
-| 2 | 1 x 2 | 8 | 2 x 4 |
-| 3 | 1 x 3 | 9 | 3 x 3 |
-| 4 | 2 x 2 | 10 | 4 + 3 + 3 |
-| 5 | 3 + 2 | 11 | 4 + 4 + 3 |
-| 6 | 2 x 3 | 12 | 3 x 4 |
-
-Two rules drive that. Up to three windows go side by side, which is what the old
-Windows "show windows side by side" did. Four or more aim for the roughly square
-shape people expect, and rows are filled widest-first, so a leftover window
-becomes one wide cell instead of a hole in the grid.
-
-The shape then adapts to the screen: on a portrait 1080x1920 monitor three
-windows stack as 3 rows, and two windows on a 3440x1440 ultrawide stay side by
-side rather than becoming two tall columns. A phone-tethering window next to
-three browser windows does not end up in an absurdly thin strip either.
-
-## Command line
-
-```powershell
-python -m gridtile --list              # show which windows would be tiled
-python -m gridtile --dry-run           # print the planned rectangles, move nothing
-python -m gridtile --once              # tile a single time and exit
-python -m gridtile --once --layout uniform
-python -m gridtile --settings          # dump effective settings + config path
-```
-
-Useful for checking behaviour on your monitor layout without touching anything,
-and for binding the action to a hardware key or a AutoHotkey script.
-
-## Settings
-
-`%APPDATA%\GridTile\config.json` (created on first run):
-
-| Key | Default | Meaning |
+| 주장 | 통과 조건 | 관측 (2026-12-08) |
 | --- | --- | --- |
-| `layout_mode` | `"balanced"` | `balanced` fills the screen with rows of equal height. `uniform` makes every cell identical and centers the block. |
-| `target_aspect` | `1.18` | Preferred cell shape. `1.0` = square, higher = wider cells. |
-| `gap` / `margin` | `0` / `0` | Pixels between cells / around the grid. |
-| `order` | `"zorder"` | Which window gets which cell: `zorder`, `area`, `position`, `title`. |
-| `pin_focused` | `true` | Keep the window you were using in the top-left cell. |
-| `include_minimized` | `true` | Pull minimized windows back onto the grid. |
-| `monitor_scope` | `"current"` | `current` tiles only the active monitor, `all` tiles every one. |
-| `tile_hotkey` | `"win+ctrl+g"` | Any `win/ctrl/alt/shift` + key spec, or `""` to disable. |
-| `undo_hotkey` | `"win+ctrl+shift+g"` | |
-| `cycle_hotkey` | `"win+ctrl+shift+t"` | |
-| `show_floating_button` | `true` | The on-screen button. |
-| `button_corner` | `"top-right"` | `top-right`, `top-left`, `bottom-right`. |
-| `show_preview` / `preview_ms` | `true` / `550` | Flash the ghost grid before windows move. |
-| `animate` / `animation_steps` | `true` / `10` | Glide windows into place. |
+| 74개 단위 테스트 | `python scripts\test.py` 전부 통과 | `74 passed, 0 failed` |
+| 실창 왕복 | `scripts\flipcheck.py`·`clicktest.py` — 타일→회전→원복→체인 되돌리기 실제 Win32 좌표로 검증 | PASS, 단계별 스크린샷 `%APPDATA%\GridTile` |
+| 격자가 창 개수를 exactly 따름 | 1–12개 셀 모양 테이블 (`scripts\shapes.py`) + 세로/울트라와이드 어댑션 | 5개→3+2, 세로 모니터 1080×1920에서 3개→3행 확인 |
+| 프리즈 안전 | 모든 이동에 `SWP_ASYNCWINDOWPOS` — 응답 없는 앱이 전체 작업을 멈추지 않음 | 코드 리뷰 + clicktest |
+| 스토어 패키지 | `GridTile_1.3.6.x64.msix` makeappx 스키마 통과, test-sign 설치→실행→clicktest PASS | 12-07 (절차 `STORE.md`) |
 
-Invalid values fall back to defaults, so a typo cannot stop the app from
-starting.
-
-## How it works
+## 동작 구조
 
 ```
 gridtile/
-  layout.py    pure geometry: n windows -> n cells (unit-tested, no Win32)
-  winutil.py   ctypes Win32: enumerate, filter, measure and move windows
-  engine.py    selection, ordering, snapshots for undo, the moves themselves
-  hotkeys.py   RegisterHotKey on a private message-pump thread
-  winapi.py    ctypes prototypes, window classes, layered blits, pump threads
-  overlay.py   Pillow sprites (button, ghost grid, toast)
-  uiwin.py     the floating button window + transient overlays
-  traywin.py   native tray icon and context menu (shell32, no pystray)
-  app.py       wiring, worker queue, CLI
+  layout.py    순수 기하: n개 창 -> n개 셀 (Win32 없음, 단위 테스트)
+  winutil.py   ctypes Win32: 열거·필터·측정·이동
+  engine.py    선택·순서·스냅샷(undo)·이동
+  hotkeys.py   전용 메시지 스레드의 RegisterHotKey
+  winbuttons.py 타일링된 창마다 캡션 버튼 (z-밴드 유지, topmost 아님)
+  app.py       배선·워커 큐·CLI
 ```
 
-A few deliberate choices:
+- **상시 훅 없음** — 창을 감시하지 않는다. 모든 상태는 버튼 눌림 시점에만 읽힌다.
+- **DPI 정확** — per-monitor-v2 인지. 125%/150%·혼합 DPI 멀티 모니터에서 격자가 정확하다.
+- **진짜 필터링** — 셸 인프라·툴 윈도우·다른 가상데스크톱의 cloaked 창·위젯·팝업은 스타일/클래스/프로세스/DWM cloak로 제외.
+- **정확한 undo** — 타일 전 각 창의 이전 rect + 최대화/최소화 플래그를 기록, 근사가 아니라 복원.
+- **설정** `%APPDATA%\GridTile\config.json` — 잘못된 값은 기본값으로 폴백, 오타로 앱이 죽지 않는다.
 
-- **No always-on hooks.** Nothing watches your windows. All state is read on
-  demand, so GridTile is invisible until you press the button.
-- **One thread per message owner.** Hotkeys, the tray icon and the overlays each
-  live on a `MessageThread` that also runs work posted to it, so no Win32 object
-  is ever touched from two threads.
-- **DPI correct.** The process opts into per-monitor-v2 awareness, so grids are
-  exact on 125%/150% displays and on mixed-DPI multi-monitor setups.
-- **Real filtering.** Shell infrastructure, tool windows, cloaked windows from
-  other virtual desktops, widgets, search/IPC surfaces and tiny popups are all
-  excluded, using window styles, extended styles, class names, process names
-  and the DWM cloak attribute.
-- **Exact undo.** Before every tile the previous rect plus the maximized and
-  minimized flags of each touched window are recorded, so undo restores the
-  original state rather than an approximation.
-- **Never blocked by a hung app.** Every move uses `SWP_ASYNCWINDOWPOS`, so a
-  frozen application cannot freeze the tiling job — `SetWindowPos` without it
-  is a synchronous cross-thread message, which is exactly how tiling tools
-  used to hang.
-- **Pinned seats.** A press chain remembers the first press' window→cell
-  assignment, so h→v→h returns each window to its original cell regardless of
-  z-order churn between presses.
+자세한 설정표·CLI·트러블슈팅·비교표는 [README.en.md](README.en.md)에 전부 있다 (동일 코드, 원문 영문 상세판).
 
-## Comparison with the usual options
+## 라이선스
 
-| | Auto-tiling (GlazeWM, komorebi) | Zone managers (FancyZones) | **GridTile** |
-| --- | --- | --- | --- |
-| Tiles only on demand | no | yes | **yes** |
-| Cell count follows open windows | yes | no (fixed zones) | **yes** |
-| No pre-drawn zone setup | yes | no | **yes** |
-| Free overlapping layout by default | no | yes | **yes** |
-| One-click undo | n/a | partial | **yes** |
-
-## Troubleshooting
-
-- **Nothing happens / "No tilable windows"** — the app only sees ordinary
-  app windows. `python -m gridtile --list` shows exactly what it found.
-- **A hotkey fails to register** — another app owns it. The toast says so; pick
-  a different `tile_hotkey` in the config.
-- **A window is missed or shouldn't be tiled** — tune `order`,
-  `include_minimized`, or add the process name to `BLACKLIST_PROCESSES` /
-  class name to `BLACKLIST_CLASSES` in `gridtile/winutil.py`, then restart.
-- **Button in the way** — drag it, or set `button_corner`, or turn it off and
-  use the hotkey.
-- **Button or preview invisible** — everything GridTile draws goes through
-  `UpdateLayeredWindow`, which fails silently and leaves the window blank
-  rather than wrong-looking. `python scripts\probe.py` isolates that path and
-  reports the Win32 error code.
-- **Log file** — `%APPDATA%\GridTile\gridtile.log`.
-
-## Development
-
-```powershell
-pip install -e ".[dev]"
-python scripts\test.py        # 52 assertions, no display needed (pytest works too)
-python scripts\lint.py        # syntax warnings + unused imports, no dependencies
-python scripts\shapes.py      # what grid each window count produces
-python scripts\status.py      # inspect a running instance
-python scripts\selfcheck.py 4 # end-to-end: tile, verify, undo
-python scripts\flipcheck.py 4 # one-button press chain, live windows
-python scripts\clicktest.py 4 # the same through the real button window
-python scripts\overlays.py    # ghost grid and toast, with screenshots
-python scripts\findbtn.py     # physical monitor layout and where the button landed
-python scripts\build_exe.py   # PyInstaller onedir -> dist\GridTile\GridTile.exe
-```
-
-Two conventions worth knowing before changing geometry:
-
-* A **rect** is `(left, top, right, bottom)` as Win32 reports it; a **cell** is
-  `(x, y, width, height)` as `MoveWindow` wants it. `winutil.as_cell` and
-  `as_bounds` convert between them, and snapshots store cells. Passing a rect
-  where a cell is expected reads the right edge as a width, which is how undo
-  once managed to shrink every window.
-* Coordinates are **physical pixels** under per-monitor-v2 awareness, so the
-  virtual desktop origin can be negative. Anything that indexes a full-desktop
-  screenshot has to subtract it.
-
-## License
-
-MIT
+MIT — 코드 사용·재배포 자유. 스토어 구매는 선택적인 응원이다.
