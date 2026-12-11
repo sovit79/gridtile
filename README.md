@@ -36,11 +36,16 @@ SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 
 
 ## 스크린샷
 
+<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><b>13개 창 → 한 번 누르면 자동으로 3열 격자 → 한 번 더 누르면 제자리 회전 → 더블클릭이면 원위치.</b> 빈칸 없이, 지금 열려 있는 창 개수대로 나눕니다.</p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5개 창을 3+2 격자로 타일링 (우상단 버튼 확인)" width="900"/></p>
 
 | 한 번 더 눌러 그 자리에서 회전 (2×2 → 열/행 교환) | 4개 창 2×2 |
 |---|---|
 | <img src="docs/images/shot-flipped.png" alt="회전 후" width="460"/> | <img src="docs/images/shot-2x2.png" alt="2x2 격자" width="460"/> |
+|---|---|
+| <img src="docs/images/shot-13-tiled.png" alt="13개 창 자동 분할" width="460"/> | <img src="docs/images/shot-13-flipped.png" alt="13개 창 회전" width="460"/> |
 
 ## 한 버튼 계약
 

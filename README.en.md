@@ -27,6 +27,15 @@ desktop permanently. GridTile is the middle ground:
   +----+---+                  +------------------+-----------------+
 ```
 
+## Screenshots
+
+<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><b>13 windows → press once: auto grid (3 columns, no empty cells) → press again: the same grid flips in place → double-click: everything back, exactly.</b></p>
+
+| 13 windows, auto-split | flipped in place |
+|---|---|
+| <img src="docs/images/shot-13-tiled.png" alt="13 windows auto-split into a balanced grid" width="460"/> | <img src="docs/images/shot-13-flipped.png" alt="the same 13-cell grid rotated" width="460"/> |
+
 ## ☕ Support (Solana)
 
 ```

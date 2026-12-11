@@ -36,11 +36,16 @@ SOL・USDC・USDT ともこの1住所で受信（SPL）。**SPL 以外への送�
 
 ## スクリーンショット
 
+<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><b>13ウィンドウ → 一押しで自動グリッド → もう一押しでその場で回転 → ダブルクリックで完全復元。開いている数だけ、余白なしに分けます。</b></p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5枚を3+2グリッドにタイリング（右上のボタン）" width="900"/></p>
 
 | 再押下でその場回転（2×2→列/行入替） | 4枚を2×2 |
 |---|---|
 | <img src="docs/images/shot-flipped.png" alt="回転後" width="460"/> | <img src="docs/images/shot-2x2.png" alt="2x2グリッド" width="460"/> |
+|---|---|
+| <img src="docs/images/shot-13-tiled.png" alt="13ウィンドウを自動分割" width="460"/> | <img src="docs/images/shot-13-flipped.png" alt="回転後（13ウィンドウ）" width="460"/> |
 
 ## ワンボタンの契約
 

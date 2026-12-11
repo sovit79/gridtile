@@ -35,11 +35,16 @@ SOL, USDC y USDT: solo esta dirección (red SPL). **Enviar por otra red es irrec
 
 ## Capturas
 
+<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><b>13 ventanas → un pulsado y hay rejilla → otro y gira en su sitio → doble clic y todo vuelve. Se divide según cuántas haya, sin huecos.</b></p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5 ventanas en rejilla 3+2 (botón arriba a la derecha)" width="900"/></p>
 
 | Segundo clic: rota en el sitio (col ⇄ filas) | 4 ventanas en 2×2 |
 |---|---|
 | <img src="docs/images/shot-flipped.png" alt="Después de rotar" width="460"/> | <img src="docs/images/shot-2x2.png" alt="Rejilla 2x2" width="460"/> |
+|---|---|
+| <img src="docs/images/shot-13-tiled.png" alt="13 ventanas divididas" width="460"/> | <img src="docs/images/shot-13-flipped.png" alt="Las 13 tras girar" width="460"/> |
 
 ## El contrato del botón
 

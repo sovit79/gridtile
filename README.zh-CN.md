@@ -35,11 +35,16 @@ SOL/USDC/USDT 均收此地址（SPL 网络）。**经其他网络发送无法找
 
 ## 截图
 
+<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><b>13 个窗口 → 按一次自动成格 → 再按一次原地翻转 → 双击全部还原。只按当前打开的窗口数量切分，没有空格。</b></p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5 个窗口铺成 3+2 网格（右上角按钮可见）" width="900"/></p>
 
 | 再按一次原地旋转（行列互换） | 4 个窗口 2×2 |
 |---|---|
 | <img src="docs/images/shot-flipped.png" alt="旋转后" width="460"/> | <img src="docs/images/shot-2x2.png" alt="2x2 网格" width="460"/> |
+|---|---|
+| <img src="docs/images/shot-13-tiled.png" alt="13 个窗口自动分格" width="460"/> | <img src="docs/images/shot-13-flipped.png" alt="13 个窗口翻转后" width="460"/> |
 
 ## 一键契约
 
