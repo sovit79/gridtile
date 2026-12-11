@@ -38,6 +38,9 @@ SOL/USDC/USDT 均收此地址（SPL 网络）。**经其他网络发送无法找
 <p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
 <p align="center"><b>13 个窗口 → 按一次自动成格 → 再按一次原地翻转 → 双击全部还原。只按当前打开的窗口数量切分，没有空格。</b></p>
 
+
+<p align="center">如果播放器空白，多为广告拦截扩展切断了 GitHub 资源的 S3 跳转 — 试试无痕窗口或 [直接下载](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4|mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5 个窗口铺成 3+2 网格（右上角按钮可见）" width="900"/></p>
 
 | 再按一次原地旋转（行列互换） | 4 个窗口 2×2 |

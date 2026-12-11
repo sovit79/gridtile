@@ -38,6 +38,9 @@ SOL, USDC y USDT: solo esta dirección (red SPL). **Enviar por otra red es irrec
 <p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
 <p align="center"><b>13 ventanas → un pulsado y hay rejilla → otro y gira en su sitio → doble clic y todo vuelve. Se divide según cuántas haya, sin huecos.</b></p>
 
+
+<p align="center">Si el reproductor queda en blanco, un bloqueador está cortando la redirección S3 de GitHub — prueba en incógnito o [descarga directa](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4|mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5 ventanas en rejilla 3+2 (botón arriba a la derecha)" width="900"/></p>
 
 | Segundo clic: rota en el sitio (col ⇄ filas) | 4 ventanas en 2×2 |

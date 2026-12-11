@@ -39,6 +39,9 @@ SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 
 <p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
 <p align="center"><b>13개 창 → 한 번 누르면 자동으로 3열 격자 → 한 번 더 누르면 제자리 회전 → 더블클릭이면 원위치.</b> 빈칸 없이, 지금 열려 있는 창 개수대로 나눕니다.</p>
 
+
+<p align="center">영상이 재생되지 않으면 확장 프로그램(광고 차단 등)이 GitHub 에셋의 S3 리다이렉트를 막는 거야 — 시크릿 창이나 [직접 다운로드](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4|mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
+
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5개 창을 3+2 격자로 타일링 (우상단 버튼 확인)" width="900"/></p>
 
 | 한 번 더 눌러 그 자리에서 회전 (2×2 → 열/행 교환) | 4개 창 2×2 |
