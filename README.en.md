@@ -29,7 +29,7 @@ desktop permanently. GridTile is the middle ground:
 
 ## Screenshots
 
-<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
 <p align="center"><b>13 windows → press once: auto grid (3 columns, no empty cells) → press again: the same grid flips in place → double-click: everything back, exactly.</b></p>
 
 | 13 windows, auto-split | flipped in place |

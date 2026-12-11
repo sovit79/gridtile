@@ -36,7 +36,7 @@ SOL・USDC・USDT ともこの1住所で受信（SPL）。**SPL 以外への送�
 
 ## スクリーンショット
 
-<p align="center"><video src="https://sovit79.github.io/gridtile/media/gridtile-demo.mp4" width="900" controls muted loop></video></p>
+<p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
 <p align="center"><b>13ウィンドウ → 一押しで自動グリッド → もう一押しでその場で回転 → ダブルクリックで完全復元。開いている数だけ、余白なしに分けます。</b></p>
 
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5枚を3+2グリッドにタイリング（右上のボタン）" width="900"/></p>
