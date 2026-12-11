@@ -98,9 +98,9 @@ def monitor_areas(settings: Settings,
 
     A click carries its source window: the press then affects only the
     monitor that window sits on, which is what clicking a caption button
-    on one screen should do. Hotkeys and the floating/tray button carry
-    no source and follow monitor_scope (current foreground screen, or
-    every screen when set to all).
+    on one screen should do. Hotkeys and the floating/tray button follow
+    monitor_scope: the current foreground screen ("current"), every screen
+    ("all"), or one fixed screen by number ("1", "2", ...).
     """
     monitors = w.list_monitors(refresh=True)
     if not monitors:
@@ -112,19 +112,39 @@ def monitor_areas(settings: Settings,
             pass
     if settings.monitor_scope == "all":
         return monitors
+    if str(settings.monitor_scope).isdigit():
+        ordered = sorted(monitors, key=_screen_number)
+        idx = int(settings.monitor_scope) - 1
+        if 0 <= idx < len(ordered):
+            return [ordered[idx]]
     return [w.foreground_monitor()]
 
 
+def _screen_number(monitor) -> tuple:
+    """Order monitors the way Windows numbers them in display settings.
+
+    "\\DISPLAY3" sorts by its trailing digits; unnamed monitors fall back
+    to left-to-right, top-to-bottom position."""
+    name = (monitor.name or "").rstrip()
+    digits = ""
+    for ch in reversed(name):
+        if ch.isdigit():
+            digits = ch + digits
+        elif digits:
+            break
+    if digits:
+        return (0, int(digits), 0, 0)
+    return (1, 0, monitor.left, monitor.top)
+
+
 def passes_filter(win: w.WindowInfo, settings: Settings) -> bool:
-    """Apply the process-name allow/block lists and the Store-only switch."""
+    """Apply the process-name allow/block lists."""
     name = (win.process_name or "").lower()
     if not name.endswith(".exe"):
         name += ".exe"
     if name in settings.tile_block:
         return False
     if settings.tile_allow and name not in settings.tile_allow:
-        return False
-    if settings.ms_store_only and not w.is_microsoft_store_app(win.hwnd):
         return False
     return True
 

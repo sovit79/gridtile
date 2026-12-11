@@ -60,6 +60,7 @@ SOL・USDC・USDT ともこの1住所で受信（SPL）。**SPL 以外への送�
 | タイリング / 回転 | ボタン · トレイ左クリック · `Win+Ctrl+G` |
 | 完全Undo | ダブルクリック · トレイ *Undo* · `Win+Ctrl+Shift+G` |
 | レイアウト切替（balanced ⇄ uniform） | トレイ · `Win+Ctrl+Shift+T` |
+| タイル対象モニターの指定 | トレイ → *Tile on:*（フォーカス中 → 全画面 → #1 → #2 … の順に切替） |
 | セル順序変更 | ボタン右クリック · トレイ |
 | 移動/非表示 | ドラッグ · トレイ *Show floating button* |
 

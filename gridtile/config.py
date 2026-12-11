@@ -39,11 +39,10 @@ class Settings:
     pin_focused: bool = True
     #: Pull minimized windows back onto the grid.
     include_minimized: bool = True
-    #: "current" = the monitor with the foreground window, "all" = every monitor.
+    #: "current" = the monitor with the foreground window, "all" = every
+    #: monitor, or a 1-based monitor number ("1", "2", ...) to always tile
+    #: that screen no matter where the focus is.
     monitor_scope: str = "current"
-    #: Tile only apps installed from the Microsoft Store by Microsoft
-    #: (detected via the WindowsApps package family / publisher hash).
-    ms_store_only: bool = False
     #: Optional process-name filters, e.g. ["chrome.exe", "Code.exe"].
     #: Allow: when non-empty, ONLY these processes are tileable.
     #: Block: these processes are never tiled (wins over allow).
@@ -85,9 +84,12 @@ class Settings:
             self.layout_mode if self.layout_mode in LAYOUT_MODES else "balanced"
         )
         self.order = self.order if self.order in ORDER_MODES else "zorder"
-        self.monitor_scope = (
-            self.monitor_scope if self.monitor_scope in ("current", "all") else "current"
-        )
+        scope = str(self.monitor_scope).strip().lower()
+        if scope.isdigit() and 1 <= int(scope) <= 16:
+            scope = str(int(scope))
+        elif scope not in ("current", "all"):
+            scope = "current"
+        self.monitor_scope = scope
         self.button_corner = (
             self.button_corner
             if self.button_corner in ("top-right", "top-left", "bottom-right", "bottom-left")
@@ -112,6 +114,16 @@ class Settings:
         self.animation_steps = max(0, min(40, int(self.animation_steps)))
         self.preview_ms = max(0, min(4000, int(self.preview_ms)))
         return self
+
+
+def scope_label(scope: str) -> str:
+    """Human wording for a monitor_scope value, for toasts and the tray."""
+    scope = str(scope)
+    if scope == "current":
+        return "the focused screen"
+    if scope == "all":
+        return "all screens"
+    return f"monitor #{scope}"
 
 
 def config_dir() -> str:

@@ -60,6 +60,7 @@ SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 
 | 타일링 / 회전 | 버튼 클릭 · 트레이 왼쪽 클릭 · `Win+Ctrl+G` |
 | 전체 되돌리기 | 버튼 더블클릭 · 트레이 *Undo* · `Win+Ctrl+Shift+G` |
 | 레이아웃 전환 (balanced ⇄ uniform) | 트레이 · `Win+Ctrl+Shift+T` |
+| 적용 모니터 지정 | 트레이 → *Tile on:* (포커스 화면 → 전체 → #1 → #2 … 순환) |
 | 셀 순서 변경 | 버튼 우클릭 · 트레이 |
 | 버튼 이동/숨김 | 드래그 · 트레이 *Show floating button* |
 
@@ -71,7 +72,7 @@ SOL·USDC·USDT 모두 이 주소 하나로 받는다 (SPL 네트워크). **SPL 
 
 ```powershell
 # 방법 1 (권장): 릴리스 설치 파일 — python 불필요
-# GitHub Releases에서 GridTile-Setup-1.3.7.exe 내려받아 실행 (per-user, 제거도 깔끔)
+# GitHub Releases에서 GridTile-Setup-1.3.8.exe 내려받아 실행 (per-user, 제거도 깔끔)
 
 # 방법 2: 소스에서 (Python 3.9+, 의존성은 Pillow 하나)
 git clone https://github.com/sovit79/gridtile.git

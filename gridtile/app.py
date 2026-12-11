@@ -22,7 +22,7 @@ from . import engine
 from . import winutil as w
 from .config import (
     HOTKEY_FALLBACKS, LAYOUT_MODES, ORDER_MODES, Settings, config_path, log,
-    load_settings, save_settings,
+    load_settings, save_settings, scope_label,
 )
 from .hotkeys import HotkeyError, HotkeyManager, describe
 from .layout import plan_grid
@@ -219,7 +219,7 @@ class App:
             "toggle_preview": lambda: self.submit(self.toggle_preview),
             "toggle_button": lambda: self.submit(self.toggle_button),
             "toggle_winbtn": lambda: self.submit(self.toggle_window_buttons),
-            "toggle_msonly": lambda: self.submit(self.toggle_ms_only),
+            "cycle_scope": lambda: self.submit(self.cycle_monitor_scope),
             "restart": self.restart,
             "quit": self.request_quit,
         }
@@ -345,16 +345,23 @@ class App:
         save_settings(self.settings)
         return self.settings.show_floating_button
 
-    def toggle_ms_only(self) -> bool:
-        self.settings.ms_store_only = not self.settings.ms_store_only
-        self._toast(
-            "Microsoft Store apps only: "
-            + ("on" if self.settings.ms_store_only else "off")
-        )
-        log(f"ms_store_only={self.settings.ms_store_only}")
+    def cycle_monitor_scope(self) -> str:
+        """One press walks: current -> all -> #1 -> #2 ... -> current."""
+        try:
+            count = len(w.list_monitors(refresh=True))
+        except Exception:
+            count = 1
+        steps = ["current", "all"] + [str(i) for i in range(1, max(1, count) + 1)]
+        cur = str(self.settings.monitor_scope)
+        try:
+            index = steps.index(cur)
+        except ValueError:
+            index = 0
+        self.settings.monitor_scope = steps[(index + 1) % len(steps)]
+        self._toast(f"tile on: {scope_label(self.settings.monitor_scope)}")
         self._sync_tray()
         save_settings(self.settings)
-        return self.settings.ms_store_only
+        return self.settings.monitor_scope
 
     def toggle_window_buttons(self) -> bool:
         self.settings.window_buttons = not self.settings.window_buttons
@@ -448,7 +455,7 @@ class App:
                 "preview": self.settings.show_preview,
                 "button": self.settings.show_floating_button,
                 "winbtn": self.settings.window_buttons,
-                "msonly": self.settings.ms_store_only,
+                "scope": scope_label(self.settings.monitor_scope),
                 "layout": self.settings.layout_mode,
                 "order": self.settings.order,
                 "corner": self.settings.button_corner,

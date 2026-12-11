@@ -67,6 +67,7 @@ python scripts\autostart.py --remove # takes it back out
 | **Tile / flip orientation** | Click the floating button · tray icon left-click · `Win+Ctrl+G` |
 | **Restore everything (undo whole chain)** | Double-click the button · tray → *Undo last tile* · `Win+Ctrl+Shift+G` |
 | **Flip layout** (balanced ⇄ uniform) | Tray · `Win+Ctrl+Shift+T` |
+| **Pick the target monitor** | Tray → *Tile on:* cycles focused → all → screen #1 → #2 … |
 | **Change cell order** | Right-click the button · tray → *Cell order* |
 | **Move / hide the button** | Drag it anywhere · tray → *Show floating button* |
 | **Move to another monitor** | Focus a window on that monitor; the button follows |
@@ -197,7 +198,7 @@ and for binding the action to a hardware key or a AutoHotkey script.
 | `order` | `"zorder"` | Which window gets which cell: `zorder`, `area`, `position`, `title`. |
 | `pin_focused` | `true` | Keep the window you were using in the top-left cell. |
 | `include_minimized` | `true` | Pull minimized windows back onto the grid. |
-| `monitor_scope` | `"current"` | `current` tiles only the active monitor, `all` tiles every one. |
+| `monitor_scope` | `"current"` | `current` = active monitor, `all` = every monitor, or a number (`"2"`) to always tile that screen. Tray menu *Tile on:* cycles these. |
 | `tile_hotkey` | `"win+ctrl+g"` | Any `win/ctrl/alt/shift` + key spec, or `""` to disable. |
 | `undo_hotkey` | `"win+ctrl+shift+g"` | |
 | `cycle_hotkey` | `"win+ctrl+shift+t"` | |

@@ -42,7 +42,7 @@ ID_BUTTON = 7
 ID_RESTART = 8
 ID_QUIT = 9
 ID_WINBTN = 10
-ID_MSONLY = 11
+ID_SCOPE = 11
 
 CLASS = "GridTileTrayWindow"
 
@@ -211,7 +211,7 @@ class TrayIcon(api.MessageThread):
         self.icon = 0
         self.added = False
         self.state = {"preview": True, "button": True, "winbtn": True,
-                      "msonly": False, "layout": "balanced",
+                      "scope": "the focused screen", "layout": "balanced",
                       "order": "zorder", "corner": "top-right"}
         self._proc = None
         self._taskbar_created = 0
@@ -328,12 +328,12 @@ class TrayIcon(api.MessageThread):
         divider()
         item(f"Layout: {self.state['layout']}  (click to switch)", ID_LAYOUT)
         item(f"Cell order: {self.state['order']}  (click to switch)", ID_ORDER)
+        item(f"Tile on: {self.state.get('scope', 'the focused screen')}"
+             "  (click to switch)", ID_SCOPE)
         item(f"Button corner: {self.state['corner']}  (click to move)", ID_CORNER)
         item("Ghost grid preview", ID_PREVIEW, checked=bool(self.state["preview"]))
         item("Buttons on every window", ID_WINBTN,
              checked=bool(self.state.get("winbtn", True)))
-        item("Microsoft Store apps only", ID_MSONLY,
-             checked=bool(self.state.get("msonly", False)))
         item("Floating button", ID_BUTTON, checked=bool(self.state["button"]))
         divider()
         item("Restart GridTile", ID_RESTART)
@@ -362,7 +362,7 @@ class TrayIcon(api.MessageThread):
             ID_PREVIEW: "toggle_preview",
             ID_BUTTON: "toggle_button",
             ID_WINBTN: "toggle_winbtn",
-            ID_MSONLY: "toggle_msonly",
+            ID_SCOPE: "cycle_scope",
             ID_RESTART: "restart",
             ID_QUIT: "quit",
         }.get(int(choice))

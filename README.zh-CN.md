@@ -57,6 +57,7 @@ SOL/USDC/USDT 均收此地址（SPL 网络）。**经其他网络发送无法找
 | 平铺 / 旋转 | 点击按钮 · 左键点托盘 · `Win+Ctrl+G` |
 | 全部还原 | 双击按钮 · 托盘 *Undo* · `Win+Ctrl+Shift+G` |
 | 切换布局（均衡 ⇄ 等分） | 托盘 · `Win+Ctrl+Shift+T` |
+| 选择平铺目标屏幕 | 托盘 → *Tile on:*（当前屏 → 全部 → #1 → #2 … 循环切换） |
 | 调整格子顺序 | 右键按钮 · 托盘 |
 | 移动/隐藏按钮 | 拖拽 · 托盘 *Show floating button* |
 

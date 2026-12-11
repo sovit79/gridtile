@@ -1,4 +1,4 @@
-"""Tests for the window target filter (allow/block lists, Store-only)."""
+"""Tests for the window target filter and monitor scope."""
 
 from __future__ import annotations
 
@@ -14,6 +14,10 @@ from gridtile.config import Settings  # noqa: E402
 
 def win(name, hwnd=1):
     return types.SimpleNamespace(process_name=name, hwnd=hwnd)
+
+
+def mon(index, name, left=0):
+    return types.SimpleNamespace(index=index, name=name, left=left, top=0)
 
 
 def test_block_list_wins():
@@ -36,18 +40,35 @@ def test_names_are_normalised():
     assert s.tile_block == ("telegram.exe",)
 
 
-def test_store_only_uses_publisher_detection():
-    real = engine.w.is_microsoft_store_app
+def test_monitor_scope_numbered_pick():
+    fake = [mon(2, "\\\\.\\DISPLAY2"), mon(1, "\\\\.\\DISPLAY1", -900),
+            mon(3, "\\\\.\\DISPLAY3", 1920)]
+    real_l, real_f = engine.w.list_monitors, engine.w.foreground_monitor
     try:
-        engine.w.is_microsoft_store_app = lambda h: h == 2
-        s = Settings(ms_store_only=True).normalized()
-        assert engine.passes_filter(win("mspaint.exe", 2), s)
-        assert not engine.passes_filter(win("chrome.exe", 9), s)
-        # off again: everything passes
-        s2 = Settings(ms_store_only=False).normalized()
-        assert engine.passes_filter(win("chrome.exe", 9), s2)
+        engine.w.list_monitors = lambda refresh=False: fake
+        engine.w.foreground_monitor = lambda: fake[0]
+        s = Settings(monitor_scope="2").normalized()
+        assert s.monitor_scope == "2"
+        picked = engine.monitor_areas(s)
+        assert [m.name for m in picked] == ["\\\\.\\DISPLAY2"]
+        s1 = Settings(monitor_scope=1).normalized()   # int also accepted  # type: ignore[arg-type]
+        assert engine.monitor_areas(s1)[0].name == "\\\\.\\DISPLAY1"
+        # unknown number falls back to the foreground screen
+        s9 = Settings(monitor_scope="9").normalized()
+        assert s9.monitor_scope == "9"
+        assert engine.monitor_areas(s9)[0].name == "\\\\.\\DISPLAY2"
     finally:
-        engine.w.is_microsoft_store_app = real
+        engine.w.list_monitors, engine.w.foreground_monitor = real_l, real_f
+
+
+def test_monitor_scope_normalisation():
+    assert Settings(monitor_scope="all").normalized().monitor_scope == "all"
+    assert Settings(monitor_scope="banana").normalized().monitor_scope == "current"
+    assert Settings(monitor_scope="17").normalized().monitor_scope == "current"
+    from gridtile.config import scope_label
+    assert scope_label("current") == "the focused screen"
+    assert scope_label("all") == "all screens"
+    assert scope_label("3") == "monitor #3"
 
 
 def test_package_family_parsing():

@@ -59,6 +59,7 @@ La asignación ventana→celda queda fija en la cadena: aunque cambien z-order o
 | Embaldosar / rotar | Clic en botón · clic izq. bandeja · `Win+Ctrl+G` |
 | Deshacer todo | Doble clic · *Undo* en bandeja · `Win+Ctrl+Shift+G` |
 | Diseño (balanced ⇄ uniform) | Bandeja · `Win+Ctrl+Shift+T` |
+| Elegir pantalla destino | Bandeja → *Tile on:* (enfocada → todas → #1 → #2 …) |
 | Reordenar celdas | Clic derecho · bandeja |
 | Mover/ocultar botón | Arrastrar · *Show floating button* |
 
