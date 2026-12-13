@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReNotif — Notifications vanish. ReNotif keeps them.</title>
+<meta name="description" content="Every alert that reaches your Android phone is written to a local database on the device. Swipe the notification away — it is still there. If someone deletes a message, the deleted-message notice stays next to the text you already received.">
+<link rel="canonical" href="https://gridtile.xyz/renotify.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/renotify.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/renotify.ko.html">
+<link rel="alternate" hreflang="es" href="https://gridtile.xyz/renotify.es.html">
+<link rel="alternate" hreflang="pt" href="https://gridtile.xyz/renotify.pt.html">
+<link rel="alternate" hreflang="fr" href="https://gridtile.xyz/renotify.fr.html">
+<link rel="alternate" hreflang="de" href="https://gridtile.xyz/renotify.de.html">
+<link rel="alternate" hreflang="it" href="https://gridtile.xyz/renotify.it.html">
+<link rel="alternate" hreflang="ru" href="https://gridtile.xyz/renotify.ru.html">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/renotify.ja.html">
+<link rel="alternate" hreflang="zh-CN" href="https://gridtile.xyz/renotify.zh.html">
+<link rel="alternate" hreflang="tr" href="https://gridtile.xyz/renotify.tr.html">
+<link rel="alternate" hreflang="vi" href="https://gridtile.xyz/renotify.vi.html">
+<link rel="alternate" hreflang="th" href="https://gridtile.xyz/renotify.th.html">
+<link rel="alternate" hreflang="id" href="https://gridtile.xyz/renotify.id.html">
+<link rel="alternate" hreflang="hi" href="https://gridtile.xyz/renotify.hi.html">
+<link rel="alternate" hreflang="ar" href="https://gridtile.xyz/renotify.ar.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReNotif — Notifications vanish. ReNotif keeps them.">
+<meta property="og:description" content="Notifications vanish. ReNotif keeps them.">
+<meta property="og:image" content="https://gridtile.xyz/assets/renotify-og.webp">
+<meta property="og:url" content="https://gridtile.xyz/renotify.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/renotify-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ReNotif","operatingSystem":"Android 8.0+","applicationCategory":"UtilitiesApplication","inLanguage":"en","description":"Every alert that reaches your Android phone is written to a local database on the device. Swipe the notification away — it is still there. If someone deletes a message, the deleted-message notice stays next to the text you already received.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://gridtile.xyz/assets/renotify-en-1.webp"}
+</script>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--panel2:#1a2230;--line:#2b3648;--tx:#e6edf3;--dim:#9aa7b8;--acc:#4cc2ff;--acc2:#a374ff;--ok:#3ddc97}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+ background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(13,17,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--tx);text-decoration:none}
+nav .links{margin-inline-start:auto;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+nav a.link{color:var(--dim);text-decoration:none;font-size:.9rem}
+nav a.link:hover{color:var(--tx)}
+select{background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:.35em .5em;font-size:.85rem}
+main{flex:1}
+.hero{text-align:center;padding:48px 0 8px}
+.hero img.icon{width:88px;height:88px;border-radius:20px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.5);margin-bottom:16px}
+h1{font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.15;margin:0 0 12px;font-weight:750}
+h1 .a{display:block}h1 .b{display:block;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.sub{color:var(--dim);font-size:1.06rem;max-width:640px;margin:0 auto}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:22px}
+.btn{display:inline-block;padding:.7em 1.4em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-ghost{border:1px solid var(--line);color:var(--tx)}
+.note{font-size:.85rem;color:var(--dim);margin-top:10px}
+section{padding:38px 0}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:760px;margin:0 auto}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.45);display:block}
+.shots figcaption{color:var(--dim);font-size:.85rem;margin-top:8px;text-align:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--dim);font-size:.95rem}
+.priv{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:20px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);font-size:.9rem}
+footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:720px){.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Main">
+<a class="logo" href="/apps.html">sovit79 — Apps</a>
+<div class="links"><a class="link" href="/apps.html">sovit79 — Apps</a><a class="link" href="/">GridTile</a><a class="link" href="/iconnest.html">IconNest</a><a class="link" href="/renotify.html">ReNotif</a>
+<select aria-label="Language" onchange="if(this.value!=='en')location.href=this.options[this.selectedIndex].dataset.url">
+<option value="en" data-url="/renotify.html" selected>English</option>
+<option value="ko" data-url="/renotify.ko.html">한국어</option>
+<option value="es" data-url="/renotify.es.html">Español</option>
+<option value="pt" data-url="/renotify.pt.html">Português</option>
+<option value="fr" data-url="/renotify.fr.html">Français</option>
+<option value="de" data-url="/renotify.de.html">Deutsch</option>
+<option value="it" data-url="/renotify.it.html">Italiano</option>
+<option value="ru" data-url="/renotify.ru.html">Русский</option>
+<option value="ja" data-url="/renotify.ja.html">日本語</option>
+<option value="zh" data-url="/renotify.zh.html">简体中文</option>
+<option value="tr" data-url="/renotify.tr.html">Türkçe</option>
+<option value="vi" data-url="/renotify.vi.html">Tiếng Việt</option>
+<option value="th" data-url="/renotify.th.html">ไทย</option>
+<option value="id" data-url="/renotify.id.html">Bahasa Indonesia</option>
+<option value="hi" data-url="/renotify.hi.html">हिन्दी</option>
+<option value="ar" data-url="/renotify.ar.html">العربية</option>
+</select></div></nav></div></header>
+<main><div class="wrap">
+<div class="hero">
+<img class="icon" src="/assets/renotify-icon-512.webp" width="512" height="512" alt="ReNotif">
+<h1><span class="a">Notifications vanish.</span><span class="b">ReNotif keeps them.</span></h1>
+<p class="sub">Every alert that reaches your Android phone is written to a local database on the device. Swipe the notification away — it is still there. If someone deletes a message, the deleted-message notice stays next to the text you already received.</p>
+<div class="cta">
+<a class="btn btn-primary" href="mailto:sovit79@gmail.com?subject=ReNotif%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20ReNotif%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">Email your Gmail</a>
+<a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.renotif.app">Join the closed test</a>
+<a class="btn btn-ghost" href="#shots">See screenshots</a>
+</div>
+<p class="note">Android 8.0+ · 15 languages · Free · No account</p>
+</div>
+
+<section id="shots">
+<div class="shots">
+<figure><img src="/assets/renotify-en-1.webp" width="760" height="1351" alt="Conversations, grouped by chat" loading="lazy"><figcaption>Conversations, grouped by chat</figcaption></figure>
+<figure><img src="/assets/renotify-en-2.webp" width="760" height="1351" alt="Every alert, filtered by app" loading="lazy"><figcaption>Every alert, filtered by app</figcaption></figure>
+</div>
+</section>
+
+<section><div class="grid3">
+<div class="card">Alerts are saved the moment they arrive — locally</div><div class="card">Search by chat, sender or text</div><div class="card">PIN lock, dark mode, delete after 7 / 30 days or never</div>
+</div></section>
+
+<section><div class="priv">Everything stays in a database on this device. No server, no upload, cloud backup disabled.</div></section>
+
+<section style="text-align:center">
+<div class="cta">
+<a class="btn btn-primary" href="mailto:sovit79@gmail.com?subject=ReNotif%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20ReNotif%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">Email your Gmail</a>
+<a class="btn btn-ghost" href="https://play.google.com/apps/testing/com.renotif.app">Join the closed test</a>
+<a class="btn btn-ghost" href="https://x.com/kjin_han">@kjin_han · X</a>
+</div>
+<p class="note">ReNotif is in closed testing. Send the Gmail you use on your phone to be added.</p>
+<p class="note">Or DM <a href="https://x.com/kjin_han">@kjin_han</a> on X.</p>
+<p class="note"><a href="https://sovit79.github.io/renotify-privacy/">Privacy Policy</a></p>
+</section>
+</div></main>
+<footer><div class="wrap"><div class="row">
+<span>© 2026 sovit79</span>
+<a class="link" href="/apps.html">sovit79 — Apps</a>
+<a class="link" href="https://github.com/sovit79">GitHub</a>
+<span style="margin-inline-start:auto">ReNotif · en</span>
+</div></div></footer>
+</body></html>

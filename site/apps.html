@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apps by sovit79 — Windows utilities</title>
-<meta name="description" content="Every app sovit79 has built for Windows: GridTile one-click window grids and IconNest automatic desktop-icon sorting. Paid utilities on the Microsoft Store, no data collection.">
+<title>Apps by sovit79</title>
+<meta name="description" content="Apps by sovit79 for Windows and Android: GridTile window grids, IconNest desktop sorting, ReNotif notification history, PixSweep photo cleaner and AI Gunghapso. No accounts, no tracking, no data collection.">
 <link rel="canonical" href="https://gridtile.xyz/apps.html">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0d1117">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apps by sovit79">
-<meta property="og:description" content="GridTile and IconNest — small, sharp Windows utilities. No accounts, no tracking, no data collection.">
+<meta property="og:description" content="GridTile, IconNest, ReNotif, PixSweep and AI Gunghapso — small, sharp utilities for Windows and Android. No accounts, no tracking, no data collection.">
 <meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
 <meta property="og:url" content="https://gridtile.xyz/apps.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,10 @@
   "name": "Apps by sovit79",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "url": "https://gridtile.xyz/", "name": "GridTile — one-button window grids for Windows 11"},
-    {"@type": "ListItem", "position": 2, "url": "https://gridtile.xyz/iconnest.html", "name": "IconNest — desktop icons, sorted by themselves"}
+    {"@type": "ListItem", "position": 2, "url": "https://gridtile.xyz/iconnest.html", "name": "IconNest — desktop icons, sorted by themselves"},
+    {"@type": "ListItem", "position": 3, "url": "https://gridtile.xyz/renotify.html", "name": "ReNotif — notification history that stays on your phone"},
+    {"@type": "ListItem", "position": 4, "url": "https://gridtile.xyz/pixsweep.html", "name": "PixSweep — swipe your gallery clean in seconds"},
+    {"@type": "ListItem", "position": 5, "url": "https://gridtile.xyz/soulprompt.html", "name": "AI Gunghapso — compatibility from your own AI"}
   ]
 }
 </script>
@@ -90,6 +93,9 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
       <div class="links">
         <a class="link" href="/#features">GridTile</a>
         <a class="link" href="/iconnest.html">IconNest</a>
+        <a class="link" href="/renotify.html">ReNotif</a>
+        <a class="link" href="/pixsweep.html">PixSweep</a>
+        <a class="link" href="/soulprompt.html">AI Gunghapso</a>
         <a class="link" href="/privacy.html">Privacy</a>
       </div>
     </nav>
@@ -99,8 +105,7 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   <div class="wrap">
     <div class="hero">
       <h1>Small apps that do <span class="g">one job well.</span></h1>
-      <p class="sub">Utilities sovit79 built for Windows and sells on the Microsoft Store — no
-        accounts, no analytics, no data leaves your PC.</p>
+      <p class="sub">Utilities sovit79 built for Windows and Android — no accounts, no analytics, no data leaves your device.</p>
     </div>
     <section aria-label="All apps">
       <div class="app">
@@ -116,8 +121,8 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
             <li>Hotkeys: Win+Ctrl+G to tile</li>
           </ul>
           <div class="cta">
-            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9P6PKGV0WQ3Z">Get on the Microsoft Store</a>
-            <span class="price">$0.99</span>
+            <a class="btn btn-primary" href="https://github.com/sovit79/gridtile/releases/latest">Download GridTile — free</a>
+            <span class="price">free</span>
             <a class="link" href="/">Full page →</a>
           </div>
         </div>
@@ -141,13 +146,89 @@ footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
             <li>Interface in 33 languages, auto-detected at launch</li>
           </ul>
           <div class="cta">
-            <a class="btn btn-primary" href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Get on the Microsoft Store</a>
-            <span class="price">$0.99</span>
+            <a class="btn btn-primary" href="https://github.com/sovit79/iconnest/releases/latest">Download IconNest — free</a>
+            <span class="price">free</span>
             <a class="link" href="/iconnest.html">Full page →</a>
           </div>
         </div>
         <div class="fig">
           <img src="/assets/iconnest-hero.webp" width="1600" height="900" loading="lazy" alt="A Windows desktop after IconNest: icons grouped and aligned into an even grid, each icon marked with a colored category dot.">
+        </div>
+      </div>
+
+      <div class="app">
+        <div>
+          <h2><img src="/assets/renotify-64.png" alt="">ReNotif</h2>
+          <span class="tag">Notification history · Android 8+</span>
+          <p class="desc">Writes every notification that reaches your phone into a local database on
+            the device. Swipe the alert away and it is still there — and when someone deletes a
+            message, the deleted-message notice stays next to the text you already received.</p>
+          <ul>
+            <li>Conversation list and an all-notifications timeline with per-app filters</li>
+            <li>Full-text search, copy a bubble, deleted-message badges</li>
+            <li>Auto-delete after 7 days, 30 days or never</li>
+            <li>PIN lock, dark mode, 15 languages</li>
+            <li>No account, no server — the log never leaves the phone</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.renotif.app">Join the closed test</a>
+            <span class="price">Free</span>
+            <a class="link" href="/renotify.html">Full page →</a>
+          </div>
+        </div>
+        <div class="fig">
+          <img src="/assets/renotify-shot1.webp" width="760" height="1351" loading="lazy" alt="ReNotif on Android: a list of conversations, each row showing the latest message, the app it came from, a message count and a timestamp.">
+        </div>
+      </div>
+
+      <div class="app">
+        <div>
+          <h2><img src="/assets/pixsweep-icon.svg" alt="" width="28" height="28">PixSweep</h2>
+          <span class="tag">Photo cleaner · Android 10+</span>
+          <p class="desc">Turns gallery cleanup into a swipe game: left sends the photo to the
+            system trash, right keeps it. Near-duplicate and burst shots are auto-clustered,
+            blurry photos get flagged, and screenshots pile up in their own queue — all scored
+            on the device, never uploaded.</p>
+          <ul>
+            <li>Perceptual-hash clustering merges similar/burst groups; the sharpest gets a crown</li>
+            <li>Laplacian blur detection floats out-of-focus shots</li>
+            <li>Reclaim counter, undo stack, system-trash safety net</li>
+            <li>Free "clean all photos" mode + weekly storage reminders</li>
+            <li>Zero servers — hashing runs locally, photos never leave the phone</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.sovit.pixsweep">Join the closed test</a>
+            <span class="price">Free</span>
+            <a class="link" href="/pixsweep.html">Full page →</a>
+          </div>
+        </div>
+        <div class="fig">
+          <img src="/assets/pixsweep-shot1.webp" width="760" height="1351" loading="lazy" alt="PixSweep on Android: two nearly identical photos in a swipe card, the older one marked with a best-shot crown, session reclaimed storage shown at the top.">
+        </div>
+      </div>
+
+      <div class="app">
+        <div>
+          <h2><img src="/assets/soulprompt-icon.svg" alt="" width="28" height="28">AI Gunghapso</h2>
+          <span class="tag">AI compatibility · Android · coming soon</span>
+          <p class="desc">Your dating profile is fiction; your AI history is not. Copy one prompt into the
+            ChatGPT or Claude you already use, paste the answer back, and the app turns it into six trait
+            scores plus a compatibility number with anyone who does the same. No account, no upload, no
+            chat logs — the card stays in your phone's local storage.</p>
+          <ul>
+            <li>Six axes: feeling, planning, humor, depth, social energy, calm</li>
+            <li>Conversation axes score on similarity, lifestyle axes on healthy contrast</li>
+            <li>City → country matching, with a QR code on every share card</li>
+            <li>10 languages, 19+ only, free with no ads</li>
+          </ul>
+          <div class="cta">
+            <a class="btn btn-primary" href="/soulprompt.html">See the app</a>
+            <span class="price">Free</span>
+            <a class="link" href="https://x.com/kjin_han">Early access on X →</a>
+          </div>
+        </div>
+        <div class="fig">
+          <img src="/assets/soulprompt-3.webp" width="540" height="960" loading="lazy" alt="AI Gunghapso personality card with six trait bars and scores.">
         </div>
       </div>
     </section>

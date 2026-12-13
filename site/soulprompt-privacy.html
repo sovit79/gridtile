@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — AI 궁합소 (AI Gunghapso)</title>
+<meta name="description" content="AI 궁합소(AI Gunghapso) 개인정보처리방침. 서버가 없고 계정이 없으며, 입력한 내용과 결과는 기기에만 저장됩니다.">
+<link rel="canonical" href="https://gridtile.xyz/soulprompt-privacy.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b12">
+<meta property="og:type" content="article">
+<meta property="og:title" content="개인정보처리방침 — AI 궁합소">
+<meta property="og:description" content="No server, no account. Everything stays on your device.">
+<meta property="og:url" content="https://gridtile.xyz/soulprompt-privacy.html">
+<style>
+:root{--bg:#0b0b12;--panel:#14141f;--line:#2a2a3d;--tx:#f4f4f7;--dim:#9a9ab0;--acc:#ff6b5e}
+body{margin:0;font-family:Pretendard,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+ background:var(--bg);color:var(--tx);line-height:1.75}
+.wrap{max-width:780px;margin:0 auto;padding:52px 22px 80px}
+a{color:var(--acc)}
+h1{font-size:1.85rem;margin:0 0 .3em;letter-spacing:-.02em}
+h2{font-size:1.18rem;margin-top:2.2em;border-top:1px solid var(--line);padding-top:1.2em}
+h3{font-size:1rem;margin:1.4em 0 .3em;color:#d5d5e2}
+p,li{color:#e4e4ee;font-size:.98rem}
+.note{color:var(--dim);font-size:.92rem}
+summary{cursor:pointer;font-weight:700;color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);color:#d5d5e2}
+code{background:var(--panel);padding:1px 5px;border-radius:5px;font-size:.88rem}
+.en{border-top:2px solid var(--line);margin-top:56px;padding-top:8px}
+@media (max-width:600px){h1{font-size:1.5rem}.wrap{padding:36px 18px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI 궁합소 — 개인정보처리방침</h1>
+  <p class="note">시행일: 2026년 12월 12일 · 버전 1.0 · 적용 대상: Android 앱 <strong>AI 궁합소(AI Gunghapso, <code>com.sovit.soulprompt</code>)</strong> 및 소개 페이지 <a href="https://gridtile.xyz/soulprompt.html">gridtile.xyz/soulprompt.html</a></p>
+
+  <h2>요약</h2>
+  <p><strong>이 앱은 서버가 없고 계정도 없습니다. 개인정보를 수집하거나 외부로 전송하지 않습니다.</strong>
+  프롬프트를 복사해 본인이 쓰는 AI(ChatGPT·Claude·Gemini)에 붙여넣고, 돌아온 답변 텍스트를 다시 붙여넣으면
+  성향 카드와 궁합 점수가 만들어집니다. 그 과정의 입력과 결과는 <strong>이용자의 기기 안에만</strong> 남습니다.</p>
+  <p class="note">광고 SDK, 분석 도구, 크래시 수집 도구, 추적 식별자를 넣지 않았습니다. 회원가입·로그인·이메일 입력 칸이 없습니다.</p>
+
+  <h2>1. 처리하지 않는 정보</h2>
+  <ul>
+    <li>이름·이메일·전화번호·주소 등 계정 정보 (가입 절차 자체가 없습니다)</li>
+    <li>GPS 등 기기 위치 정보 (도시는 목록에서 직접 고르는 값입니다)</li>
+    <li>연락처, 사진·동영상, 파일, 문자·통화 기록</li>
+    <li>ChatGPT·Claude·Gemini 계정의 대화 기록 (앱은 해당 서비스에 로그인하지 않습니다)</li>
+    <li>광고 식별자, 기기 고유 식별자, 앱 사용 기록의 외부 전송</li>
+  </ul>
+
+  <h2>2. 기기에 저장되는 정보</h2>
+  <p>아래 값은 앱의 로컬 저장소(WebView <code>localStorage</code>)에만 저장되며, 앱을 지우면 함께 사라집니다.</p>
+  <table>
+    <tr><th>항목</th><th>내용</th><th>저장 위치</th></tr>
+    <tr><td>내 카드</td><td>닉네임, 출생연도, 성별, 도시/국가, 6축 점수(감성·계획·유머·진지·외향·안정), 한 줄 요약</td><td><code>soulprompt.report.v1</code></td></tr>
+    <tr><td>프롬프트</td><td>기본 프롬프트 또는 이용자가 직접 고친 문구</td><td><code>soulprompt.prompt.v1</code></td></tr>
+    <tr><td>분석 기록</td><td>최근 분석에 사용한 답변 텍스트와 결과</td><td><code>soulprompt.history.v1</code></td></tr>
+    <tr><td>설정·지표</td><td>언어 설정, 복사→붙여넣기→분석 성공/실패 횟수</td><td><code>soulprompt.locale.v1</code>, <code>soulprompt.metrics.v1</code></td></tr>
+  </table>
+  <p>이 값들은 이용자 기기 밖으로 나가지 않으므로, 운영자는 열람할 수 없고 보유하지도 않습니다.</p>
+
+  <h2>3. 본인이 쓰는 AI 서비스</h2>
+  <p>프롬프트를 붙여넣는 대상은 이용자가 이미 쓰고 있는 AI 서비스입니다. 그 서비스로 전달되는 내용과 그 처리 방식은
+  해당 서비스의 약관·개인정보처리방침을 따릅니다. 앱은 그 계정에 접근하지 않고, 돌아온 답변 중 이용자가 붙여넣은 텍스트만
+  기기에서 읽습니다.</p>
+
+  <h2>4. 공유와 초대 링크</h2>
+  <ul>
+    <li>공유는 이용자가 공유 버튼을 눌렀을 때만 일어납니다.</li>
+    <li>공유 카드 이미지(PNG)는 이용자가 저장을 누를 때만 사진첩에 저장됩니다.</li>
+    <li>초대 코드는 <code>SP1-…</code> 형식이며, <strong>암호화가 아니라 인코딩(base64url)</strong>입니다.
+      코드에는 닉네임, 출생연도, 성별, 도시, 6축 점수가 담깁니다. <strong>링크를 받은 사람은 누구나 이 값을 열어 볼 수 있습니다.</strong></li>
+    <li>링크를 카카오톡·X 등으로 보낸 경우, 그 대화와 미리보기 카드는 해당 서비스 정책에 따라 남습니다. 앱은 그 사본을 회수할 수 없습니다.</li>
+    <li>공유하고 싶지 않은 값은 공유 전에 MY 화면에서 프로필을 수정하거나 공유하지 않으면 됩니다.</li>
+  </ul>
+
+  <h2>5. 만 19세 미만</h2>
+  <p>이 앱은 만 19세 이상만 이용할 수 있습니다. 시작 화면에서 출생연도를 확인하며, 만 19세 미만으로 확인되면 진행이 막힙니다.
+  만 19세 미만 이용자의 정보가 확인되면 지체 없이 삭제합니다.</p>
+
+  <h2>6. 보관과 삭제</h2>
+  <ul>
+    <li>앱 안 <strong>MY → 데이터 삭제</strong>로 카드·기록·설정을 즉시 지울 수 있습니다.</li>
+    <li>앱을 삭제(제거)하면 기기에 저장된 모든 값이 함께 삭제됩니다.</li>
+    <li>서버 사본이 없으므로, 삭제 요청 절차나 보관 기간이 따로 필요하지 않습니다. 별도 요청 없이도 완전히 지워집니다.</li>
+    <li>이미 다른 사람에게 보낸 초대 코드나 공유 카드는 그 사람의 기기에 남아 있을 수 있어 회수되지 않습니다.</li>
+  </ul>
+
+  <h2>7. 결제</h2>
+  <p>현재 이 앱에는 인앱 결제가 없고 모든 기능이 무료입니다. 유료 기능을 도입하는 경우
+  Google Play 인앱 결제만 사용하며, 결제·환불은 Google이 처리합니다. 앱은 카드 번호 등 결제 수단 정보를 받지도 저장하지도 않습니다.
+  도입 시 이 방침을 먼저 갱신합니다.</p>
+
+  <h2>8. 웹 페이지 접속 기록</h2>
+  <p>이 방침 페이지와 소개 페이지는 Google Firebase Hosting으로 제공됩니다. 페이지를 열 때 호스팅 사업자가
+  접속 IP, 브라우저 정보, 요청 시각 등 표준 서버 로그를 남길 수 있습니다. 이는 페이지 제공과 보안을 위한 것이며,
+  운영자는 이를 이용자 개인을 식별하는 데 사용하지 않습니다. 이 페이지는 추적 쿠키를 사용하지 않습니다.</p>
+
+  <h2>9. 방침 변경</h2>
+  <p>앱 기능이나 관련 법령이 바뀌면 이 페이지에 새 버전과 시행일을 게시합니다. 중요한 변경은 앱 공지로도 알립니다.</p>
+
+  <h2>10. 문의</h2>
+  <p>개인정보 처리에 관한 문의, 열람·삭제 요청: <a href="mailto:sovit79@gmail.com">sovit79@gmail.com</a></p>
+
+  <div class="en" lang="en">
+    <h1>AI Gunghapso — Privacy Policy</h1>
+    <p class="note">Effective December 12, 2026 · Version 1.0 · Applies to the Android app <strong>AI Gunghapso (AI 궁합소, <code>com.sovit.soulprompt</code>)</strong> and <a href="https://gridtile.xyz/soulprompt.html">gridtile.xyz/soulprompt.html</a>.</p>
+
+    <h2>Summary</h2>
+    <p><strong>The app has no server and no account. It does not collect, transmit, sell, or share personal data.</strong>
+    You copy a prompt into the AI you already use (ChatGPT, Claude or Gemini) and paste the answer back; the app turns it into a
+    six-axis card and a compatibility score. Both the input and the result stay on your device.</p>
+    <p class="note">No advertising SDK, no analytics, no crash reporting, no tracking identifiers. There is no sign-up, login, or email field in the app.</p>
+
+    <h2>1. What the app never handles</h2>
+    <ul>
+      <li>Account details such as name, email, phone number or address — there is no sign-up.</li>
+      <li>Device location (GPS). The city in your card is a value you pick from a list.</li>
+      <li>Contacts, photos, videos, files, messages or call logs.</li>
+      <li>Your ChatGPT / Claude / Gemini conversation history — the app never signs in to those services.</li>
+      <li>Advertising ID or any device identifier, and no usage data leaves the device.</li>
+    </ul>
+
+    <h2>2. What is stored on your device</h2>
+    <p>Everything below lives in the app's local storage (WebView <code>localStorage</code>) and disappears when the app is uninstalled.</p>
+    <table>
+      <tr><th>Item</th><th>Content</th><th>Key</th></tr>
+      <tr><td>My card</td><td>Nickname, birth year, gender, city/country, six trait scores, one-line summary</td><td><code>soulprompt.report.v1</code></td></tr>
+      <tr><td>Prompt</td><td>The default prompt or the wording you edited</td><td><code>soulprompt.prompt.v1</code></td></tr>
+      <tr><td>Analysis history</td><td>The answer text used for recent runs and its result</td><td><code>soulprompt.history.v1</code></td></tr>
+      <tr><td>Settings and metrics</td><td>Language, and local counts of copy → paste → analyse success/failure</td><td><code>soulprompt.locale.v1</code>, <code>soulprompt.metrics.v1</code></td></tr>
+    </table>
+    <p>None of it leaves the device, so the operator cannot read it or hold a copy.</p>
+
+    <h2>3. The AI service you use</h2>
+    <p>The prompt is pasted into an AI service you already subscribe to. What reaches that service, and how it is handled,
+    is governed by that service's own terms and privacy policy. The app does not access the account and only reads the text you paste back.</p>
+
+    <h2>4. Sharing and invite codes</h2>
+    <ul>
+      <li>Sharing happens only when you press the share button.</li>
+      <li>A share card image is saved to your gallery only when you tap save.</li>
+      <li>An invite code looks like <code>SP1-…</code> and is <strong>encoded (base64url), not encrypted</strong>. It contains your
+        nickname, birth year, gender, city and six scores. <strong>Anyone who receives the link can decode those values.</strong></li>
+      <li>If you send the link through KakaoTalk, X or another service, that conversation and its preview card remain under that service's policy; the app cannot recall it.</li>
+      <li>To keep a value out of a share, edit your profile in the MY screen first or simply do not share.</li>
+    </ul>
+
+    <h2>5. Age limit</h2>
+    <p>The app is for users aged 19 and over. The start screen checks the birth year and blocks anyone under 19. Data found to belong to a user under 19 is deleted without delay.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <ul>
+      <li><strong>MY → delete my data</strong> removes the card, history and settings immediately.</li>
+      <li>Uninstalling the app removes everything stored on the device.</li>
+      <li>Because there is no server copy, no deletion request or retention period is needed.</li>
+      <li>An invite code or share card already sent to someone else may remain on their device and cannot be recalled.</li>
+    </ul>
+
+    <h2>7. Payments</h2>
+    <p>There are no in-app purchases today; every feature is free. If paid features are added, they will use Google Play Billing only,
+    and Google handles the transaction and refunds. The app never receives or stores card details. This policy will be updated first.</p>
+
+    <h2>8. Web pages</h2>
+    <p>This policy page and the landing page are served by Google Firebase Hosting, which may keep standard server logs
+    (IP address, user agent, request time) to deliver the pages and protect the service. The operator does not use them to identify you.
+    These pages set no tracking cookies.</p>
+
+    <h2>9. Changes</h2>
+    <p>When app features or applicable law change, a new version and its effective date are posted on this page. Significant changes are also announced in the app.</p>
+
+    <h2>10. Contact</h2>
+    <p>Questions, access or deletion requests: <a href="mailto:sovit79@gmail.com">sovit79@gmail.com</a></p>
+  </div>
+</div>
+</body>
+</html>

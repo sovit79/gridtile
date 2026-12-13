@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Gunghapso — compatibility from your own AI</title>
+<meta name="description" content="Your ChatGPT already knows how you talk. Copy one prompt, paste the answer, and get a six-axis personality card plus a compatibility score with anyone who does the same. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://gridtile.xyz/soulprompt.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b12">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Gunghapso — your AI already knows you">
+<meta property="og:description" content="Six trait scores from your own ChatGPT or Claude answer, then a compatibility score with someone else. 30 seconds, no sign-up, nothing uploaded.">
+<meta property="og:image" content="https://gridtile.xyz/assets/soulprompt-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gridtile.xyz/soulprompt.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Gunghapso — your AI already knows you">
+<meta name="twitter:description" content="Copy one prompt, paste the answer, get a 6-axis personality card + compatibility. 30 seconds.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/soulprompt-og.png">
+<link rel="icon" href="/assets/soulprompt-icon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Gunghapso",
+  "alternateName": "AI 궁합소",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Android",
+  "description": "Turns the answer your own AI gives about you into six trait scores and a compatibility score with another person. No sign-up, no upload, everything stays on the device.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "sovit79", "url": "https://x.com/kjin_han" }
+}
+</script>
+<style>
+:root{
+  --bg:#0b0b12; --panel:#14141f; --panel2:#1c1c2b; --line:#2a2a3d;
+  --tx:#f4f4f7; --dim:#9a9ab0; --acc:#ff6b5e; --acc2:#8b8bff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Pretendard,"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(1100px 600px at 8% -10%,rgba(139,139,255,.20),transparent 62%),
+             radial-gradient(900px 520px at 100% 6%,rgba(255,107,94,.18),transparent 62%),var(--bg);
+  color:var(--tx);line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:14px;padding:14px 20px}
+.logo{font-weight:800;letter-spacing:-.01em;color:var(--tx);text-decoration:none}
+.logo span{color:var(--acc)}
+.links{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.links a{color:var(--dim);text-decoration:none;font-size:14px;font-weight:600}
+.links a:hover{color:var(--tx)}
+.hero{padding:64px 0 28px;max-width:760px}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.12;letter-spacing:-.03em;margin:12px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#8b8bff,#ff6b5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:18px;color:#d5d5e2;max-width:620px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.btn{display:inline-block;padding:13px 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:15px}
+.btn-primary{background:linear-gradient(90deg,#ff8a72,#ff5c9a);color:#1a0b0b}
+.btn-ghost{border:1px solid var(--line);color:var(--tx);background:var(--panel)}
+.note{color:var(--dim);font-size:13px}
+section{padding:32px 0}
+h2{font-size:24px;letter-spacing:-.02em;margin:0 0 12px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:#cfcfdc;font-size:14.5px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(3,1fr);align-items:start}
+.shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.step b{display:block;color:var(--acc2);font-size:13px;letter-spacing:.12em;margin-bottom:4px}
+.ko{border-top:1px solid var(--line);margin-top:8px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding:22px 0 48px;color:var(--dim);font-size:13px}
+footer a{color:var(--dim)}
+@media (max-width:620px){
+  .shots{grid-template-columns:1fr 1fr}
+  .shots img:nth-child(3){display:none}
+  .hero{padding:40px 0 18px}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/apps.html">sovit79 <span>Apps</span></a>
+    <nav class="links">
+      <a href="/apps.html">All apps</a>
+      <a href="https://soulprompt.today">Open the web app</a>
+      <a href="#how">How it works</a>
+      <a href="#tester">Get a test build</a>
+      <a href="#ko">한국어</a>
+      <a href="https://x.com/kjin_han">@kjin_han</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">AI Gunghapso · Web &amp; Android</span>
+      <h1>Your dating profile is fiction.<br>Your AI history is <em>not</em>.</h1>
+      <p class="sub">Copy one prompt, paste it into the ChatGPT or Claude you already use, paste the answer back.
+        You get six trait scores and a compatibility number with anyone who does the same. 30 seconds, no sign-up,
+        nothing uploaded.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://soulprompt.today">Try it in your browser</a>
+        <a class="btn btn-ghost" href="mailto:sovit79@gmail.com?subject=SoulPrompt%20%28AI%20Gunghapso%29%20Android%20test%20invite&body=Please%20add%20this%20Google%20account%20to%20the%20SoulPrompt%20closed%20test%3A%0A%0A">Email for a test invite</a>
+        <a class="btn btn-ghost" href="https://x.com/kjin_han">Updates on X</a>
+        <span class="note">Web app at <a href="https://soulprompt.today">soulprompt.today</a> · Android closed test on Google Play · free · <a href="#how">how it works</a></span>
+      </div>
+    </div>
+
+    <section>
+      <div class="shots">
+        <img src="/assets/soulprompt-3.webp" width="540" height="960" loading="lazy" alt="Personality card showing six trait bars: feeling 82, humor 77, depth 64, planning 41, social 38, calm 58.">
+        <img src="/assets/soulprompt-4.webp" width="540" height="960" loading="lazy" alt="Compatibility screen comparing two cards axis by axis with a total score.">
+        <img src="/assets/soulprompt-5.webp" width="540" height="960" loading="lazy" alt="Daily match list with three recommended profiles and compatibility percentages.">
+      </div>
+    </section>
+
+    <section id="tester">
+      <h2>Get the Android build</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Send the Gmail you use on your phone</h3>
+          <p>Press the button above or write to <a href="mailto:sovit79@gmail.com">sovit79@gmail.com</a> with the Google account on your phone. Testers are added to the closed test in batches.</p>
+        </div>
+        <div class="card">
+          <h3>2. Open the invite link on that phone</h3>
+          <p>You get a Play Store link for the closed test. Install, open the app, and follow the three steps.</p>
+        </div>
+        <div class="card">
+          <h3>3. Tell me what broke</h3>
+          <p>Reply to the same mail with the screen name and what you expected. Nothing from your AI chat is ever collected by the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><b>STEP 1</b>Tap copy. The prompt lands in your clipboard.</div>
+        <div class="step"><b>STEP 2</b>Paste it into your own ChatGPT, Claude or Gemini.</div>
+        <div class="step"><b>STEP 3</b>Paste the answer back. Six bars appear, then a compatibility score.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why the scores look real</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>No quiz to game</h3>
+          <p>You are not answering "are you more logical or emotional". Your AI already knows how you write, what you joke about, what you avoid.</p>
+        </div>
+        <div class="card">
+          <h3>Conversation vs lifestyle</h3>
+          <p>Feeling, humor and depth score higher when two people match. Planning, social energy and calm score higher when they differ.</p>
+        </div>
+        <div class="card">
+          <h3>Same city first</h3>
+          <p>City adds the biggest bonus, country the next. A perfect match you cannot meet is just a number.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Private by design</h2>
+      <div class="grid">
+        <div class="card"><h3>No server</h3><p>The app has no backend. Your card is stored in your phone's local storage.</p></div>
+        <div class="card"><h3>No chat logs</h3><p>Only the text you paste back is read. The app never asks for your AI account or history.</p></div>
+        <div class="card"><h3>Share on purpose</h3><p>An invite code is created only when you tap share, and it holds just your nickname, year, city and scores. <a href="https://soulprompt.today/privacy.html">What is stored</a></p></div>
+      </div>
+    </section>
+
+    <section class="ko" id="ko" lang="ko">
+      <span class="badge">AI 궁합소</span>
+      <h2 style="margin-top:10px">자기소개서 대신, 내 AI가 나를 설명하게 하세요</h2>
+      <p class="sub" style="font-size:16.5px">평소 쓰는 ChatGPT·Claude에 프롬프트를 붙여넣고, 나온 답변을 다시 붙여넣기만 하면
+        감성·계획·유머·진지·외향·안정 6개 지표로 성향 카드가 만들어집니다. 친구가 같은 방식으로 카드를 만들면
+        둘의 궁합이 숫자로 나옵니다. 회원가입 없음, 서버 없음, 대화 기록 업로드 없음.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://soulprompt.today">웹에서 바로 해보기</a>
+        <a class="btn btn-ghost" href="mailto:sovit79@gmail.com?subject=AI%20%EA%B6%81%ED%95%A9%EC%86%8C%20%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%8B%A0%EC%B2%AD&body=%ED%85%8C%EC%8A%A4%ED%8A%B8%EC%97%90%20%EC%B0%B8%EC%97%AC%ED%95%A0%20Google%20%EA%B3%84%EC%A0%95%3A%0A%0A">테스터 신청 메일 보내기</a>
+        <a class="btn btn-ghost" href="https://x.com/kjin_han">X에서 소식 받기</a>
+        <span class="note">웹앱 <a href="https://soulprompt.today">soulprompt.today</a> · 구글 플레이 비공개 테스트(안드로이드) · 무료 · 만 19세 이상</span>
+      </div>
+      <p class="note" style="margin-top:10px">휴대폰에서 쓰는 Gmail 주소를 적어 보내 주시면 테스터 명단에 추가하고 설치 링크를 보내 드립니다.
+        앱은 대화 내용을 서버로 보내지 않으며, 결과는 기기에만 저장됩니다.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>AI Gunghapso (AI 궁합소) — built by <a href="https://x.com/kjin_han">sovit79</a>.
+      Scores are for entertainment, not psychological assessment. 19+ only.</p>
+    <p><a href="https://soulprompt.today/privacy.html">Privacy</a> · <a href="https://soulprompt.today">Web app</a> · <a href="/apps.html">All apps</a> · <a href="mailto:support@soulprompt.today">support@soulprompt.today</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixSweep — swipe your gallery clean in seconds</title>
+<meta name="description" content="PixSweep is a swipe-to-clean gallery organizer for Android. Auto-groups similar & burst shots, finds blurry photos, stacks screenshots — swipe left to trash, right to keep. Everything runs on your device. No server, no upload.">
+<link rel="canonical" href="https://gridtile.xyz/pixsweep.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PixSweep — swipe your gallery clean in seconds">
+<meta property="og:description" content="Similar & burst shot detection, blurry photo finder, screenshot cleanup. 3 swipes a second, 100% on-device. Free in closed beta on Android.">
+<meta property="og:image" content="https://gridtile.xyz/assets/pixsweep-og.webp">
+<meta property="og:url" content="https://gridtile.xyz/pixsweep.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PixSweep",
+  "alternateName": "픽스위프",
+  "operatingSystem": "Android 10+",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "PixSweep reviews your photo library on-device: perceptual-hash clustering merges similar/burst shots, Laplacian blur scoring flags out-of-focus photos, and screenshots get their own pile. Swipe left to send candidates to the system trash, right to keep. No server, no upload.",
+  "inLanguage": ["en","ko","es","ja"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "screenshot": "https://gridtile.xyz/assets/pixsweep-shot1.webp"
+}
+</script>
+<style>
+:root{
+  --bg:#0d1117; --panel:#151b24; --panel2:#1a2230; --line:#2b3648;
+  --tx:#e6edf3; --dim:#9aa7b8; --acc:#00e5a0; --acc2:#a374ff; --pink:#ff5c8a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0d1117 0%,#101725 55%,#141b2c 100%);color:var(--tx);
+  line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+main{flex:1}
+.hero{padding:72px 0 44px;text-align:center}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--dim);font-size:1.15rem;max-width:720px;margin:0 auto 26px}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#052033}
+.btn-primary:hover{background:#6ff0c0}
+.btn-ghost{border:1px solid var(--line);color:var(--tx);margin-left:10px}
+.btn-ghost:hover{border-color:var(--acc)}
+h2.sec{margin:54px 0 18px;font-size:1.5rem}
+.shots{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.shots img{width:220px;border-radius:18px;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--dim);font-size:.95rem}
+.cta{margin:60px 0;padding:34px;border-radius:18px;text-align:center;
+  background:linear-gradient(120deg,rgba(0,229,160,.12),rgba(163,116,255,.12));border:1px solid var(--line)}
+.note{color:var(--dim);font-size:.9rem;margin-top:10px}
+footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <h1>Near-duplicates, blurry shots, <em>old screenshots.</em><br>Swipe your gallery clean.</h1>
+    <p class="lead">PixSweep turns gallery cleanup into a 3-swipes-a-second game. It clusters near-duplicate and burst shots, finds the blurry ones, and piles up screenshots — you just swipe left to trash, right to keep.</p>
+    <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.sovit.pixsweep">Join the closed test</a>
+    <a class="btn btn-ghost" href="mailto:sovit79@gmail.com?subject=PixSweep%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20PixSweep%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">Email me your Gmail</a>
+  </section>
+
+  <section>
+    <h2 class="sec">What it looks like</h2>
+    <div class="shots">
+      <img src="/assets/pixsweep-shot1.webp" alt="PixSweep swipe screen comparing two similar photos with a best-shot crown" width="220">
+      <img src="/assets/pixsweep-shot2.webp" alt="PixSweep session showing reclaimed storage while swiping" width="220">
+      <img src="/assets/pixsweep-shot3.webp" alt="PixSweep dashboard with reclaimable storage gauge" width="220">
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">How it works</h2>
+    <div class="grid2">
+      <div class="card"><h3>Similar &amp; burst clustering</h3><p>A 64-bit perceptual hash groups photos taken seconds apart. Keep the sharpest — the crown marks the best shot.</p></div>
+      <div class="card"><h3>Blurry photo finder</h3><p>Laplacian sharpness scoring floats the out-of-focus shots to their own pile.</p></div>
+      <div class="card"><h3>Screenshot pile</h3><p>Old receipts, memes and tickets auto-filed — 76 screenshots can be 33 MB of dead weight.</p></div>
+      <div class="card"><h3>Safe by design</h3><p>Left-swiped photos go to the Android system trash, restorable anytime. Nothing is hard-deleted behind your back.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Privacy — the whole point</h2>
+    <div class="grid2">
+      <div class="card"><h3>Zero servers</h3><p>No backend exists. Hashing, blur scoring and grouping all run on your phone. Photos never leave the device.</p></div>
+      <div class="card"><h3>No account</h3><p>No sign-up, no analytics of your images. Uninstalling leaves nothing behind.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 style="margin-top:0">Get your storage back tonight</h2>
+    <p class="lead">Android closed beta right now — free, 4 languages. Email your Gmail for a tester invite, or DM <a href="https://x.com/kjin_han">@kjin_han</a> on X.</p>
+    <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.sovit.pixsweep">Become a tester</a>
+    <p class="note">Requires Android 10 or newer · 6 MB app · reads your gallery locally only</p>
+  </section>
+</main>
+<footer>© 2026 SoViT · <a href="https://sovit79.github.io/pixsweep/privacy.html">privacy policy</a> · <a href="/apps.html">more apps</a></footer>
+</body>
+</html>
