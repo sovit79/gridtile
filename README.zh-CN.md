@@ -12,7 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows-0ea5e9" alt="平台：Windows"/>
-  <img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="许可证：MIT"/>
+  <img src="https://img.shields.io/badge/license-Proprietary-22d3ee" alt="许可证：专有"/>
   <img src="https://img.shields.io/badge/admin-not%20required-b026d3" alt="无需管理员权限"/>
   <a href="https://github.com/sovit79/gridtile/releases"><img src="https://img.shields.io/github/v/release/sovit79/gridtile?color=FF8C1A&label=release" alt="发布版本"/></a>
 </p>
@@ -104,4 +104,4 @@ python scripts\autostart.py   # 开机自启
 
 ## 许可证
 
-MIT — 代码可自由使用与再分发；商店购买是自愿支持。
+专有许可（保留所有权利）— 源代码仅公开供查看与参考；未经事先书面许可，禁止复制、修改、分发、转售或创作衍生作品。商店购买是自愿支持。

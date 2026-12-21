@@ -12,7 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows-0ea5e9" alt="Plataforma: Windows"/>
-  <img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="Licencia: MIT"/>
+  <img src="https://img.shields.io/badge/license-Proprietary-22d3ee" alt="Licencia: Propietaria"/>
   <img src="https://img.shields.io/badge/admin-not%20required-b026d3" alt="Sin administrador"/>
   <a href="https://github.com/sovit79/gridtile/releases"><img src="https://img.shields.io/github/v/release/sovit79/gridtile?color=FF8C1A&label=release" alt="Release"/></a>
 </p>
@@ -123,4 +123,4 @@ Ajustes, CLI, troubleshooting y comparativa: [README.en.md](README.en.md) (mismo
 
 ## Licencia
 
-MIT — uso y redistribución libres del código. Comprar en tienda es apoyo opcional.
+Propietaria — todos los derechos reservados. El código se publica solo para consulta y referencia; copiar, modificar, redistribuir, revender o crear obras derivadas requiere permiso previo por escrito. Comprar en la tienda es apoyo opcional.

@@ -317,4 +317,4 @@ Two conventions worth knowing before changing geometry:
 
 ## License
 
-MIT
+Proprietary — all rights reserved. The source is published for viewing and reference only; copying, modifying, redistributing, reselling, or creating derivative works requires prior written permission. Buying on the Store is optional support.
