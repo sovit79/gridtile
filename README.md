@@ -12,7 +12,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/platform-Windows-0ea5e9" alt="Platform: Windows"/>
-  <img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="License: MIT"/>
+  <img src="https://img.shields.io/badge/license-Proprietary-22d3ee" alt="License: Proprietary"/>
   <img src="https://img.shields.io/badge/admin-not%20required-b026d3" alt="No admin required"/>
   <a href="https://github.com/sovit79/gridtile/releases"><img src="https://img.shields.io/github/v/release/sovit79/gridtile?color=FF8C1A&label=release" alt="Release"/></a>
 </p>
@@ -124,4 +124,4 @@ gridtile/
 
 ## 라이선스
 
-MIT — 코드 사용·재배포 자유. 스토어 구매는 선택적인 응원이다.
+독점 라이선스(All rights reserved) — 소스는 열람·참고용으로만 공개한다. 복사·수정·재배포·재판매·파생물 제작은 서면 허가 없이 금지한다. 스토어 구매는 선택적인 응원이다.
