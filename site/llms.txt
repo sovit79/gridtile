@@ -1,42 +1,74 @@
-# sovit79 apps
+# sovit79 — apps & tools
 
-Small Windows utilities by sovit79 on the Microsoft Store. Apps hub: https://gridtile.xyz/apps.html
+Hub: https://gridtile.xyz/ · GitHub: https://github.com/sovit79 · Contact: sovit79@gmail.com
 
-## GridTile
+GridTile, IconNest, ReNotif, PixSweep, VidWall, AI Subtitle Retranslate (Chrome extension + Android app),
+AI Gunghapso, Taxi Copilot, MileLog, MySkill, EveryComment, SalesConquest, SafeTag, Bijeong Chinese, dri21.
 
-> One-button window grids for Windows 11. A grid glyph in every title bar: click to tile all
-> windows into an even grid, click again to flip rows/columns, double-click to undo the chain.
-> Price $0.99, sold on the Microsoft Store. No data collection, no auto-tiling, multi-monitor aware.
+## GridTile — Windows 11 window grids
+- Site: https://gridtile.xyz/gridtile.html · Releases: https://github.com/sovit79/gridtile/releases
+- One-button window grids: click the title-bar glyph to tile open windows into a count-shaped grid,
+  click again to flip rows/columns in place, double-click to undo the whole chain. Free on GitHub Releases.
+- Hotkeys: Win+Ctrl+G (tile), Win+Ctrl+Shift+G (undo), Alt+Shift+T (cycle layout). No auto-tiling, no telemetry.
 
-## Product
-- Website: https://gridtile.xyz/
-- Microsoft Store: https://apps.microsoft.com/detail/9P6PKGV0WQ3Z
-- Privacy policy: https://gridtile.xyz/privacy.html
-- Platform: Windows 11 (x64)
-- Category: Utilities / window management
-- Hotkeys: Win+Ctrl+G (tile), Win+Ctrl+Shift+G (undo), Alt+Shift+T (cycle layout)
+## IconNest — Windows desktop icon organizer
+- Site: https://gridtile.xyz/iconnest.html · Releases: https://github.com/sovit79/iconnest/releases
+- Scans desktop icons, classifies games/apps/documents/personal files from shortcut targets and
+  installed-program data, then sorts them into a grid, grouped columns or a dock. Fully reversible.
 
-## Behavior summary
-- On-demand only: nothing moves unless the user clicks the caption button or presses a hotkey.
-- 2 windows: swap horizontal/vertical split. 4 windows: keep cells, exchange positions.
-  5+: re-split into a new grid. Double-click restores the pre-tile layout (chained undo).
-- Caption button follows each window's z-order and adapts to light/dark Windows 11 themes.
-- Per-monitor orientation state; supports mixed-DPI multi-monitor desktops.
-- Collects zero personal data; no network traffic from the app itself.
+## ReNotif — Android notification history
+- Site: https://gridtile.xyz/renotify.html · Closed test: https://play.google.com/apps/testing/com.renotif.app
+- Keeps every notification in a local database on the device, with search, per-app filters and
+  auto-delete. No account, no server.
 
-## IconNest
+## PixSweep — Android photo cleaner
+- Site: https://gridtile.xyz/pixsweep.html · Closed test: https://play.google.com/apps/testing/com.sovit.pixsweep
+- Swipe gallery cleanup with on-device dHash clustering and blur detection. Photos never leave the phone.
 
-> Scans desktop icons, classifies each as game / application / document / personal from the
-> shortcut target and the installed-program list, then lays them into a grid, grouped columns,
-> or a dock across all monitors. One click undoes the layout. $0.99, Microsoft Store.
+## VidWall — Android live wallpaper from Instagram / Threads / X videos
+- Site: https://gridtile.xyz/vidwall.html (한국어: https://gridtile.xyz/vidwall.ko.html) · Releases: https://github.com/sovit79/vidwall/releases
+- Closed test (Google Play): https://play.google.com/apps/testing/com.sovit.vidwall · Testers: email Gmail to sovit79@gmail.com
+- Share a reel/post from Instagram, Threads or X to VidWall to save the video, then set it as a home-screen live wallpaper
+  or its first frame (center-cropped) as a lock-screen / home-screen still wallpaper. Android 10+, 77 UI languages.
+- Bundled dragon video is free; added videos are free for 3 applies, then ~KRW 1,000 per 1,000 applies. Videos stay on-device.
 
-- Website: https://gridtile.xyz/iconnest.html
-- Microsoft Store: https://apps.microsoft.com/detail/9NXLTNRFBF19
-- Privacy policy: https://gist.github.com/sovit79/3b83b223400a22b45cf51ac18502532e
-- Platform: Windows 10 (1809+) and Windows 11 (x64). Interface in 33 languages, auto-detected.
-- Classification evidence: .lnk targets, steam:// / Battle.net / Epic paths, registry
-  installed-program list, file extensions; each icon shows the reason it was assigned.
-- Optional "web lookup" (off by default) sends one icon name to DuckDuckGo per explicit user action.
-- Layouts change only icon screen coordinates in the desktop list-view; files are never
-  renamed, moved or deleted, and every layout is fully reversible via position snapshots.
-- Local-only data in %APPDATA%\IconNest. No ads, no analytics, no tracking.
+## AI Subtitle Retranslate — YouTube captions via your own LLM
+- Chrome extension: https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf (Chrome Web Store, v1.9.3) · ZIP: https://github.com/sovit79/yt-llm-subtitle/releases/latest (v1.9.4)
+- Android app: https://github.com/sovit79/yt-llm-subtitle-android
+- Product page: https://gridtile.xyz/yt-llm-subtitle.html (한국어: https://gridtile.xyz/yt-llm-subtitle.ko.html · 日本語: https://gridtile.xyz/yt-llm-subtitle.ja.html)
+- Translates YouTube caption tracks with any OpenAI-compatible LLM and overlays them on the video.
+  Precise sentence-level sync, 8 styles, 21 languages, resumable translation, 34 provider presets.
+  Chrome extension runs entirely in the browser; Android app overlays subtitles in the YouTube app
+  (overlay, accessibility, notification access permissions; subscription or bring your own API key).
+
+## AI Gunghapso — AI compatibility (Android · coming soon)
+- Site: https://gridtile.xyz/soulprompt.html
+- Compatibility reading from your own AI; private PWA for couples and friends.
+
+## Taxi Copilot — Seoul taxi pickup-spot copilot (Android · closed beta preparing)
+- Site: https://taxi.gridtile.xyz/ · Product page: https://gridtile.xyz/taxicopilot.html
+- Ranks live congestion at 121 Seoul pickup hotspots and shows the Top 3 places to go next with the reason
+  (congestion trend, travel time, expected fare). Golden-time alerts 20 minutes ahead, driver field reports.
+- Free with ads; ad-free ₩2,000/month. Seoul-only beta; Play closed-test link not open yet.
+
+## MileLog — automatic mileage tracker for work drives (Android · closed test in review)
+- Product page: https://gridtile.xyz/milelog.html · Closed test link (active after review):
+  https://play.google.com/apps/testing/com.sovit.milelog · Privacy: https://sovit79.github.io/milelog/privacy-policy.html
+- Detects when you drive (activity recognition + optional Bluetooth car signal), logs distance, route and addresses on the phone,
+  labels trips business or personal with notes, and exports a tax-report summary at the IRS rate you configure.
+- Trip data stays on the device: no account, no server, no ads, no analytics. 7 days free, then $29.99/year via Google Play.
+
+## Blog — guides and release notes
+- Index: https://gridtile.xyz/blog/ · RSS: https://gridtile.xyz/feed.xml
+- Free Window Tiling for Windows 11 — GridTile, One Click: https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html
+- Android Notification History: ReNotif Keeps Every Alert: https://gridtile.xyz/blog/android-notification-history-renotif.html
+- Swipe Photo Cleanup on Android: Duplicate Photos and Blur: https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html
+- YouTube Subtitle Translator With No Subscription: https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html
+
+## Web services
+- MySkill — one URL for agent skills (Markdown / MCP, private by default): https://myskill.cloud
+- EveryComment — comment layer for any URL: https://everycomment.site
+- SalesConquest — sales-territory conquest map: https://scq.kr
+- SafeTag — ISO 26825 anesthesia color-label catalog, ordering and admin: https://safetag.cc
+- Bijeong Chinese — beginner Chinese through short dramas: https://aitube.mom
+- dri21 — carpool pin board for pairs: https://dri21.site

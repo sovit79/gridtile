@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — sovit79 apps &amp; tools</title>
+<meta name="description" content="Notes and practical guides for sovit79 apps: GridTile window tiling on Windows 11, ReNotif notification history, PixSweep photo cleanup and the AI subtitle translator.">
+<link rel="canonical" href="https://gridtile.xyz/blog/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Blog — sovit79 apps &amp; tools">
+<meta property="og:description" content="Notes and practical guides for sovit79 apps: GridTile window tiling on Windows 11, ReNotif notification history, PixSweep photo cleanup and the AI subtitle translator.">
+<meta property="og:image" content="https://gridtile.xyz/assets/hero.png">
+<meta property="og:url" content="https://gridtile.xyz/blog/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog — sovit79 apps &amp; tools">
+<meta name="twitter:description" content="Practical guides for GridTile, ReNotif, PixSweep and the AI subtitle translator.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/hero.png">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Blog",
+ "name": "sovit79 blog",
+ "url": "https://gridtile.xyz/blog/",
+ "inLanguage": "en",
+ "publisher": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"},
+ "blogPost": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Free Window Tiling for Windows 11 — GridTile, One Click",
+   "url": "https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html",
+   "datePublished": "2026-12-26T02:00:00+09:00",
+   "dateModified": "2026-12-26T02:00:00+09:00",
+   "author": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"}
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Android Notification History: ReNotif Keeps Every Alert",
+   "url": "https://gridtile.xyz/blog/android-notification-history-renotif.html",
+   "datePublished": "2026-12-26T02:00:00+09:00",
+   "dateModified": "2026-12-26T02:00:00+09:00",
+   "author": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"}
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Swipe Photo Cleanup on Android: Duplicate Photos and Blur",
+   "url": "https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html",
+   "datePublished": "2026-12-26T02:00:00+09:00",
+   "dateModified": "2026-12-26T02:00:00+09:00",
+   "author": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"}
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "YouTube Subtitle Translator With No Subscription — $0.0075/hr",
+   "url": "https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html",
+   "datePublished": "2026-12-23T23:20:00+09:00",
+   "dateModified": "2026-12-24T12:00:00+09:00",
+   "author": {"@type": "Person", "name": "sovit79", "url": "https://github.com/sovit79"}
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gridtile.xyz/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://gridtile.xyz/blog/"}
+ ]
+}
+</script>
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover,.navlinks a[aria-current="page"]{color:var(--tx)}
+main{flex:1}
+.hero{padding:52px 0 10px}
+.eyebrow{display:inline-block;font-size:.74rem;letter-spacing:.18em;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:.38em .95em;background:rgba(76,194,255,.06)}
+h1{font-size:clamp(1.9rem,4.2vw,2.7rem);line-height:1.16;margin:.45em 0 .25em;font-weight:780;letter-spacing:-.025em}
+h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.04rem;max-width:640px;margin:0}
+.crumbs{font-size:.82rem;color:var(--dim);padding-top:22px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:var(--acc)}
+.crumbs span[aria-hidden]{margin:0 .45em;color:#4a5a72}
+.posts{display:grid;gap:16px;padding:26px 0 40px}
+.post{display:block;background:linear-gradient(180deg,rgba(21,29,44,.92),rgba(15,22,34,.92));border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;text-decoration:none;color:inherit;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.post:hover{transform:translateY(-2px);border-color:#3a4a63;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.post .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--dim);margin-bottom:8px}
+.tag{font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.16em .5em}
+.tag.windows{color:#4cc2ff;border-color:rgba(76,194,255,.35)}
+.tag.android{color:#7ee787;border-color:rgba(126,231,135,.35)}
+.tag.chrome{color:#f7c948;border-color:rgba(247,201,72,.35)}
+.newdot{color:#7ee787;font-weight:700}
+.post h2{font-size:1.22rem;line-height:1.3;margin:0 0 8px;font-weight:720;letter-spacing:-.01em;color:var(--tx)}
+.post p{color:var(--dim);font-size:.95rem;margin:0 0 12px}
+.post .more{font-size:.88rem;font-weight:700;color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:640px){nav.main{flex-wrap:wrap;row-gap:8px}.navlinks{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">Apps</a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/gridtile.html">GridTile</a>
+        <a href="https://github.com/sovit79">GitHub</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span>Blog</nav>
+    <div class="hero">
+      <span class="eyebrow">SOVIT79 · BLOG</span>
+      <h1>Guides for small apps that<br><span class="g">do one job well.</span></h1>
+      <p class="sub">How the apps work, what they do not do, and how to get the most out of them — written by the person who builds them.</p>
+    </div>
+    <section class="posts" aria-label="Articles">
+      <a class="post" href="/blog/free-window-tiling-windows-11-gridtile.html">
+        <div class="meta"><span class="tag windows">Windows</span><time datetime="2026-12-26">2026-12-26</time><span class="newdot">New</span></div>
+        <h2>Free Window Tiling for Windows 11 — GridTile, One Click</h2>
+        <p>GridTile is a free Windows 11 window tiling app: one button in the title bar arranges every open window into an even grid, flips it, and undoes the chain.</p>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="/blog/android-notification-history-renotif.html">
+        <div class="meta"><span class="tag android">Android</span><time datetime="2026-12-26">2026-12-26</time><span class="newdot">New</span></div>
+        <h2>Android Notification History: ReNotif Keeps Every Alert</h2>
+        <p>ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.</p>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="/blog/swipe-photo-cleanup-pixsweep.html">
+        <div class="meta"><span class="tag android">Android</span><time datetime="2026-12-26">2026-12-26</time><span class="newdot">New</span></div>
+        <h2>Swipe Photo Cleanup on Android: Duplicate Photos and Blur</h2>
+        <p>PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.</p>
+        <span class="more">Read article →</span>
+      </a>
+      <a class="post" href="/blog/youtube-subtitle-translator-no-subscription.html">
+        <div class="meta"><span class="tag chrome">Chrome · Android</span><time datetime="2026-12-23">2026-12-23</time></div>
+        <h2>YouTube Subtitle Translator With No Subscription — $0.0075/hr</h2>
+        <p>Translate YouTube subtitles with your own LLM key for free, or top up credits: ₩3,000 ≈ 300 hours, or $5 for 6,000 credits ≈ 545 hours. No subscription.</p>
+        <span class="more">Read article →</span>
+      </a>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a>
+    <a href="/feed.xml">RSS</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+    <a href="/privacy.html">Privacy</a>
+  </div></div>
+</footer>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

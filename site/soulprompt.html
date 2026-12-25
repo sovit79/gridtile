@@ -83,13 +83,65 @@ footer a{color:var(--dim)}
   .hero{padding:40px 0 18px}
 }
 </style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "AI Gunghapso",
+   "item": "https://gridtile.xyz/soulprompt.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header class="site">
   <div class="wrap">
-    <a class="logo" href="/apps.html">sovit79 <span>Apps</span></a>
+    <a class="logo" href="/">sovit79 <span>Apps</span></a>
     <nav class="links">
-      <a href="/apps.html">All apps</a>
+      <a href="/">All apps</a>
       <a href="https://soulprompt.today">Open the web app</a>
       <a href="#how">How it works</a>
       <a href="#tester">Get a test build</a>
@@ -199,10 +251,12 @@ footer a{color:var(--dim)}
   <div class="wrap">
     <p>AI Gunghapso (AI 궁합소) — built by <a href="https://x.com/kjin_han">sovit79</a>.
       Scores are for entertainment, not psychological assessment. 19+ only.</p>
-    <p><a href="https://soulprompt.today/privacy.html">Privacy</a> · <a href="https://soulprompt.today">Web app</a> · <a href="/apps.html">All apps</a> · <a href="mailto:support@soulprompt.today">support@soulprompt.today</a></p>
+    <p><a href="https://soulprompt.today/privacy.html">Privacy</a> · <a href="https://soulprompt.today">Web app</a> · <a href="/">All apps</a> · <a href="/blog/">Blog</a> · <a href="mailto:support@soulprompt.today">support@soulprompt.today</a></p>
   </div>
 </footer>
 
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
 <script src="/assets/coupang-banner.js" defer></script>
 </body>
 </html>

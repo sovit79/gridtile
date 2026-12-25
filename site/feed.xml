@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>sovit79 — apps &amp; tools · blog</title>
+  <subtitle>Guides for small apps that do one job well: GridTile, IconNest, ReNotif, PixSweep, VidWall and AI Subtitle Retranslate.</subtitle>
+  <id>https://gridtile.xyz/blog/</id>
+  <link rel="alternate" type="text/html" href="https://gridtile.xyz/blog/"/>
+  <link rel="self" type="application/atom+xml" href="https://gridtile.xyz/feed.xml"/>
+  <updated>2026-12-26T02:00:00+09:00</updated>
+  <author><name>sovit79</name><uri>https://github.com/sovit79</uri></author>
+  <entry>
+    <title>Free Window Tiling for Windows 11 — GridTile, One Click</title>
+    <id>https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html</id>
+    <link rel="alternate" type="text/html" href="https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html"/>
+    <published>2026-12-26T02:00:00+09:00</published>
+    <updated>2026-12-26T02:00:00+09:00</updated>
+    <category term="Windows"/>
+    <summary>GridTile is a free Windows 11 window tiling app: one button in the title bar arranges every open window into an even grid, flips it, and undoes the chain.</summary>
+  </entry>
+  <entry>
+    <title>Android Notification History: ReNotif Keeps Every Alert</title>
+    <id>https://gridtile.xyz/blog/android-notification-history-renotif.html</id>
+    <link rel="alternate" type="text/html" href="https://gridtile.xyz/blog/android-notification-history-renotif.html"/>
+    <published>2026-12-26T02:00:00+09:00</published>
+    <updated>2026-12-26T02:00:00+09:00</updated>
+    <category term="Android"/>
+    <summary>ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.</summary>
+  </entry>
+  <entry>
+    <title>Swipe Photo Cleanup on Android: Duplicate Photos and Blur</title>
+    <id>https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html</id>
+    <link rel="alternate" type="text/html" href="https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html"/>
+    <published>2026-12-26T02:00:00+09:00</published>
+    <updated>2026-12-26T02:00:00+09:00</updated>
+    <category term="Android"/>
+    <summary>PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.</summary>
+  </entry>
+  <entry>
+    <title>YouTube Subtitle Translator With No Subscription — $0.0075/hr</title>
+    <id>https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html</id>
+    <link rel="alternate" type="text/html" href="https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html"/>
+    <published>2026-12-23T23:20:00+09:00</published>
+    <updated>2026-12-24T12:00:00+09:00</updated>
+    <category term="Chrome"/>
+    <summary>Translate YouTube subtitles with your own LLM key for free, or top up credits. No subscription.</summary>
+  </entry>
+</feed>

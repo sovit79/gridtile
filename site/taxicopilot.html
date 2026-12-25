@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxi Copilot — where to go when calls are quiet | Seoul taxi pickup-spot copilot</title>
+<meta name="description" content="Taxi Copilot is a Seoul taxi-driver pickup-spot copilot for Android: live congestion at 121 hotspots, the Top 3 places to go next with the reason for each, golden-time alerts 20 minutes ahead and driver field reports. Free with ads; remove ads for ₩2,000 a month.">
+<link rel="canonical" href="https://gridtile.xyz/taxicopilot.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a101c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Taxi Copilot — where to go when calls are quiet">
+<meta property="og:description" content="Seoul taxi pickup-spot copilot: 121 live hotspots, Top 3 places to go with reasons, golden-time alerts, driver field reports. Free on Android beta; ad-free ₩2,000/mo.">
+<meta property="og:image" content="https://taxi.gridtile.xyz/og.png">
+<meta property="og:url" content="https://gridtile.xyz/taxicopilot.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/taxicopilot.html">
+<link rel="alternate" hreflang="ko" href="https://taxi.gridtile.xyz/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Taxi Copilot",
+  "alternateName": "택시 코파일럿",
+  "operatingSystem": "Android",
+  "applicationCategory": "TravelApplication",
+  "description": "Seoul taxi-driver pickup-spot copilot. Shows live congestion at 121 Seoul hotspots, recommends the Top 3 places to pick up next with the reason (congestion trend, travel time, expected fare), sends golden-time alerts 20 minutes ahead (last train, KTX/SRT arrivals, event endings) and lets drivers share field reports. Free with banner and reward ads; ad-free option ₩2,000/month.",
+  "inLanguage": ["en","ko"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "url": "https://taxi.gridtile.xyz/"
+}
+</script>
+<style>
+:root{
+  --bg:#0a101c; --panel:#111a2b; --panel2:#162238; --line:#22304a;
+  --tx:#e9eef7; --dim:#93a1b8; --acc:#ffc24b; --acc2:#4cc2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0a101c 0%,#0c1526 55%,#0e1a2e 100%);color:var(--tx);
+  line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+main{flex:1}
+.hero{padding:72px 0 44px;text-align:center}
+.eyebrow{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:.82rem;letter-spacing:.04em;margin-bottom:14px}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--dim);font-size:1.15rem;max-width:720px;margin:0 auto 26px}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#221600}
+.btn-primary:hover{background:#ffd274}
+.btn-ghost{border:1px solid var(--line);color:var(--tx);margin-left:10px}
+.btn-ghost:hover{border-color:var(--acc)}
+h2.sec{margin:54px 0 18px;font-size:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--dim);font-size:.95rem}
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:6px}
+.spot{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.spot .rank{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--acc);color:#221600;font-weight:800;margin-right:8px}
+.spot .tag{display:inline-block;margin-left:8px;font-size:.78rem;color:var(--acc2)}
+.spot p{margin:8px 0 0;color:var(--dim);font-size:.93rem}
+.cta{margin:60px 0;padding:34px;border-radius:18px;text-align:center;
+  background:linear-gradient(120deg,rgba(255,194,75,.12),rgba(76,194,255,.10));border:1px solid var(--line)}
+.note{color:var(--dim);font-size:.9rem;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.step .n{color:var(--acc);font-weight:800;font-size:.85rem;letter-spacing:.06em}
+.step h3{margin:4px 0 6px;font-size:1.03rem}
+.step p{margin:0;color:var(--dim);font-size:.93rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--dim);font-size:.95rem}
+footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="Taxi Copilot — where to go when calls are quiet">
+<meta name="twitter:description" content="Seoul taxi pickup-spot copilot: 121 live hotspots, Top 3 places to go with reasons, golden-time alerts, driver field reports. Free on Android beta; ad-free ₩2,000/mo.">
+<meta name="twitter:image" content="https://taxi.gridtile.xyz/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Taxi Copilot",
+   "item": "https://gridtile.xyz/taxicopilot.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">SEOUL · GOLDEN TIME · ANDROID</span>
+    <h1>When calls go quiet, <em>where do you go?</em></h1>
+    <p class="lead">Taxi Copilot ranks the live congestion at 121 Seoul pickup hotspots and tells you the <strong>Top 3 places to go next — with the reason</strong>: congestion trend, travel time and expected fare. Built for Seoul taxi drivers.</p>
+    <a class="btn btn-primary" href="https://taxi.gridtile.xyz/#pricing">See pricing</a>
+    <a class="btn btn-ghost" href="https://taxi.gridtile.xyz/">Korean site →</a>
+  </section>
+
+  <section>
+    <h2 class="sec">What it shows</h2>
+    <div class="top3">
+      <div class="spot"><span class="rank">1</span><strong>Gangnam Station crossing</strong><span class="tag">rising congestion</span><p>5 min away · top expected fare</p></div>
+      <div class="spot"><span class="rank">2</span><strong>Jamsil Lotte World Tower</strong><span class="tag">event ending soon</span><p>8 min away · pickup demand rising</p></div>
+      <div class="spot"><span class="rank">3</span><strong>Seoul Station bus terminal</strong><span class="tag">train in 12 min</span><p>Good expected fare for the travel time</p></div>
+    </div>
+    <p class="note">Example screen with sample data — the live app reflects real-time Seoul data.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Features</h2>
+    <div class="grid2">
+      <div class="card"><h3>Seoul live pickup spots</h3><p>121 hotspots ranked by congestion and expected fare per minute of travel, with the reason for each pick.</p></div>
+      <div class="card"><h3>Golden-time alerts</h3><p>Last trains, KTX/SRT arrivals and event endings — a heads-up 20 minutes before the rush. Only when calls are quiet.</p></div>
+      <div class="card"><h3>Field reports</h3><p>Drivers share what they see on the ground; your report feeds into other drivers' recommendations.</p></div>
+      <div class="card"><h3>Free core, optional ad-free</h3><p>The whole app is free, funded by banner and field-report reward ads. Remove ads for ₩2,000 a month if you prefer.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3>Allow location</h3><p>We rank nearby pickup spots from your current position. Location is used only while the app is open.</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3>Check the Top 3</h3><p>See where to go now and why — congestion, travel time and expected fare.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>Drive and get alerts</h3><p>Golden-time alerts fire ahead of the surge; leave a field report when you arrive.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Pricing</h2>
+    <div class="grid2">
+      <div class="card"><h3>Free — ₩0</h3><p>All features: live Top 3, golden-time alerts, field reports. Includes banner and field-report reward ads.</p></div>
+      <div class="card"><h3>Ad-free — ₩2,000 / month</h3><p>Same features with banner and reward ads removed. Google Play subscription, cancel anytime.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">FAQ</h2>
+    <details><summary>Can I use it outside Seoul?</summary><p>It is a Seoul-only beta right now. Other regions will be announced when supported.</p></details>
+    <details><summary>Do I have to share my location?</summary><p>Pickup-spot ranking is calculated from your current position, so location permission is required. You can revoke it in device settings anytime.</p></details>
+    <details><summary>How much does it cost?</summary><p>All features are free (banner and field-report reward ads). Choose the ₩2,000/month ad-free plan if you do not want ads.</p></details>
+    <details><summary>How is my data handled?</summary><p>Location, device/advertising ID and third-party ad SDK processing are described in the <a href="https://taxi.gridtile.xyz/">privacy policy</a>.</p></details>
+  </section>
+
+  <section class="cta">
+    <h2 style="margin-top:0">Seoul taxi drivers — testers wanted</h2>
+    <p class="lead">Taxi Copilot is an Android beta built on live Seoul data. The Play closed-test link is not open yet; it will be posted here when recruitment starts.</p>
+    <a class="btn btn-primary" href="https://taxi.gridtile.xyz/">Visit the beta page</a>
+    <p class="note">Android · Seoul only for now · Free, optional ad-free ₩2,000/mo · Contact: sovit79@gmail.com</p>
+  </section>
+</main>
+<footer>© 2026 Taxi Copilot · <a href="https://taxi.gridtile.xyz/">taxi.gridtile.xyz</a> · <a href="/">more apps</a></footer>
+
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

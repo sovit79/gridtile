@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe Photo Cleanup on Android: Duplicate Photos and Blur</title>
+<meta name="description" content="PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.">
+<link rel="canonical" href="https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Swipe Photo Cleanup on Android: Duplicate Photos and Blur">
+<meta property="og:description" content="PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.">
+<meta property="og:image" content="https://gridtile.xyz/assets/pixsweep-shot1.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26T02:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T02:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swipe Photo Cleanup on Android: Duplicate Photos and Blur">
+<meta name="twitter:description" content="PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/pixsweep-shot1.webp">
+<link rel="icon" href="/assets/pixsweep-icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+main{flex:1}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+
+/* article */
+.article{max-width:820px;padding-top:40px;padding-bottom:56px}
+.article h1{font-size:clamp(1.75rem,4.2vw,2.55rem);line-height:1.18;margin:.1em 0 .5em;font-weight:780;letter-spacing:-.025em;overflow-wrap:break-word}
+.article > p:first-of-type{font-size:1.06rem;color:var(--dim)}
+.article h2{font-size:1.5rem;margin:2.1em 0 .7em;font-weight:750;letter-spacing:-.015em;line-height:1.25}
+.article h3{font-size:1.12rem;margin:1.7em 0 .5em;font-weight:700;color:var(--tx)}
+.article p{margin:.9em 0;color:#cfd8e6}
+.article strong{color:var(--tx)}
+.article ul,.article ol{padding-left:1.35em;color:#cfd8e6}
+.article li{margin:.45em 0}
+.article code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;background:rgba(76,194,255,.1);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;color:#bfe6ff;overflow-wrap:anywhere}
+.article hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.article > p:last-of-type,.article em{color:var(--dim);font-size:.9rem}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;font-size:.84rem;color:var(--dim);margin:0 0 4px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:var(--tx)}
+.crumbs span[aria-hidden="true"]{opacity:.55}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.1em 0;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,39,.7)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{padding:.62em .8em;text-align:left;border-bottom:1px solid rgba(35,45,63,.8);vertical-align:top}
+th{color:var(--acc);font-weight:650;background:rgba(21,29,44,.9);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ph{margin:1.1em 0;text-align:center}
+.ph img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);display:block;margin:0 auto}
+.ph figcaption{color:var(--dim);font-size:.84rem;margin-top:8px}
+.phbox{border:1px dashed var(--line);border-radius:12px;padding:28px 18px;color:var(--dim);font-size:.9rem;background:rgba(17,24,39,.55)}
+.share{margin:2.2em 0 0}
+@media (max-width:860px){.article{padding-top:28px}}
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://gridtile.xyz/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Swipe Photo Cleanup on Android: Duplicate Photos and Blur",
+   "item": "https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">All apps</a>
+        <a href="/pixsweep.html">PixSweep</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/sovit79">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="wrap article">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">›</span>
+  <a href="/blog/">Blog</a>
+  <span aria-hidden="true">›</span>
+  <span aria-current="page">Swipe photo cleanup on Android</span>
+</nav>
+<h1>Swipe Photo Cleanup on Android: Duplicate Photos, Blur and Screenshots</h1>
+<p>Most gallery cleanup fails for a boring reason: it asks you to open a folder list, scroll, tick checkboxes and guess whether two thumbnails are the same photo. <strong>PixSweep</strong> replaces that with a swipe deck. It groups the near-duplicate photos on your phone, floats out-of-focus shots into their own pile, files screenshots separately, and then lets you swipe left to trash or right to keep — the app's own pitch is three swipes a second. Everything that decides which photos are "similar" runs on the phone itself. Here is how it works, what it will not do, and how to get into the closed test.</p>
+<h2>1. Why phone galleries fill up with near-duplicates and blurry shots</h2>
+<p>Shutter presses are cheap, so most galleries are not full of bad photos — they are full of <em>near</em> copies of good ones. You take four frames of the same group to make sure nobody blinked. You take three of a receipt in case the first was blurry. Burst mode and the "best shot" suggestion on modern phones leave the other six frames behind. A gallery that grows by a few dozen photos a day is mostly repeats of a few moments.</p>
+<p>Blurry shots survive for a related reason: they look fine at thumbnail size. You only notice the focus was missed when you zoom, and at that point the photo is already buried under newer ones. Screenshots pile up in the same folder for the same reason — a code snippet, a ticket, a delivery notice — and they are small individually but they add up. Nothing on a phone sorts them into piles. The stock gallery shows you a grid of everything and leaves the triage to you.</p>
+<p>That triage is the real cost: deciding which of five frames to keep is easy when they sit side by side and expensive when they are spread across thousands of photos.</p>
+<h2>2. How swipe-based cleanup works</h2>
+<p>The interaction has three steps, and no menus in between.</p>
+<ol>
+<li><strong>The app builds piles.</strong> Photos are grouped into near-duplicate clusters, a separate blurry pile, and a screenshot pile. Each cluster is a small set of shots taken close together that look alike.</li>
+<li><strong>You swipe.</strong> Each cluster is shown as a card with a crown on the shot the quality score ranked best. Swipe left to send a photo to the Android system trash, swipe right to keep it. The rest of the cluster stays on screen until you have dealt with every frame, so you compare side by side instead of from memory.</li>
+<li><strong>The decision is final but reversible.</strong> Left-swiped photos go to the system trash, not to oblivion. Nothing is hard-deleted behind your back, and you can restore a photo from the trash in the usual way.</li>
+</ol>
+<p>The screenshot and blur piles work the same way — clusters built on different criteria.</p>
+<h2>3. How the grouping works, in plain language</h2>
+<p>There is no server to compare photos against, so all three signals are computed on the device.</p>
+<h3>Near-duplicate clusters: a 64-bit perceptual hash</h3>
+<p>PixSweep shrinks each photo to a tiny grayscale version and records a 64-bit fingerprint of its light-and-dark structure — a perceptual hash, or dHash. Two frames of the same scene land on nearly the same fingerprint even if the file size, exposure and metadata differ. Compare fingerprints, and photos taken seconds apart that look alike fall into the same cluster.</p>
+<h3>Blurry photos: a sharpness score</h3>
+<p>Sharpness is measured with Laplacian scoring, which is a standard edge-strength measure: a crisp photo has strong, high-frequency edges, while an out-of-focus one has soft transitions everywhere. Photos that score low on that measure float to their own pile instead of hiding in the grid. It is a sharpness test, not an aesthetic one: it flags genuinely out-of-focus frames, not deliberately soft backgrounds.</p>
+<h3>Which shot to keep: a quality score</h3>
+<p>Inside a cluster, PixSweep ranks the frames so the best one gets the crown. The score combines sharpness, resolution and exposure — so a tack-sharp frame wins over a motion-blurred one, a full-resolution copy wins over a compressed duplicate, and a properly exposed frame wins over one that is too dark or blown out. You are free to disagree — the crown is a suggestion, not a decision.</p>
+<figure class="ph"><img src="/assets/pixsweep-shot1.webp" alt="PixSweep swipe screen comparing two similar photos with a best-shot crown" loading="lazy"><figcaption>a cluster on screen — the crown marks the shot the quality score ranked best</figcaption></figure>
+<h2>4. What stays private: nothing is uploaded</h2>
+<p>This is the part that matters most for a photo app, so it is worth being literal. PixSweep has no backend. Hashing, blur scoring, quality scoring and grouping all run on the phone, and your photos never leave the device. There is no account to create, no sign-up, and no analytics of your images.</p>
+<p>If you uninstall it, there is nothing left behind.</p>
+<h2>5. Honest limits</h2>
+<ul>
+<li><strong>Similar-looking but distinct shots can cluster.</strong> A perceptual hash compares structure, not meaning. Ten photos of the same shelf or the same white wall may land in one cluster even though you consider them different subjects. Look before you swipe.</li>
+<li><strong>Clusters are suggestions.</strong> The grouping and the crown are both guesses. The app never deletes anything on its own and never hard-deletes at all — every left swipe goes to the system trash. If you disagree with a cluster, keep the frames you want; the pile is just an ordering.</li>
+<li><strong>Blur detection is a sharpness measure.</strong> It will not tell you a sharp photo is unflattering, and it does not judge composition.</li>
+<li><strong>It does not scan the cloud.</strong> PixSweep works on the photos on the device. Backups sitting in a cloud album are outside its reach.</li>
+<li><strong>It is not a duplicate-file scanner.</strong> Exact byte-for-byte duplicates are a solved problem elsewhere; this is about near-duplicates a checksum cannot catch.</li>
+</ul>
+<h2>6. A five-minute weekly routine</h2>
+<p>Cleanup works better as a habit than as a marathon, because the piles are small when you do not let them grow. A routine that fits in a coffee break:</p>
+<ul>
+<li><strong>Pick one moment.</strong> Sunday evening, or whenever the phone is on the charger.</li>
+<li><strong>Clear the blur pile first.</strong> It is the fastest pile and the one you will never regret.</li>
+<li><strong>Then the near-duplicate clusters.</strong> Keep the crowned shot unless you can see a better one, and swipe the rest left.</li>
+<li><strong>Then screenshots.</strong> Receipts and tickets you have already used are the easiest left swipes.</li>
+<li><strong>Stop at five minutes.</strong> Emptying the trash is a separate, deliberate step — leaving it until the end of the week is the safety net.</li>
+</ul>
+<p>Five minutes a week beats a two-hour purge every few months, mostly because the two-hour purge never happens.</p>
+<h2>7. Join the closed test</h2>
+<p>PixSweep is in <strong>closed beta on Android right now</strong>. To get in, open the <a href="https://play.google.com/apps/testing/com.sovit.pixsweep">Google Play closed test link</a> and become a tester with the Google account you use on the phone. If the link will not let you in, email <a href="mailto:sovit79@gmail.com?subject=PixSweep%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20PixSweep%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">sovit79@gmail.com</a> with the Gmail address to add, or DM <a href="https://x.com/kjin_han">@kjin_han</a> on X. The full feature list and screenshots live on the <a href="/pixsweep.html">PixSweep page</a>.</p>
+<h3>Does PixSweep upload my photos?</h3>
+<p>No. There is no server and no backend. Hashing, blur scoring and clustering run on the phone, and photos never leave the device. There is no account and no analytics of your images.</p>
+<h3>What happens to the photos I swipe left?</h3>
+<p>They go to the Android system trash, not to permanent deletion, so you can restore them in the usual way. PixSweep never hard-deletes anything behind your back.</p>
+<h3>How does it decide which duplicate to keep?</h3>
+<p>It ranks the frames in a cluster by a quality score built from sharpness, resolution and exposure, and puts a crown on the top one. You can override it — the crown is a suggestion.</p>
+<h3>Which Android versions does it support?</h3>
+<p>Android 10 or newer. The download is about 6 MB and the app is available in four languages. It is free during the closed beta, and you join through the Google Play closed test link.</p>
+<hr>
+<p><strong>More from sovit79:</strong> <a href="/pixsweep.html">PixSweep</a> — swipe your Android gallery clean, on-device · <a href="/renotify.html">ReNotif</a> — never miss a notification again · <a href="/blog/">the blog</a> · <a href="https://github.com/sovit79">github.com/sovit79</a></p>
+<div class="share" data-share></div><script src="/assets/share.js" defer></script>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a>
+    <a href="/blog/">Blog</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+  </div></div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Swipe Photo Cleanup on Android: Duplicate Photos, Blur and Screenshots",
+  "description": "PixSweep is a free Android photo cleanup app: swipe left to trash, right to keep, while duplicate photos and blurry shots are grouped on-device.",
+  "datePublished": "2026-12-26T02:00:00+09:00",
+  "dateModified": "2026-12-26T02:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "sovit79",
+    "url": "https://github.com/sovit79"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "sovit79"
+  },
+  "mainEntityOfPage": "https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html",
+  "image": "https://gridtile.xyz/assets/pixsweep-shot1.webp",
+  "articleSection": "Android",
+  "keywords": [
+    "photo cleanup",
+    "duplicate photos",
+    "Android gallery cleanup",
+    "swipe photo cleanup",
+    "blurry photo finder",
+    "PixSweep",
+    "on-device photo organizer"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does PixSweep upload my photos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no server and no backend. Hashing, blur scoring and clustering run on the phone, and photos never leave the device. There is no account and no analytics of your images."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to the photos I swipe left?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They go to the Android system trash, not to permanent deletion, so you can restore them in the usual way. PixSweep never hard-deletes anything behind your back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does it decide which duplicate to keep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It ranks the frames in a cluster by a quality score built from sharpness, resolution and exposure, and puts a crown on the top one. You can override it — the crown is a suggestion."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Android versions does it support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Android 10 or newer. The download is about 6 MB and the app is available in four languages. It is free during the closed beta, and you join through the Google Play closed test link."
+      }
+    }
+  ]
+}
+</script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

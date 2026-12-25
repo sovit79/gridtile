@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI字幕リトランスレート — YouTubeの字幕を自分のLLMで（Chrome拡張 · Android）</title>
+<meta name="description" content="YouTubeの字幕を自分のOpenAI互換LLMで翻訳し、動画の上にオーバーレイ表示するChrome拡張とAndroidアプリ。精密な同期、8つの話し方、21言語、途中で止まっても続きから翻訳。">
+<link rel="canonical" href="https://gridtile.xyz/yt-llm-subtitle.ja.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/yt-llm-subtitle.ko.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/yt-llm-subtitle.html">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/yt-llm-subtitle.ja.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI字幕リトランスレート — YouTubeの字幕を自分のLLMで（Chrome拡張 · Android）">
+<meta property="og:description" content="YouTubeの字幕を自分のOpenAI互換LLMで翻訳し、動画の上にオーバーレイ表示するChrome拡張とAndroidアプリ。精密な同期、8つの話し方、21言語、途中で止まっても続きから翻訳。">
+<meta property="og:image" content="https://gridtile.xyz/assets/yt-subtitle-ja-shot1.png">
+<meta property="og:url" content="https://gridtile.xyz/yt-llm-subtitle.ja.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/yt-subtitle-128.png" sizes="128x128" type="image/png">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+.lang a[aria-current="page"]{color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+main{flex:1}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:58px 0 34px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:.38em .95em;background:rgba(76,194,255,.06)}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.16;margin:.5em 0 .35em;font-weight:780;letter-spacing:-.025em}
+h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.04rem;margin:0 0 24px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#052033;background:var(--acc);text-decoration:none;border-radius:10px;padding:.62em 1.05em}
+.go:hover{background:#6fd0ff}
+.go.sec{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.go.sec:hover{border-color:var(--acc);background:rgba(76,194,255,.06)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+.caption{color:var(--dim);font-size:.82rem;margin-top:10px;text-align:center}
+section{padding:44px 0;border-top:1px solid rgba(35,45,63,.6)}
+h2{font-size:1.55rem;margin:0 0 20px;font-weight:750;letter-spacing:-.015em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(21,29,44,.92),rgba(15,22,34,.92));border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:.1em 0 .45em;font-size:1rem;font-weight:700}
+.card p{margin:0;color:var(--dim);font-size:.9rem}
+ol.steps{padding-left:1.3em;color:var(--dim);margin:0 0 18px}
+ol.steps li{margin:.4em 0}
+ol.steps b{color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.plat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.2em .55em;color:var(--acc);margin-bottom:10px}
+.note{color:var(--dim);font-size:.86rem;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(17,24,39,.6);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:38px}.grid3{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="ja_JP">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="AI字幕リトランスレート — YouTubeの字幕を自分のLLMで（Chrome拡張 · Android）">
+<meta name="twitter:description" content="YouTubeの字幕を自分のOpenAI互換LLMで翻訳し、動画の上にオーバーレイ表示するChrome拡張とAndroidアプリ。精密な同期、8つの話し方、21言語、途中で止まっても続きから翻訳。">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/yt-subtitle-ja-shot1.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "AI Subtitle Retranslate",
+   "item": "https://gridtile.xyz/yt-llm-subtitle.ja.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="メイン">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">アプリ一覧</a>
+        <a href="https://github.com/sovit79/yt-llm-subtitle">GitHub</a>
+        <nav class="lang" aria-label="言語"><a href="/yt-llm-subtitle.ko.html">한국어</a> · <a href="/yt-llm-subtitle.html">English</a> · <a href="/yt-llm-subtitle.ja.html" aria-current="page">日本語</a></nav>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">CHROME拡張 · ANDROIDアプリ</span>
+        <h1>YouTubeの字幕を、<br><span class="g">自分のLLMで翻訳。</span></h1>
+        <p class="sub">外国語の動画に使える翻訳がなくても大丈夫。YouTubeの元の字幕トラックを読み取り、いつも使っているLLMで翻訳して、動画の上に直接表示します。Chrome拡張とAndroidアプリで利用できます。</p>
+        <div class="cta">
+          <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v1">Chrome ウェブストアからインストール →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">GitHubからZIP →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle-android">Androidの使い方とソース →</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img class="shot" src="/assets/yt-subtitle-ja-shot1.png" alt="Chrome拡張：元の音声のまま、日本語の翻訳字幕を表示" width="1280" height="800" loading="eager">
+        <figcaption class="caption">Chrome拡張：元の音声のまま、翻訳字幕を重ねて表示</figcaption>
+      </figure>
+    </div>
+
+    <section id="ai-drama" aria-labelledby="h-aidrama">
+      <span class="plat">AIドラマ · 字幕リトランスレート</span>
+      <h2 id="h-aidrama">AIドラマの字幕を、ちゃんと筋書きに合わせて</h2>
+      <p style="color:var(--dim);margin-top:0">AIショートドラマは言語を変えながら次々と再アップロードされますが、字幕トラックは一度機械翻訳されたまま放置されがちです。台詞とズレて、冗談は消え、大事な場面が丸ごと抜け落ちる。この拡張は動画に元からある字幕トラックを読み取り、自分のLLMで一行ずつ翻訳し直してプレーヤーの上に表示します。元の音声はそのまま、流れについていく翻訳を読めます。</p>
+      <ol class="steps">
+        <li><b>字幕トラックがある動画なら使えます</b> — 制作者がアップロードした字幕やYouTubeの自動生成CC。</li>
+        <li><b>トラックがなければ使えません</b> — 原文の字幕がなければ翻訳するテキストもなく、映像に焼き込まれた字幕は消したり置き換えたりできません。</li>
+        <li>言語と話し方を選び、<b>もう一度翻訳</b>を押すと、元のタイミングのまま翻訳行が動画の上に表示されます。</li>
+      </ol>
+      <div class="cta"><a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle-aidrama&amp;utm_content=hub_aidrama_cta">AIドラマ向けにインストール →</a></div>
+    </section>
+
+    <section id="features" aria-labelledby="h-what">
+      <h2 id="h-what">できること</h2>
+      <div class="grid3">
+        <div class="card"><h3>自分のLLMをつなぐ</h3><p>OpenAI互換のAPIベースURL・モデル・キーを入力するだけ。34個のプロバイダープリセットが自動入力され、自作プリセットも保存できます。</p></div>
+        <div class="card"><h3>精密な同期</h3><p>YouTubeの8〜12秒の字幕ブロックを文・節・単語の境界で2〜4秒のキューに分割。±5秒スライダーでズレを調整します。</p></div>
+        <div class="card"><h3>話し方8種 · 21言語</h3><p>自然な標準、かわいく、男らしく、タメ口、敬語、機知・ミーム、超簡潔、自作の指示まで。翻訳先の言語はブラウザーの言語に自動で追従します。</p></div>
+        <div class="card"><h3>切れても続きから</h3><p>翻訳中に字幕をオフにしたり再読み込みしても、完了したまとまりは保存されます。もう一度オンにすると翻訳済みの行はスキップし、残りだけを翻訳します。</p></div>
+        <div class="card"><h3>再生位置から先に</h3><p>現在の再生位置の周りを小さなまとまりで先に翻訳し、数秒で字幕が表示されてから動画の前後を埋めていきます。</p></div>
+        <div class="card"><h3>オーバーレイ調整</h3><p>原文+翻訳 / 翻訳のみ / 原文のみ、文字サイズ14〜56px、表示位置0〜60%、背景の濃さ、全画面表示まで設定が保存されます。</p></div>
+      </div>
+    </section>
+
+    <section id="chrome" aria-labelledby="h-chrome">
+      <span class="plat">Manifest V3 · Chrome</span>
+      <h2 id="h-chrome">Chrome拡張</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">デスクトップ版YouTube（watch、shorts、ライブ）の元の字幕トラックを読み取り、LLMの翻訳を動画の上に重ねます。すべてブラウザー内で動作し開発者のサーバーは不要。APIキーと翻訳キャッシュは拡張のローカルストレージに残ります。</p>
+          <ol class="steps"><li><b>Chrome ウェブストア</b>からインストール（現在 v1.9.3）— 完了。ZIPで読み込む場合は<b>GitHub Releases</b>（v1.9.4）の最新版を取得して解凍し、下の手順へ。</li><li>Chromeで<b>chrome://extensions</b>を開き、右上の<b>デベロッパーモード</b>をオンにします。</li><li><b>パッケージ化されていない拡張機能を読み込む</b>を押し、解凍したフォルダーを選びます。</li><li>YouTubeの動画で右上の<b>AI字幕</b>ボタンかツールバーアイコンを開き、API URL・モデル・キーを入力して<b>もう一度翻訳</b>を押します。</li></ol>
+          <div class="cta">
+            <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v2">Chrome ウェブストア →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">ZIPリリース →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle">GitHub →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-ja-panel.png" alt="設定パネル：原文の言語、翻訳の話し方、字幕レイアウト" width="1280" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="android" aria-labelledby="h-android">
+      <span class="plat">Kotlin · Compose · Android</span>
+      <h2 id="h-android">Androidアプリ</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">YouTubeアプリで動画を見ながら、翻訳字幕を画面に重ねて表示します。3つの権限（オーバーレイ、ユーザー補助、通知へのアクセス）を有効にし、YouTubeの共有メニューから「AI字幕リトランスレート」へ共有して動画を紐付けます。月額サブスクリプションか自分のAPIキーを利用できます。</p>
+          <ol class="steps"><li>アプリで3つの権限を有効にします：<b>他のアプリの上に重ねて表示</b>、<b>ユーザー補助</b>、<b>通知へのアクセス</b>。</li><li>LLMのベースURL、APIキー、モデルを入力します（既定：OpenCode Go、deepseek-v4.1-flash）。</li><li><b>字幕サービスを開始</b>を押し、YouTubeアプリで動画を再生します。検出されない場合はYouTubeの<b>共有 → AI字幕リトランスレート</b>を使います。</li></ol>
+          <div class="cta">
+            <a class="go" href="https://github.com/sovit79/yt-llm-subtitle-android">Androidリポジトリ →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-ja-android-shot1.png" alt="Androidアプリ：字幕のオーバーレイと設定" width="1024" height="500" loading="lazy" style="max-height:420px;object-fit:contain;background:#0b0f17">
+          <figcaption class="caption">Androidアプリ：字幕のオーバーレイと設定</figcaption>
+        </figure>
+      </div>
+      <p class="note"><b>補足</b> — 両アプリとも、翻訳リクエストは設定したLLMエンドポイントにのみ送信します。APIキーと翻訳キャッシュはブラウザーまたは端末のストレージに残り、このサイトや別のサーバーには送信されません。YouTubeの字幕トラックがない動画には翻訳する原文がありません。Chrome拡張はChrome ウェブストアでv1.9.3（GitHub Releasesにv1.9.4のZIP）、Androidアプリは内部テスト中です。</p>
+    </section>
+
+    <section id="credits" aria-labelledby="h-credits">
+      <span class="plat">CREDITS · PAYAPP / PAYPAL</span>
+      <h2 id="h-credits">LLMのキーがない？ クレジットで</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">自分でAPIキーを用意したくない場合は、拡張のLLM一覧から<b>AI字幕クレジット</b>サーバーを選び、支払い後に表示されるライセンスキーを<b>APIキー</b>欄に貼り付けて、いつも通り翻訳します。字幕のまとまり1つ（約48行）ごとに最低1クレジットを使います — 1クレジット ≈ 1ウォン、長いまとまりは少し多くなります。</p>
+          <ol class="steps">
+            <li><b>チャージ</b> — PayApp（韓国のカード、KakaoPayなど）で1,000ウォン（1,000クレジット）から、PayPalで5米ドル（6,000クレジット）から。</li>
+            <li><b>ライセンスキー</b>は支払い直後に表示されます（<a href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">チャージページ</a>でも確認できます）。</li>
+            <li>拡張の<b>APIキー</b>欄に貼り付け、<b>もう一度翻訳</b>を押します。</li>
+          </ol>
+          <p class="note">未使用のクレジットは支払いから7日以内なら全額返金できます（sovit79@gmail.com）。カード情報は販売者のサーバーに保存されません。</p>
+          <div class="cta">
+            <a class="go" href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">クレジットをチャージ（1,000ウォンから） →</a>
+            <a class="go sec" href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">料金とFAQを見る →</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>プラン</h3>
+          <p>PayApp：1,000ウォン → 1,000クレジット · 3,000ウォン → 3,200 · 5,000ウォン → 5,500 · 10,000ウォン → 12,000 · 30,000ウォン → 39,000</p>
+          <p>PayPal：$5 → 6,000 · $10 → 13,000 · $20 → 28,000</p>
+          <p class="note" style="margin-bottom:0">都度払い、サブスクリプションなし、自動更新なし。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/blog/">Blog</a>
+    <a href="/">アプリ一覧</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+    <a href="/privacy.html">プライバシー</a>
+  </div></div>
+</footer>
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)</title>
+<meta name="description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<link rel="canonical" href="https://gridtile.xyz/yt-llm-subtitle.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/yt-llm-subtitle.ko.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/yt-llm-subtitle.html">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/yt-llm-subtitle.ja.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)">
+<meta property="og:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<meta property="og:image" content="https://gridtile.xyz/assets/yt-subtitle-en-shot1.png">
+<meta property="og:url" content="https://gridtile.xyz/yt-llm-subtitle.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/yt-subtitle-128.png" sizes="128x128" type="image/png">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+.lang a[aria-current="page"]{color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+main{flex:1}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:58px 0 34px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:.38em .95em;background:rgba(76,194,255,.06)}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.16;margin:.5em 0 .35em;font-weight:780;letter-spacing:-.025em}
+h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.04rem;margin:0 0 24px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#052033;background:var(--acc);text-decoration:none;border-radius:10px;padding:.62em 1.05em}
+.go:hover{background:#6fd0ff}
+.go.sec{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.go.sec:hover{border-color:var(--acc);background:rgba(76,194,255,.06)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+.caption{color:var(--dim);font-size:.82rem;margin-top:10px;text-align:center}
+section{padding:44px 0;border-top:1px solid rgba(35,45,63,.6)}
+h2{font-size:1.55rem;margin:0 0 20px;font-weight:750;letter-spacing:-.015em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(21,29,44,.92),rgba(15,22,34,.92));border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:.1em 0 .45em;font-size:1rem;font-weight:700}
+.card p{margin:0;color:var(--dim);font-size:.9rem}
+ol.steps{padding-left:1.3em;color:var(--dim);margin:0 0 18px}
+ol.steps li{margin:.4em 0}
+ol.steps b{color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.plat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.2em .55em;color:var(--acc);margin-bottom:10px}
+.note{color:var(--dim);font-size:.86rem;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(17,24,39,.6);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:38px}.grid3{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)">
+<meta name="twitter:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/yt-subtitle-en-shot1.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "AI Subtitle Retranslate",
+   "item": "https://gridtile.xyz/yt-llm-subtitle.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">All apps</a>
+        <a href="https://github.com/sovit79/yt-llm-subtitle">GitHub</a>
+        <nav class="lang" aria-label="Language"><a href="/yt-llm-subtitle.ko.html">한국어</a> · <a href="/yt-llm-subtitle.html" aria-current="page">English</a> · <a href="/yt-llm-subtitle.ja.html">日本語</a></nav>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">CHROME EXTENSION · ANDROID APP</span>
+        <h1>YouTube captions,<br><span class="g">translated by your own LLM.</span></h1>
+        <p class="sub">When a foreign video has no usable translation — read the original YouTube caption track, translate it with the LLM you already use, and paint the subtitles straight over the video. Available as a Chrome extension and an Android app.</p>
+        <div class="cta">
+          <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v1">Install from Chrome Web Store →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">ZIP from GitHub →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle-android">Android guide &amp; source →</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img class="shot" src="/assets/yt-subtitle-en-shot1.png" alt="Chrome extension: English translation over the original audio in a YouTube video" width="1280" height="800" loading="eager">
+        <figcaption class="caption">Chrome extension: retranslated caption over the original audio</figcaption>
+      </figure>
+    </div>
+
+    <section id="ai-drama" aria-labelledby="h-aidrama">
+      <span class="plat">AI DRAMA · SUBTITLE RETRANSLATE</span>
+      <h2 id="h-aidrama">AI drama subtitles that actually follow the plot</h2>
+      <p style="color:var(--dim);margin-top:0">AI short dramas get re-uploaded in language after language, and the caption track is often machine-translated once and never touched again — lines drift from the audio, jokes fall flat, whole beats go missing. The extension reads the video's own caption track and re-translates it line by line with your LLM right in the player, so you can keep the original audio and read a translation that keeps up.</p>
+      <ol class="steps">
+        <li><b>Works when the video has a caption track</b> — a creator-uploaded subtitle or YouTube's auto-generated CC.</li>
+        <li><b>Does not work without one</b> — no caption track means no source text to translate, and subtitles burned into the picture cannot be removed or replaced.</li>
+        <li>Choose your language and style, press <b>Translate again</b>, and the translated line sits over the video on the original timing.</li>
+      </ol>
+      <div class="cta"><a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle-aidrama&amp;utm_content=hub_aidrama_cta">Install for AI dramas →</a></div>
+    </section>
+
+    <section id="features" aria-labelledby="h-what">
+      <h2 id="h-what">What it does</h2>
+      <div class="grid3">
+        <div class="card"><h3>Bring your own LLM</h3><p>Enter any OpenAI-compatible API base URL, model and key. 34 provider presets fill in automatically, and you can save your own presets.</p></div>
+        <div class="card"><h3>Precise sync</h3><p>Splits YouTube’s 8–12 second caption blocks on sentence, clause and word boundaries into 2–4 second cues. Trim any offset with a ±5 second slider.</p></div>
+        <div class="card"><h3>8 styles · 21 languages</h3><p>Natural default, cute, tough, casual, formal, witty/meme, ultra-short, or your own instruction. The target language follows the browser automatically.</p></div>
+        <div class="card"><h3>Resume anytime</h3><p>Completed chunks are saved even if you turn subtitles off or reload. Turn them back on and only the missing lines are translated.</p></div>
+        <div class="card"><h3>Plays from where you are</h3><p>Translation starts with a small chunk around the current playhead so subtitles appear within seconds, then fills the rest of the video.</p></div>
+        <div class="card"><h3>Overlay controls</h3><p>Original + translation / translation only / original only, font size 14–56px, vertical position 0–60%, background opacity, and fullscreen support.</p></div>
+      </div>
+    </section>
+
+    <section id="chrome" aria-labelledby="h-chrome">
+      <span class="plat">Manifest V3 · Chrome</span>
+      <h2 id="h-chrome">Chrome extension</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">Reads the original caption track of desktop YouTube (watch, shorts, live) and overlays your LLM’s translation on the video. It runs entirely in the browser with no developer server; your API key and translation cache stay in the extension’s local storage.</p>
+          <ol class="steps"><li>Install from the <b>Chrome Web Store</b> (currently v1.9.3) — done. To load the ZIP instead, get the latest from <b>GitHub Releases</b> (v1.9.4), unzip it and follow the unpacked steps below.</li><li>Open <b>chrome://extensions</b> in Chrome and enable <b>Developer mode</b> at the top right.</li><li>Click <b>Load unpacked</b> and select the unzipped folder.</li><li>On a YouTube video, open the <b>AI subtitles</b> button (top right) or the toolbar icon, enter your API URL, model and key, then press <b>Translate again</b>.</li></ol>
+          <div class="cta">
+            <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v2">Chrome Web Store →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">ZIP Releases →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle">GitHub →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-en-panel.png" alt="Settings panel: source language, translation style, subtitle layout" width="1280" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="android" aria-labelledby="h-android">
+      <span class="plat">Kotlin · Compose · Android</span>
+      <h2 id="h-android">Android app</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">Watch in the YouTube app and see translated subtitles drawn over the screen. Enable three permissions (overlay, accessibility, notification access), then share a video from YouTube to “AI Subtitle Retranslate” to link it. Use a monthly subscription or your own API key.</p>
+          <ol class="steps"><li>Enable the three permissions in the app: <b>Display over other apps</b>, <b>Accessibility service</b>, and <b>Notification access</b>.</li><li>Enter the LLM base URL, API key and model (default: OpenCode Go, deepseek-v4.1-flash).</li><li>Press <b>Start subtitle service</b> and play a video in the YouTube app. If it is not detected, use YouTube <b>Share → AI Subtitle Retranslate</b>.</li></ol>
+          <div class="cta">
+            <a class="go" href="https://github.com/sovit79/yt-llm-subtitle-android">Android repository →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-en-android-shot1.png" alt="Android app: subtitle overlay and settings" width="1024" height="500" loading="lazy" style="max-height:420px;object-fit:contain;background:#0b0f17">
+          <figcaption class="caption">Android app: subtitle overlay and settings</figcaption>
+        </figure>
+      </div>
+      <p class="note"><b>Note</b> — Both apps send translation requests only to the LLM endpoint you configure. Your API key and translation cache stay in the browser or device storage and are never sent to this site or a separate server. Videos without a YouTube caption track have no source text to translate. The Chrome extension is at v1.9.3 on the Chrome Web Store (v1.9.4 ZIP on GitHub Releases); the Android app is in internal testing.</p>
+    </section>
+
+    <section id="credits" aria-labelledby="h-credits">
+      <span class="plat">CREDITS · PAYAPP / PAYPAL</span>
+      <h2 id="h-credits">No LLM key? Top up credits instead</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">Rather not bring your own API key? Choose the <b>AI Subtitle Credits</b> server in the extension's LLM list, paste the licence key you get after payment into the <b>API key</b> field, and translate as usual. Each subtitle chunk (about 48 lines) uses at least 1 credit — 1 credit ≈ ₩1, long chunks cost a little more.</p>
+          <ol class="steps">
+            <li><b>Top up</b> — from ₩1,000 (1,000 credits) with PayApp (Korean card, KakaoPay and more), or from US$5 (6,000 credits) with PayPal.</li>
+            <li>The <b>licence key</b> is shown right after payment (and at the <a href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">top-up page</a>).</li>
+            <li>Paste it into the extension's <b>API key</b> field and press <b>Translate again</b>.</li>
+          </ol>
+          <p class="note">Unused credits can be refunded in full within 7 days of payment (sovit79@gmail.com). Card details are never stored on the seller's server.</p>
+          <div class="cta">
+            <a class="go" href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">Top up credits (from ₩1,000) →</a>
+            <a class="go sec" href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">Full pricing &amp; FAQ →</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Plans</h3>
+          <p>PayApp: ₩1,000 → 1,000 credits · ₩3,000 → 3,200 · ₩5,000 → 5,500 · ₩10,000 → 12,000 · ₩30,000 → 39,000</p>
+          <p>PayPal: $5 → 6,000 · $10 → 13,000 · $20 → 28,000</p>
+          <p class="note" style="margin-bottom:0">One-time payment, no subscription, no auto-renewal.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a> · <a href="/blog/">Blog</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+    <a href="/privacy.html">Privacy</a>
+  </div></div>
+</footer>
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

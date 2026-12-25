@@ -71,11 +71,66 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim);fon
 footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 @media(max-width:720px){.shots{grid-template-columns:1fr}}
 </style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="ReNotif — Notifications vanish. ReNotif keeps them.">
+<meta name="twitter:description" content="Notifications vanish. ReNotif keeps them.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/renotify-og.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "ReNotif",
+   "item": "https://gridtile.xyz/renotify.html"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
-<a class="logo" href="/apps.html">sovit79 — Apps</a>
-<div class="links"><a class="link" href="/apps.html">sovit79 — Apps</a><a class="link" href="/">GridTile</a><a class="link" href="/iconnest.html">IconNest</a><a class="link" href="/renotify.html">ReNotif</a>
+<a class="logo" href="/">sovit79 — Apps</a>
+<div class="links"><a class="link" href="/">sovit79 — Apps</a><a class="link" href="/gridtile.html">GridTile</a><a class="link" href="/iconnest.html">IconNest</a><a class="link" href="/renotify.html">ReNotif</a>
 <select aria-label="Language" onchange="if(this.value!=='en')location.href=this.options[this.selectedIndex].dataset.url">
 <option value="en" data-url="/renotify.html" selected>English</option>
 <option value="ko" data-url="/renotify.ko.html">한국어</option>
@@ -133,10 +188,13 @@ footer .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 </div></main>
 <footer><div class="wrap"><div class="row">
 <span>© 2026 sovit79</span>
-<a class="link" href="/apps.html">sovit79 — Apps</a>
+    <a href="/blog/">Blog</a>
+<a class="link" href="/">sovit79 — Apps</a>
 <a class="link" href="https://github.com/sovit79">GitHub</a>
 <span style="margin-inline-start:auto">ReNotif · en</span>
 </div></div></footer>
 
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
 <script src="/assets/coupang-banner.js" defer></script>
 </body></html>

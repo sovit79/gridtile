@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Notification History: ReNotif Keeps Every Alert</title>
+<meta name="description" content="ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.">
+<link rel="canonical" href="https://gridtile.xyz/blog/android-notification-history-renotif.html">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Android Notification History: ReNotif Keeps Every Alert">
+<meta property="og:description" content="ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.">
+<meta property="og:image" content="https://gridtile.xyz/assets/renotify-icon-512.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gridtile.xyz/blog/android-notification-history-renotif.html">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26T02:00:00+09:00">
+<meta property="article:modified_time" content="2026-12-26T02:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Android Notification History: ReNotif Keeps Every Alert">
+<meta name="twitter:description" content="ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/renotify-icon-512.webp">
+<link rel="icon" href="/assets/renotify-64.png" sizes="64x64" type="image/png">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+main{flex:1}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+
+/* article */
+.article{max-width:820px;padding-top:40px;padding-bottom:56px}
+.article h1{font-size:clamp(1.75rem,4.2vw,2.55rem);line-height:1.18;margin:.1em 0 .5em;font-weight:780;letter-spacing:-.025em;overflow-wrap:break-word}
+.article > p:first-of-type{font-size:1.06rem;color:var(--dim)}
+.article h2{font-size:1.5rem;margin:2.1em 0 .7em;font-weight:750;letter-spacing:-.015em;line-height:1.25}
+.article h3{font-size:1.12rem;margin:1.7em 0 .5em;font-weight:700;color:var(--tx)}
+.article p{margin:.9em 0;color:#cfd8e6}
+.article strong{color:var(--tx)}
+.article ul,.article ol{padding-left:1.35em;color:#cfd8e6}
+.article li{margin:.45em 0}
+.article code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;background:rgba(76,194,255,.1);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;color:#bfe6ff;overflow-wrap:anywhere}
+.article hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.article > p:last-of-type,.article em{color:var(--dim);font-size:.9rem}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;font-size:.84rem;color:var(--dim);margin:0 0 4px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:var(--tx)}
+.crumbs span[aria-hidden="true"]{opacity:.55}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.1em 0;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,39,.7)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{padding:.62em .8em;text-align:left;border-bottom:1px solid rgba(35,45,63,.8);vertical-align:top}
+th{color:var(--acc);font-weight:650;background:rgba(21,29,44,.9);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ph{margin:1.1em 0;text-align:center}
+.ph img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);display:block;margin:0 auto}
+.ph figcaption{color:var(--dim);font-size:.84rem;margin-top:8px}
+.phbox{border:1px dashed var(--line);border-radius:12px;padding:28px 18px;color:var(--dim);font-size:.9rem;background:rgba(17,24,39,.55)}
+.share{margin:2.2em 0 0}
+@media (max-width:860px){.article{padding-top:28px}}
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://gridtile.xyz/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Android Notification History: ReNotif Keeps Every Alert",
+   "item": "https://gridtile.xyz/blog/android-notification-history-renotif.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">All apps</a>
+        <a href="/renotify.html">ReNotif</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/sovit79">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="wrap article">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">›</span>
+  <a href="/blog/">Blog</a>
+  <span aria-hidden="true">›</span>
+  <span aria-current="page">Android notification history</span>
+</nav>
+<h1>Android Notification History: ReNotif Keeps Every Alert You Swipe Away</h1>
+<p>Android throws a notification away the moment you swipe it. The shade empties, the alert is gone, and whatever it said usually goes with it — a verification code, an address, a delivery window, a sentence from a chat you cleared on purpose and then needed again. <strong>ReNotif</strong> is an Android app that writes each alert to a local database on the phone as it arrives, so the history outlives the swipe. This article covers what that is worth, how the app works, and where its limits honestly sit.</p>
+<h2>1. Why notifications disappear when you swipe</h2>
+<p>The notification shade is a display surface, not a log. It shows what is happening right now, so Android clears an entry the moment you dismiss it — by swiping, by tapping "Clear all," or by opening the app the alert came from. Nothing on the phone keeps a copy: the text was handed to the shade by the sending app and never written anywhere you can return to.</p>
+<p>Android 11 and newer do include a <strong>Notification history</strong> screen in Settings, but it is off until you switch it on, only covers alerts from that point forward, and shows a plain chronological list — no search by chat or sender, no per-app filter, no "keep 30 days." If the setting was off when the code arrived, the code is gone. Clearing a conversation in a messaging app does not bring its alerts back either.</p>
+<h2>2. What an on-device notification history gives you</h2>
+<p>A history that lives on the phone turns the shade from a ticker into something you can look things up in:</p>
+<ul>
+<li><strong>Missed one-time codes.</strong> An OTP wiped by "Clear all" or arriving behind a lock screen is still in the list with its app and time, so you read it instead of tapping "resend code."</li>
+<li><strong>Messages you lost track of.</strong> A message that flashed during a meeting, or a chat cleared too quickly, is findable by sender or text.</li>
+<li><strong>Delivery and courier alerts.</strong> A locker code, a door number, a "left with neighbour" note — details you need ten minutes later.</li>
+<li><strong>Deleted-message notices.</strong> If someone removes a message after sending it, the notice stays next to the text you already received.</li>
+<li><strong>Who actually bothers you.</strong> A per-app filter becomes a quick audit of which apps ping you and how often.</li>
+</ul>
+<h2>3. How ReNotif works, step by step</h2>
+<figure class="ph"><img src="/assets/renotify-en-1.webp" width="760" height="1351" alt="ReNotif conversations screen, grouped by chat" loading="lazy"><figcaption>ReNotif — conversations, grouped by chat</figcaption></figure>
+<ol>
+<li><strong>Install the app and grant notification access.</strong> ReNotif reads alerts through Android's notification-access permission; without it there is nothing to save, so the first launch walks you to the system switch. Android 8.0 or newer, free, no account.</li>
+<li><strong>Alerts are saved as they arrive.</strong> From that point every notification that reaches the phone is written to a local database. You don't have to open the app, and you don't choose what to keep in advance.</li>
+<li><strong>Open the history and look things up.</strong> Entries are grouped into conversations by chat and can be searched by chat, sender or text. Filter to one app, narrow the date range, read the alert again, delete it when you're done.</li>
+</ol>
+<figure class="ph"><img src="/assets/renotify-en-2.webp" width="760" height="1351" alt="ReNotif list of alerts filtered by app" loading="lazy"><figcaption>Every alert, filtered by app</figcaption></figure>
+<h2>4. What is in the app today</h2>
+<p>The feature set is deliberately narrow. Everything below is in the current build:</p>
+<ul>
+<li><strong>Search by chat, sender or text.</strong> Type a name, a keyword or part of a code and matching alerts come back with their app and time.</li>
+<li><strong>Per-app filter.</strong> Show one banking app, one messenger, one courier — or everything.</li>
+<li><strong>Date filters: today, 7 days, 30 days.</strong> "What came in this morning" is one tap away.</li>
+<li><strong>Auto-delete: 7 days, 30 days, or never.</strong> Deletion is your choice, not a silent default.</li>
+<li><strong>Conversations grouped by chat.</strong> Messages from one thread sit together instead of down a flat list.</li>
+<li><strong>Deleted-message notices.</strong> Kept next to the text you already received.</li>
+<li><strong>PIN lock and dark mode.</strong> The history can sit behind a PIN. 15 languages in the current build.</li>
+</ul>
+<h2>5. Privacy: no account, no server, and two honest limits</h2>
+<p>ReNotif has no sign-up, no profile and no server. The database sits on the device, alerts are not uploaded anywhere, and cloud backup is disabled so the file is not swept into a drive sync. The privacy policy is at <a href="https://sovit79.github.io/renotify-privacy/">sovit79.github.io/renotify-privacy</a>. With nothing on the other end, there is no account to breach and no subscription to lapse.</p>
+<p>Local has consequences worth stating before you rely on it:</p>
+<ul>
+<li><strong>History starts after install.</strong> ReNotif cannot fetch alerts dismissed before you installed it and granted access. Day one of the history is the day you turned it on.</li>
+<li><strong>Notification access is a broad permission.</strong> It lets the app read the alerts that reach your phone — that is the job. Install only the listing linked below.</li>
+<li><strong>Local means no restore.</strong> If the phone is lost, wiped, or the app is uninstalled, the history goes with it. It is a convenience record, not an archive.</li>
+<li><strong>It is not a message backup.</strong> It stores the notifications it was shown, notices included; it cannot read conversations you never got alerts for.</li>
+</ul>
+<h2>6. Two habits that keep the history useful</h2>
+<p>The app works best with two standing decisions rather than fiddling.</p>
+<p><strong>Use the per-app filter as your watch list.</strong> There is no separate "pin this app" toggle in the current build — the per-app filter is the mechanism. Pick the two or three apps where a missed alert costs you something (bank, messenger, courier) and open the history filtered to those when you are catching up. To change which apps notify you at all, use the phone's own per-app notification settings.</p>
+<p><strong>Purge on a schedule.</strong> If you receive one-time codes, a code that stays searchable for a year is a liability. Set auto-delete to <strong>7 days</strong> on a phone that also handles banking or work messages; choose <strong>30 days</strong> or never only if you are deliberately keeping a longer record. Turn the PIN lock on if anyone else picks up your phone.</p>
+<h2>7. Join the closed test — and four questions</h2>
+<p>ReNotif is distributed through a Google Play <strong>closed test</strong>, so the tester list is managed by hand: your Google account has to be added before the Play link works. Two ways in: open <a href="https://play.google.com/apps/testing/com.renotif.app">play.google.com/apps/testing/com.renotif.app</a> and accept the invite, or send the Gmail address you use on your phone to <a href="mailto:sovit79@gmail.com?subject=ReNotif%20tester%20request">sovit79@gmail.com</a> (the ReNotif page has a prefilled mail link) or DM <a href="https://x.com/kjin_han">@kjin_han</a> on X. Free, Android 8.0 or newer, 15 languages. Screenshots and details are on the <a href="/renotify.html">ReNotif page</a>.</p>
+<h3>Does ReNotif recover notifications I swiped before installing it?</h3>
+<p>No. History begins when the app is installed and notification access is granted. Anything dismissed earlier — including OTPs and messages — is not recoverable, because it was never written to the database.</p>
+<h3>Does it need an account, or send anything to a server?</h3>
+<p>No account and no server. Alerts are stored in a local database on the phone, nothing is uploaded, and cloud backup is disabled. The app's privacy policy is at <a href="https://sovit79.github.io/renotify-privacy/">sovit79.github.io/renotify-privacy</a>.</p>
+<h3>Can it keep a message that was deleted after it arrived?</h3>
+<p>Yes, up to a point. The alert text is saved when it reaches the phone, and if the sender then deletes the message, the deleted-message notice stays next to the text you already received. It does not capture conversations you never got an alert for.</p>
+<h3>How long are notifications kept, and can the history be locked?</h3>
+<p>You choose: auto-delete after 7 days, after 30 days, or never. The history can be put behind a PIN lock, and the app has a dark mode.</p>
+<hr>
+<p><strong>More from sovit79:</strong> <a href="/renotify.html">ReNotif</a> — an Android notification history that survives the swipe · <a href="/pixsweep.html">PixSweep</a> — photo cleanup for your phone · <a href="/blog/">the blog</a> · <a href="https://github.com/sovit79">github.com/sovit79</a></p>
+<div class="share" data-share></div><script src="/assets/share.js" defer></script>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a>
+    <a href="/blog/">Blog</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+  </div></div>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Android Notification History: ReNotif Keeps Every Alert You Swipe Away",
+  "description": "ReNotif keeps a local notification history on Android, so alerts you swipe away stay searchable by app, chat or date. No account, no server, free.",
+  "datePublished": "2026-12-26T02:00:00+09:00",
+  "dateModified": "2026-12-26T02:00:00+09:00",
+  "author": {
+    "@type": "Person",
+    "name": "sovit79",
+    "url": "https://github.com/sovit79"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "sovit79"
+  },
+  "mainEntityOfPage": "https://gridtile.xyz/blog/android-notification-history-renotif.html",
+  "image": "https://gridtile.xyz/assets/renotify-icon-512.webp",
+  "articleSection": "Android",
+  "keywords": [
+    "notification history Android",
+    "Android notification history",
+    "ReNotif",
+    "save notifications Android",
+    "notification log",
+    "search notifications",
+    "on-device notification history"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does ReNotif recover notifications I swiped before installing it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. History begins when the app is installed and notification access is granted. Anything dismissed earlier — including OTPs and messages — is not recoverable, because it was never written to the database."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it need an account, or send anything to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No account and no server. Alerts are stored in a local database on the phone, nothing is uploaded, and cloud backup is disabled. The app's privacy policy is at https://sovit79.github.io/renotify-privacy/."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it keep a message that was deleted after it arrived?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, up to a point. The alert text is saved when it reaches the phone, and if the sender then deletes the message, the deleted-message notice stays next to the text you already received. It does not capture conversations you never got an alert for."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long are notifications kept, and can the history be locked?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You choose: auto-delete after 7 days, after 30 days, or never. The history can be put behind a PIN lock, and the app has a dark mode."
+      }
+    }
+  ]
+}
+</script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 자막 리번역 — 유튜브 자막을 내 LLM으로 (Chrome 확장 · Android)</title>
+<meta name="description" content="유튜브 원본 자막을 내 OpenAI 호환 LLM으로 번역해 영상 위에 입히는 크롬 확장과 안드로이드 앱. 정밀 싱크, 8종 말투, 21개 언어, 이어 번역.">
+<link rel="canonical" href="https://gridtile.xyz/yt-llm-subtitle.ko.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/yt-llm-subtitle.ko.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/yt-llm-subtitle.html">
+<link rel="alternate" hreflang="ja" href="https://gridtile.xyz/yt-llm-subtitle.ja.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 자막 리번역 — 유튜브 자막을 내 LLM으로 (Chrome 확장 · Android)">
+<meta property="og:description" content="유튜브 원본 자막을 내 OpenAI 호환 LLM으로 번역해 영상 위에 입히는 크롬 확장과 안드로이드 앱. 정밀 싱크, 8종 말투, 21개 언어, 이어 번역.">
+<meta property="og:image" content="https://gridtile.xyz/assets/yt-subtitle-shot1.png">
+<meta property="og:url" content="https://gridtile.xyz/yt-llm-subtitle.ko.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/yt-subtitle-128.png" sizes="128x128" type="image/png">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+.lang a[aria-current="page"]{color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+main{flex:1}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:58px 0 34px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:.38em .95em;background:rgba(76,194,255,.06)}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.16;margin:.5em 0 .35em;font-weight:780;letter-spacing:-.025em}
+h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.04rem;margin:0 0 24px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#052033;background:var(--acc);text-decoration:none;border-radius:10px;padding:.62em 1.05em}
+.go:hover{background:#6fd0ff}
+.go.sec{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.go.sec:hover{border-color:var(--acc);background:rgba(76,194,255,.06)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+.caption{color:var(--dim);font-size:.82rem;margin-top:10px;text-align:center}
+section{padding:44px 0;border-top:1px solid rgba(35,45,63,.6)}
+h2{font-size:1.55rem;margin:0 0 20px;font-weight:750;letter-spacing:-.015em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(21,29,44,.92),rgba(15,22,34,.92));border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:.1em 0 .45em;font-size:1rem;font-weight:700}
+.card p{margin:0;color:var(--dim);font-size:.9rem}
+ol.steps{padding-left:1.3em;color:var(--dim);margin:0 0 18px}
+ol.steps li{margin:.4em 0}
+ol.steps b{color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.plat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.2em .55em;color:var(--acc);margin-bottom:10px}
+.note{color:var(--dim);font-size:.86rem;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(17,24,39,.6);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:38px}.grid3{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="ko_KR">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="AI 자막 리번역 — 유튜브 자막을 내 LLM으로 (Chrome 확장 · Android)">
+<meta name="twitter:description" content="유튜브 원본 자막을 내 OpenAI 호환 LLM으로 번역해 영상 위에 입히는 크롬 확장과 안드로이드 앱. 정밀 싱크, 8종 말투, 21개 언어, 이어 번역.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/yt-subtitle-shot1.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "AI Subtitle Retranslate",
+   "item": "https://gridtile.xyz/yt-llm-subtitle.ko.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">모든 앱 보기</a>
+        <a href="https://github.com/sovit79/yt-llm-subtitle">GitHub</a>
+        <nav class="lang" aria-label="Language"><a href="/yt-llm-subtitle.ko.html" aria-current="page">한국어</a> · <a href="/yt-llm-subtitle.html">English</a> · <a href="/yt-llm-subtitle.ja.html">日本語</a></nav>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">CHROME EXTENSION · ANDROID APP</span>
+        <h1>유튜브 자막을,<br><span class="g">내 LLM으로 다시 번역.</span></h1>
+        <p class="sub">AITube 같은 해외 영상을 보다가 번역이 안 뜨거나 어색할 때 — 유튜브 원본 자막을 내가 쓰는 LLM으로 번역해 영상 위에 그대로 띄웁니다. 크롬 확장과 안드로이드 앱, 두 가지로 준비했어요.</p>
+        <div class="cta">
+          <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v1">Chrome 웹 스토어에서 설치 →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">GitHub ZIP →</a>
+          <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle-android">Android 안내·소스 →</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img class="shot" src="/assets/yt-subtitle-shot1.png" alt="크롬 확장: 유튜브 영상 위에 번역 자막과 설정 패널" width="1280" height="800" loading="eager">
+        <figcaption class="caption">크롬 확장: 유튜브 영상 위에 번역 자막과 설정 패널</figcaption>
+      </figure>
+    </div>
+
+    <section id="ai-drama" aria-labelledby="h-aidrama">
+      <span class="plat">AI 드라마 · 자막 리번역</span>
+      <h2 id="h-aidrama">AI 드라마 자막, 줄거리를 실제로 따라가게</h2>
+      <p style="color:var(--dim);margin-top:0">AI 숏드라마는 언어를 바꿔가며 계속 재업로드되는데, 자막 트랙은 한 번 기계번역된 채로 방치되기 일쑤입니다. 대사와 어긋나고, 말장난은 사라지고, 중요한 장면은 통째로 빠집니다. 이 확장은 영상에 이미 있는 자막 트랙을 읽어 내 LLM으로 한 줄씩 다시 번역해 플레이어 위에 띄웁니다. 원음을 그대로 두고, 흐름을 따라가는 번역을 읽을 수 있습니다.</p>
+      <ol class="steps">
+        <li><b>자막 트랙이 있는 영상은 됩니다</b> — 제작자가 올린 자막이나 유튜브 자동생성 CC.</li>
+        <li><b>트랙이 없으면 안 됩니다</b> — 원문 자막이 없으면 번역할 텍스트도 없고, 영상에 구워진 자막은 지우거나 바꿀 수 없습니다.</li>
+        <li>언어와 말투를 고르고 <b>번역 다시 실행</b>을 누르면 원래 타이밍 그대로 번역 줄이 영상 위에 표시됩니다.</li>
+      </ol>
+      <div class="cta"><a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle-aidrama&amp;utm_content=hub_aidrama_cta">AI 드라마용으로 설치 →</a></div>
+    </section>
+
+    <section id="features" aria-labelledby="h-what">
+      <h2 id="h-what">무엇을 하나요</h2>
+      <div class="grid3">
+        <div class="card"><h3>내 LLM 연결</h3><p>OpenAI 호환 API 주소·모델·키를 직접 입력. Hermes 프로바이더 34개 프리셋이 자동으로 채워지고, 직접 만든 프리셋도 저장됩니다.</p></div>
+        <div class="card"><h3>정밀 싱크</h3><p>유튜브의 8~12초 자막 블록을 문장·절·단어 경계로 나눠 2~4초 단위 자막으로 표시. 상수 오차는 ±5초 슬라이더로 맞춥니다.</p></div>
+        <div class="card"><h3>말투 8종 · 21개 언어</h3><p>자연스러운 기본, 귀엽게, 상남자, 반말, 존댓말, 재치·밈, 초간결, 직접 입력 가이드까지. 번역 언어는 브라우저 언어를 자동으로 따라갑니다.</p></div>
+        <div class="card"><h3>끊겨도 이어서</h3><p>번역 중 꺼도 완료한 묶음은 저장됩니다. 다시 켜면 이미 번역한 줄은 건너뛰고 남은 줄만 이어서 번역합니다.</p></div>
+        <div class="card"><h3>현재 위치부터 먼저</h3><p>영상의 현재 재생 위치 주변을 작은 묶음으로 먼저 번역해 몇 초 안에 자막이 뜨고, 이어서 앞뒤를 채웁니다.</p></div>
+        <div class="card"><h3>오버레이 조정</h3><p>원문+번역 / 번역만 / 원문만, 글자 크기 14–56px, 위치 0–60%, 배경 농도, 전체 화면 표시까지 설정이 저장됩니다.</p></div>
+      </div>
+    </section>
+
+    <section id="chrome" aria-labelledby="h-chrome">
+      <span class="plat">Manifest V3 · Chrome</span>
+      <h2 id="h-chrome">Chrome 확장</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">유튜브 데스크톱(watch · shorts · live)의 원본 자막 트랙을 읽어, 내 LLM으로 번역한 자막을 영상 위에 덮어 그립니다. 개발자 서버 필요 없이 브라우저에서 동작하고, API 키와 번역 캐시는 확장의 로컬 저장소에만 보관됩니다.</p>
+          <ol class="steps"><li><b>Chrome 웹 스토어</b>에서 설치하면 끝(현재 v1.9.3). ZIP으로 쓸 때는 <b>GitHub Releases</b> 최신 ZIP(v1.9.4)을 내려받아 압축을 풀고 아래 압축해제 로드 순서를 따릅니다.</li><li>Chrome에서 <b>chrome://extensions</b>를 열고 오른쪽 위 <b>개발자 모드</b>를 켭니다.</li><li><b>압축해제된 확장 프로그램 로드</b>를 누르고 압축을 푼 폴더를 선택합니다.</li><li>유튜브 영상 오른쪽 위 <b>AI 자막</b> 버튼 또는 툴바 아이콘을 눌러 API 주소·모델·키를 입력하고 <b>번역 다시 실행</b>을 누릅니다.</li></ol>
+          <div class="cta">
+            <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v2">Chrome 웹 스토어 →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">ZIP Releases →</a>
+            <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle">GitHub →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-panel.png" alt="settings panel" width="1280" height="800" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section id="android" aria-labelledby="h-android">
+      <span class="plat">Kotlin · Compose · Android</span>
+      <h2 id="h-android">Android 앱</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">유튜브 앱으로 보면서 번역 자막을 화면 위에 띄웁니다. 알림 접근·화면 위 표시·접근성 권한 3개를 켜고, 유튜브에서 공유 → AI 자막 리번역으로 영상을 연결하면 같은 번역 엔진이 자막을 오버레이합니다. 월 구독 또는 내 API 키 중 편한 방식으로 쓸 수 있어요.</p>
+          <ol class="steps"><li>앱에서 <b>다른 앱 위에 표시</b>, <b>접근성 서비스</b>, <b>알림 접근</b> 권한 3개를 켭니다.</li><li>LLM 서버 주소·API 키·모델을 입력합니다(기본: OpenCode Go, deepseek-v4.1-flash).</li><li><b>자막 서비스 시작</b>을 누르고 유튜브 앱에서 영상을 재생합니다. 인식이 안 되면 유튜브 <b>공유 → AI 자막 리번역</b>.</li></ol>
+          <div class="cta">
+            <a class="go" href="https://github.com/sovit79/yt-llm-subtitle-android">Android 저장소 →</a>
+          </div>
+        </div>
+        <figure style="margin:0">
+          <img class="shot" src="/assets/yt-subtitle-android-shot1.png" alt="Android 앱: 자막 표시와 설정 화면" width="1024" height="500" loading="lazy" style="max-height:420px;object-fit:contain;background:#0b0f17">
+          <figcaption class="caption">Android 앱: 자막 표시와 설정 화면</figcaption>
+        </figure>
+      </div>
+      <p class="note"><b>안내</b> — 두 앱 모두 번역 요청을 사용자가 설정한 LLM 주소로만 보냅니다. API 키와 번역 캐시는 각 기기·브라우저 저장소에 남고, 이 사이트나 별도 서버로 전송되지 않습니다. 유튜브 자막이 없는 영상은 번역할 원문이 없어 동작하지 않아요. Chrome 확장은 Chrome 웹 스토어 v1.9.3(GitHub Releases ZIP은 v1.9.4)이 최신이며, Android 앱은 내부 테스트 단계입니다.</p>
+    </section>
+
+    <section id="credits" aria-labelledby="h-credits">
+      <span class="plat">크레딧 · PAYAPP / PAYPAL</span>
+      <h2 id="h-credits">내 LLM 키가 없다면 크레딧 충전</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">API 키를 따로 준비하지 않아도 됩니다. 확장 LLM 목록에서 <b>AI 자막 크레딧 서버</b>를 고르고, 결제 후 받은 <b>라이선스 키</b>를 API 키 칸에 붙여넣으면 바로 번역됩니다. 자막 묶음(약 48줄)당 최소 1크레딧 차감(1크레딧 ≈ 1원, 토큰이 많으면 조금 더)됩니다.</p>
+          <ol class="steps">
+            <li><b>충전</b> — ₩1,000(1,000크레딧)부터 PayApp(국내 카드·카카오페이 등), 해외는 US$5(6,000크레딧)부터 PayPal.</li>
+            <li>결제 직후 <b>라이선스 키</b>가 표시됩니다(<a href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">충전 페이지</a>에서도 확인).</li>
+            <li>확장의 <b>API 키</b> 칸에 키를 붙여넣고 <b>번역 다시 실행</b>을 누릅니다.</li>
+          </ol>
+          <p class="note">사용 전 크레딧은 결제 후 7일 내 전액 환불(문의 sovit79@gmail.com). 카드 정보는 판매자 서버에 저장하지 않습니다.</p>
+          <div class="cta">
+            <a class="go" href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">크레딧 충전(₩1,000부터) →</a>
+            <a class="go sec" href="https://sovit79.github.io/yt-llm-subtitle/?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">가격표·FAQ 전체 보기 →</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>플랜</h3>
+          <p>PayApp: ₩1,000 → 1,000 · ₩3,000 → 3,200 · ₩5,000 → 5,500 · ₩10,000 → 12,000 · ₩30,000 → 39,000 크레딧</p>
+          <p>PayPal: $5 → 6,000 · $10 → 13,000 · $20 → 28,000 크레딧</p>
+          <p class="note" style="margin-bottom:0">1회 결제, 구독·자동결제 없음.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/blog/">Blog</a>
+    <a href="/">모든 앱 보기</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+    <a href="/privacy.html">Privacy</a>
+  </div></div>
+</footer>
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js" defer></script>
+</body>
+</html>

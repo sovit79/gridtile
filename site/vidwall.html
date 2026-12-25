@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VidWall — Instagram, Threads &amp; X videos as your Android live wallpaper</title>
+<meta name="description" content="Share a video from Instagram Reels, Threads or X to VidWall and set it as your Android home-screen live wallpaper or lock-screen still wallpaper. 77 languages, on-device, no account.">
+<link rel="canonical" href="https://gridtile.xyz/vidwall.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/vidwall.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/vidwall.ko.html">
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/vidwall.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VidWall — Instagram, Threads &amp; X videos as your Android live wallpaper">
+<meta property="og:description" content="Share a video from Instagram Reels, Threads or X to VidWall and set it as your Android home-screen live wallpaper or lock-screen still wallpaper. 77 languages, on-device, no account.">
+<meta property="og:image" content="https://gridtile.xyz/assets/vidwall-banner.webp">
+<meta property="og:url" content="https://gridtile.xyz/vidwall.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/vidwall-64.png" sizes="64x64" type="image/png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "VidWall",
+ "operatingSystem": "Android 10+",
+ "applicationCategory": "PersonalizationApplication",
+ "inLanguage": ["en", "ko"],
+ "description": "Android app that saves videos shared from Instagram Reels, Threads or X and sets them as a home-screen live wallpaper or a lock-screen still wallpaper. Videos stay on the device; 77 UI languages.",
+ "url": "https://gridtile.xyz/vidwall.html",
+ "downloadUrl": "https://github.com/sovit79/vidwall/releases/latest",
+ "installUrl": "https://play.google.com/apps/testing/com.sovit.vidwall",
+ "softwareVersion": "1.4.0",
+ "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+ "screenshot": [
+  "https://gridtile.xyz/assets/vidwall-main.webp",
+  "https://gridtile.xyz/assets/vidwall-home.webp",
+  "https://gridtile.xyz/assets/vidwall-lock.webp"
+ ],
+ "featureList": [
+  "Share a reel from Instagram, Threads or X to save the video",
+  "Paste a link inside the app to download",
+  "Set a video as the Android home-screen live wallpaper",
+  "Set the first frame as a lock-screen or home-screen still wallpaper (center-crop)",
+  "Bundled free dragon video included",
+  "77 UI languages, any screen size"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type": "Question", "name": "What is VidWall?", "acceptedAnswer": {"@type": "Answer", "text": "VidWall is an Android app that saves videos shared from Instagram Reels, Threads or X and sets them as a live home-screen wallpaper or a still lock-screen wallpaper."}},
+  {"@type": "Question", "name": "Can Android set a video as the lock-screen wallpaper?", "acceptedAnswer": {"@type": "Answer", "text": "Android does not let third-party apps set a moving video as the lock screen. VidWall sets the video as a live wallpaper on the home screen and saves its first frame, center-cropped, as a still image for the lock screen or home screen."}},
+  {"@type": "Question", "name": "Is VidWall free?", "acceptedAnswer": {"@type": "Answer", "text": "The app is free and includes a bundled dragon video that can be applied without credits. Videos you add yourself are free for the first 3 applies, then 1,000 applies cost about 1,000 KRW (Play Billing on Google Play, PayApp for the GitHub APK)."}},
+  {"@type": "Question", "name": "Does VidWall upload my videos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Videos are downloaded straight to the phone and stored in the app's private storage. There is no account and no server storing your videos or links."}},
+  {"@type": "Question", "name": "Which Android versions and languages are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Android 10 and newer. The interface ships in 77 languages, follows the device language automatically, and supports right-to-left layouts and any screen size, including foldables."}}
+ ]
+}
+</script>
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+.lang a[aria-current="page"]{color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+main{flex:1}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:58px 0 34px}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--acc);border:1px solid var(--line);border-radius:999px;padding:.38em .95em;background:rgba(76,194,255,.06)}
+h1{font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.16;margin:.5em 0 .35em;font-weight:780;letter-spacing:-.025em}
+h1 .g{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--dim);font-size:1.04rem;margin:0 0 24px;text-wrap:pretty}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;gap:6px;font-size:.92rem;font-weight:700;color:#052033;background:var(--acc);text-decoration:none;border-radius:10px;padding:.62em 1.05em}
+.go:hover{background:#6fd0ff}
+.go.sec{background:transparent;color:var(--tx);border:1px solid var(--line);font-weight:600}
+.go.sec:hover{border-color:var(--acc);background:rgba(76,194,255,.06)}
+.shot{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45);display:block}
+.caption{color:var(--dim);font-size:.82rem;margin-top:10px;text-align:center}
+section{padding:44px 0;border-top:1px solid rgba(35,45,63,.6)}
+h2{font-size:1.55rem;margin:0 0 20px;font-weight:750;letter-spacing:-.015em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(180deg,rgba(21,29,44,.92),rgba(15,22,34,.92));border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{margin:.1em 0 .45em;font-size:1rem;font-weight:700}
+.card p{margin:0;color:var(--dim);font-size:.9rem}
+ol.steps{padding-left:1.3em;color:var(--dim);margin:0 0 18px}
+ol.steps li{margin:.4em 0}
+ol.steps b{color:var(--tx)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.plat{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:.2em .55em;color:var(--acc);margin-bottom:10px}
+.note{color:var(--dim);font-size:.86rem;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(17,24,39,.6);margin-top:18px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);display:block}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(17,24,39,.55);margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:650}
+.faq p{margin:.6em 0 0;color:var(--dim);font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:38px}.grid3{grid-template-columns:1fr}.two{grid-template-columns:1fr}.shots{grid-template-columns:1fr 1fr}}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="VidWall — Instagram, Threads &amp; X videos as your Android live wallpaper">
+<meta name="twitter:description" content="Share a video from Instagram Reels, Threads or X to VidWall and set it as your Android home-screen live wallpaper or lock-screen still wallpaper. 77 languages, on-device, no account.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/vidwall-banner.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "VidWall",
+   "item": "https://gridtile.xyz/vidwall.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">All apps</a>
+        <a href="https://github.com/sovit79/vidwall">GitHub</a>
+        <nav class="lang" aria-label="Language"><a href="/vidwall.ko.html">한국어</a> · <a href="/vidwall.html" aria-current="page">English</a></nav>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">ANDROID APP · LIVE WALLPAPER</span>
+        <h1>Turn any reel into<br><span class="g">your wallpaper.</span></h1>
+        <p class="sub">Share a video from Instagram Reels, Threads or X to VidWall — it saves the clip on your phone and sets it as a live home-screen wallpaper, or its first frame as a still lock-screen wallpaper. No account, nothing uploaded.</p>
+        <div class="cta">
+          <a class="go" href="https://play.google.com/apps/testing/com.sovit.vidwall">Join the closed test →</a>
+          <a class="go sec" href="https://github.com/sovit79/vidwall/releases/latest">Download APK →</a>
+        </div>
+        <p class="note" style="margin-top:16px"><b>Testers wanted</b> — VidWall is in Google Play closed testing. Email your Gmail to <a href="mailto:sovit79@gmail.com?subject=VidWall%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20VidWall%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">sovit79@gmail.com</a> or press <b>Join the closed test</b> above. Android 10+ · 77 languages · Free.</p>
+      </div>
+      <figure style="margin:0">
+        <img class="shot" src="/assets/vidwall-main.webp" alt="VidWall app: link input, saved videos and wallpaper apply buttons" width="760" height="1351" loading="eager">
+        <figcaption class="caption">VidWall: paste a link or share from another app, then apply</figcaption>
+      </figure>
+    </div>
+
+    <section id="features" aria-labelledby="h-what">
+      <h2 id="h-what">What it does</h2>
+      <div class="grid3">
+        <div class="card"><h3>Share → save</h3><p>Pick VidWall in the Android share sheet from Instagram Reels, Threads or X and the video is downloaded to the app.</p></div>
+        <div class="card"><h3>Paste a link</h3><p>No share sheet? Paste the post link into the “Save from link” card on the main screen and download it directly.</p></div>
+        <div class="card"><h3>Home live wallpaper</h3><p>Button ① opens the Android live-wallpaper preview; tap “Set wallpaper” and the clip loops on your home screen.</p></div>
+        <div class="card"><h3>Lock / home still</h3><p>Buttons ② and ③ save the first frame, center-cropped to your screen ratio, as a still lock-screen or home-screen wallpaper.</p></div>
+        <div class="card"><h3>Bundled free video</h3><p>A dragon clip ships inside the app, so the first launch already has something to preview and apply — free, no credits used.</p></div>
+        <div class="card"><h3>77 languages · any screen</h3><p>Follows the device language (English, Korean and 75 more, RTL included). Layout adapts to any size, rotation and foldables.</p></div>
+      </div>
+      <p class="note"><b>Credits</b> — the bundled video is always free. Videos you add yourself are free for the first 3 applies; after that, 1,000 applies cost about ₩1,000 (Google Play Billing in the Play build, PayApp in the GitHub APK). Videos are stored only in the app’s private storage on the phone.</p>
+    </section>
+
+    <section id="shots" aria-labelledby="h-shots">
+      <h2 id="h-shots">Screenshots</h2>
+      <div class="shots">
+        <figure><img src="/assets/vidwall-home.webp" alt="Home screen with a video playing as live wallpaper" width="760" height="1351" loading="lazy"><figcaption class="caption">Home screen: live video wallpaper</figcaption></figure>
+        <figure><img src="/assets/vidwall-lock.webp" alt="Lock screen with a still frame from the video as wallpaper" width="760" height="1351" loading="lazy"><figcaption class="caption">Lock screen: still frame wallpaper</figcaption></figure>
+        <figure><img src="/assets/vidwall-preview.webp" alt="VidWall preview screen with apply buttons" width="760" height="1351" loading="lazy"><figcaption class="caption">Preview and apply</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="test" aria-labelledby="h-test">
+      <span class="plat">Google Play closed test · Android 10+</span>
+      <h2 id="h-test">Join the closed test</h2>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li><b>Email your Gmail</b> to <a href="mailto:sovit79@gmail.com?subject=VidWall%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20VidWall%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">sovit79@gmail.com</a> so the account is added to the tester list.</li>
+            <li>Open <b>Join the closed test</b> on the phone with that Google account and accept the invite.</li>
+            <li>Install VidWall from Google Play, share one reel to it, and set it as your wallpaper.</li>
+          </ol>
+          <div class="cta">
+            <a class="go" href="https://play.google.com/apps/testing/com.sovit.vidwall">Join the closed test →</a>
+            <a class="go sec" href="https://github.com/sovit79/vidwall/releases/latest">GitHub APK →</a>
+          </div>
+        </div>
+        <div>
+          <p style="color:var(--dim);margin-top:0">Prefer no Play account? The GitHub release APK installs directly (allow “install unknown apps” once). It uses PayApp for credit top-ups instead of Google Play Billing. The Play store listing is still in internal testing, so the closed-test link above is the way in.</p>
+          <p class="note">Testers help VidWall reach open testing on Google Play. Feedback by email or GitHub Issues is welcome — especially device model, Android version and which app the video was shared from.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="h-faq">
+      <h2 id="h-faq">FAQ</h2>
+      <div class="faq">
+        <details><summary>What is VidWall?</summary><p>An Android app that saves videos shared from Instagram Reels, Threads or X and sets them as a live home-screen wallpaper or a still lock-screen wallpaper.</p></details>
+        <details><summary>Can Android set a video as the lock-screen wallpaper?</summary><p>Android does not let third-party apps set a moving video on the lock screen. VidWall sets the video as a live wallpaper on the home screen and saves its first frame, center-cropped, as a still image for the lock screen or home screen.</p></details>
+        <details><summary>Is VidWall free?</summary><p>The app is free and includes a bundled dragon video that applies without credits. Videos you add yourself are free for the first 3 applies, then 1,000 applies cost about ₩1,000 (Play Billing on Google Play, PayApp for the GitHub APK).</p></details>
+        <details><summary>Does VidWall upload my videos?</summary><p>No. Videos are downloaded straight to the phone and stored in the app’s private storage. There is no account and no server storing your videos or links.</p></details>
+        <details><summary>Which Android versions and languages are supported?</summary><p>Android 10 and newer. The interface ships in 77 languages, follows the device language automatically, and supports right-to-left layouts and any screen size, including foldables.</p></details>
+      </div>
+    </section>
+
+    <section id="credits" aria-labelledby="h-credits">
+      <span class="plat">CREDITS · PAYAPP ₩1,000</span>
+      <h2 id="h-credits">Top up 1,000 applies for ₩1,000</h2>
+      <div class="two">
+        <div>
+          <p style="color:var(--dim);margin-top:0">The bundled dragon video is always free. Videos you add yourself are free for the first 3 applies; after that 1,000 applies cost ₩1,000 — a one-time top-up with PayApp, no subscription and no ads.</p>
+          <ol class="steps">
+            <li>Enter your phone number (010 + 8 digits) and press the PayApp button.</li>
+            <li>Pay ₩1,000 on the PayApp page — your <b>licence key</b> is shown right after payment.</li>
+            <li>Install <b>VidWall v1.5.0</b> from <a href="https://github.com/sovit79/vidwall/releases/latest">GitHub Releases</a>, paste the key in the app's redeem screen.</li>
+          </ol>
+          <p class="note">Same PayApp checkout as the AI Subtitle extension. Card details are never stored; unused credits can be refunded in full within 7 days of payment (sovit79@gmail.com).</p>
+        </div>
+        <div class="card">
+          <h3>PayApp — ₩1,000</h3>
+          <label for="phone">Phone (010 + 8 digits)</label>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13" style="width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--tx);margin:6px 0 10px">
+          <button id="payBtn" type="button" class="go" style="border:0;cursor:pointer">Pay ₩1,000 with PayApp →</button>
+          <p id="payMsg" role="status" aria-live="polite" style="color:var(--dim);margin:10px 0 0;display:none"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a> · <a href="/blog/">Blog</a>
+    <a href="https://github.com/sovit79/vidwall">GitHub</a>
+    <a href="/privacy.html">Privacy</a>
+  </div></div>
+</footer>
+<div class="share" data-share></div>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js" defer></script>
+<script>
+(function(){
+  var CHECKOUT_URL = "https://yt-llm-subtitle-proxy.sovit79.workers.dev/api/checkout";
+  var UTM = { source: "gridtile_xyz", medium: "organic", campaign: "vidwall", content: "hub_credits_v1" };
+  var phone = document.getElementById("phone"), btn = document.getElementById("payBtn"), msg = document.getElementById("payMsg");
+  if(!phone || !btn || !msg) return;
+  function say(t){ msg.textContent = t || ""; msg.style.display = t ? "block" : "none"; }
+  btn.addEventListener("click", function(){
+    var digits = String(phone.value || "").replace(/\D/g, "");
+    if(!/^010\d{8}$/.test(digits)){
+      say("Enter your phone number as 010 + 8 digits.");
+      phone.focus(); return;
+    }
+    btn.disabled = true;
+    say("Sending the payment request…");
+    fetch(CHECKOUT_URL, { method: "POST", headers: { "content-type": "application/json" }, credentials: "omit",
+      body: JSON.stringify({ plan: "k1000", provider: "payapp", phone: digits, lang: "en", utm: UTM }) })
+    .then(function(r){ return r.json().then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      var j = res.j || {}, d = j.data || {};
+      var payurl = j.payurl || d.payurl;
+      if(payurl){ location.href = payurl; return; }
+      btn.disabled = false;
+      say((j.error && (j.error.message || j.error)) || j.message || 'Payment request failed — please try again shortly.');
+    })
+    .catch(function(){ btn.disabled = false; say('Network error — please try again.'); });
+  });
+})();
+</script>
+</body>
+</html>
