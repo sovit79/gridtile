@@ -15,6 +15,7 @@ venv/
 # Artifacts produced while testing
 *.png
 !docs/**/*.png
+!site/assets/*.png
 _run.log
 *.log
 scratch-*.out

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveWall — turn an Instagram Reel link into a 3-second iPhone lock-screen clip</title>
+<meta name="description" content="LiveWall takes a link from Instagram Reels, YouTube or TikTok and returns a 3-second 9:16 1080x1920 clip for an iPhone moving lock screen (or a Live Photo .livp). Runs in the browser — no app, no account.">
+<link rel="canonical" href="https://gridtile.xyz/livewall.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a101c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LiveWall — SNS link → 3-second lock-screen clip">
+<meta property="og:description" content="Paste an Instagram Reel, YouTube or TikTok link and get a 3-second 9:16 clip for a moving iPhone lock screen, or a Live Photo. Free, browser-only.">
+<meta property="og:image" content="https://gridtile.xyz/assets/livewall-og.png">
+<meta property="og:url" content="https://gridtile.xyz/livewall.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/livewall-64.png" sizes="64x64" type="image/png">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/livewall.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/livewall.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "LiveWall",
+  "operatingSystem": "Web",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Paste an Instagram Reel, YouTube or TikTok link and get a 3-second 9:16 1080x1920 clip for an iPhone moving lock screen, or a Live Photo (.livp). Browser-based, no account.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "url": "https://wall.gridtile.xyz/"
+}
+</script>
+<style>
+:root{
+  --bg:#0a101c; --panel:#111a2b; --panel2:#162238; --line:#22304a;
+  --tx:#e9eef7; --dim:#93a1b8; --acc:#ffc24b; --acc2:#4cc2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#0a101c 0%,#0c1526 55%,#0e1a2e 100%);color:var(--tx);
+  line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+main{flex:1}
+.hero{padding:72px 0 44px;text-align:center}
+.eyebrow{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:.82rem;letter-spacing:.04em;margin-bottom:14px}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--dim);font-size:1.15rem;max-width:720px;margin:0 auto 26px}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#221600}
+.btn-primary:hover{background:#ffd274}
+.btn-ghost{border:1px solid var(--line);color:var(--tx);margin-left:10px}
+.btn-ghost:hover{border-color:var(--acc)}
+h2.sec{margin:54px 0 18px;font-size:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--dim);font-size:.95rem}
+.cta{margin:60px 0;padding:34px;border-radius:18px;text-align:center;
+  background:linear-gradient(120deg,rgba(255,194,75,.12),rgba(76,194,255,.10));border:1px solid var(--line)}
+.note{color:var(--dim);font-size:.9rem;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.step .n{color:var(--acc);font-weight:800;font-size:.85rem;letter-spacing:.06em}
+.step h3{margin:4px 0 6px;font-size:1.03rem}
+.step p{margin:0;color:var(--dim);font-size:.93rem}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--dim);font-size:.95rem}
+footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
+</style>
+
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="twitter:title" content="LiveWall — SNS link → 3-second lock-screen clip">
+<meta name="twitter:description" content="Paste an Instagram Reel, YouTube or TikTok link and get a 3-second 9:16 clip for a moving iPhone lock screen, or a Live Photo.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/livewall-og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gridtile.xyz/"},
+  {"@type": "ListItem", "position": 2, "name": "LiveWall", "item": "https://gridtile.xyz/livewall.html"}
+ ]
+}
+</script>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">SNS LINK · 3-SECOND CLIP · WEB</span>
+    <h1>One link, <em>a moving lock screen.</em></h1>
+    <p class="lead">Paste an Instagram Reel, YouTube or TikTok link and LiveWall returns a <strong>3-second 9:16 1080×1920 clip</strong> for an iPhone moving lock screen — or a Live Photo (<code>.livp</code>). Everything runs in the browser; no app to install.</p>
+    <a class="btn btn-primary" href="https://wall.gridtile.xyz/">Open LiveWall</a>
+    <a class="btn btn-ghost" href="https://wall.gridtile.xyz/">wall.gridtile.xyz →</a>
+  </section>
+
+  <section>
+    <h2 class="sec">What it does</h2>
+    <div class="grid2">
+      <div class="card"><h3>Link in, clip out</h3><p>Paste an Instagram Reel, YouTube or TikTok URL. LiveWall fetches the video and lets you pick a 3-second window with a frame-preview slider.</p></div>
+      <div class="card"><h3>9:16 · 1080×1920</h3><p>The result is a 3.000-second H.264 clip at 1080×1920 — the shape an iPhone lock screen expects.</p></div>
+      <div class="card"><h3>Live Photo (.livp)</h3><p>Optional: get a Live Photo package (JPG + MOV with matching content identifier) for iOS 17+.</p></div>
+      <div class="card"><h3>No app, no account</h3><p>It is a web app. Nothing to install, no sign-in, and there is nothing to sign up for.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">How it works</h2>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 01</div><h3>Paste the link</h3><p>Copy the share link from Instagram, YouTube or TikTok and paste it into LiveWall.</p></div>
+      <div class="step"><div class="n">STEP 02</div><h3>Pick the 3 seconds</h3><p>Drag the strip to the moment you want; use the “best 3s” chip if you want a suggestion.</p></div>
+      <div class="step"><div class="n">STEP 03</div><h3>Download &amp; set it</h3><p>Download the clip (or the Live Photo), then follow the on-screen steps for the iPhone lock screen.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Compatibility</h2>
+    <div class="grid2">
+      <div class="card"><h3>iPhone · iOS 17+</h3><p>Moving lock screens and Live Photos need iOS 17 or newer. Older iOS versions cannot animate the lock screen — that is a system limit, not an app setting.</p></div>
+      <div class="card"><h3>Desktop (Windows)</h3><p>The generated clips also work as desktop live wallpaper in tools such as Lively Wallpaper.</p></div>
+      <div class="card"><h3>Android</h3><p>Android live wallpapers are handled by the separate <a href="/vidwall.html">VidWall</a> app.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">FAQ</h2>
+    <details><summary>Is LiveWall free?</summary><p>Yes. LiveWall is a free web app — open the page and paste a link.</p></details>
+    <details><summary>Do I need to install anything?</summary><p>No. It runs in the browser on <a href="https://wall.gridtile.xyz/">wall.gridtile.xyz</a>.</p></details>
+    <details><summary>Which link types work?</summary><p>Public links from Instagram Reels, YouTube and TikTok. Private or login-only posts cannot be fetched.</p></details>
+    <details><summary>Does the lock screen work on older iPhones?</summary><p>Only iOS 17 or newer supports moving lock screens and Live Photos. An iPhone 8 on iOS 16 can get the clip file but not the animation.</p></details>
+    <details><summary>Where is my data handled?</summary><p>See the LiveWall privacy page linked from the app, and the <a href="/privacy.html">sovit79 privacy policy</a>.</p></details>
+  </section>
+
+  <section class="cta">
+    <h2 style="margin-top:0">Try it with any short video</h2>
+    <p class="lead">LiveWall is open at <strong>wall.gridtile.xyz</strong> — free, no account.</p>
+    <a class="btn btn-primary" href="https://wall.gridtile.xyz/">Open LiveWall</a>
+    <p class="note">Web · 3-second 9:16 clip · Live Photo for iOS 17+ · Contact: sovit79@gmail.com</p>
+  </section>
+</main>
+<footer>© 2026 LiveWall · <a href="https://wall.gridtile.xyz/">wall.gridtile.xyz</a> · <a href="/">more apps</a></footer>
+</body>
+</html>
