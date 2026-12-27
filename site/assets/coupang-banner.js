@@ -14,10 +14,11 @@
     it: "Annuncio · link affiliato AliExpress"
   };
   var SIZES = {
-    leaderboard: { w: 725, h: 90, count: 4, cols: 4, card: "row", img: 56 },
-    square: { w: 300, h: 250, count: 4, cols: 2, card: "grid", img: 60 },
-    sidebar: { w: 160, h: 600, count: 3, cols: 1, card: "col", img: 52 }
+    leaderboard: { w: 725, h: 154, count: 4, cols: 4, card: "row", img: 154 },
+    square: { w: 300, h: 286, count: 4, cols: 2, card: "grid", img: 140 },
+    sidebar: { w: 160, h: 286, count: 2, cols: 1, card: "col", img: 140 }
   };
+  var ALI_CSS = "@media(max-width:520px){.promo-ali-rail .promo-ali-card{flex:0 0 230px!important;height:158px!important}}.promo-ali-card img{display:block;width:100%;height:100%;object-fit:cover}";
   var country = "", geoAsked = false;
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
   function disclosureFor(lang) { return ALI_DISCLOSURE[String(lang || "en").split("-")[0].toLowerCase()] || ALI_DISCLOSURE.en; }
@@ -52,24 +53,36 @@
   function aliFallback(size) {
     return '<a href="' + ALI_HREF + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="AliExpress Brand Day" style="display:block;max-width:725px;min-height:90px;margin:0 auto"><img src="' + ALI_IMG + '" width="725" height="90" alt="AliExpress Brand Day - Shopping with confidence at Brand+" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:725/90;border-radius:12px"></a>';
   }
+  function dedupeAli(ps) {
+    var seen = {}, out = [];
+    for (var i = 0; i < ps.length; i++) {
+      var p = ps[i];
+      if (!p || !p.id || !p.image || !p.link) continue;
+      var img = String(p.image).replace(/^https?:\/\//, "").replace(/[?#].*$/, "");
+      var ln = String(p.link).replace(/[?#].*$/, "");
+      var keys = ["id:" + p.id, "img:" + img, "ln:" + ln], dup = false;
+      for (var k = 0; k < keys.length; k++) if (seen[keys[k]]) dup = true;
+      if (dup) continue;
+      for (var k2 = 0; k2 < keys.length; k2++) seen[keys[k2]] = 1;
+      out.push({ p: p, i: i });
+    }
+    // volume(숫자) 내림차순 안정 정렬만. 동점·0은 API 응답 순서 유지(필터 없음).
+    out.sort(function (a, b) { return ((Number(b.p.volume) || 0) - (Number(a.p.volume) || 0)) || (a.i - b.i); });
+    return out.map(function (x) { return x.p; });
+  }
   function cardHtml(p, s) {
-    if (s.card === "row") {
-      return '<a href="' + esc(p.link) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="AliExpress" style="flex:1 0 168px;max-width:180px;display:flex;gap:8px;align-items:center;padding:6px;border:1px solid rgba(128,128,128,.25);border-radius:10px;text-decoration:none;color:inherit;background:rgba(128,128,128,.07)">' +
-        '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none">' +
-        '<span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(p.title) + '</span><span style="font-size:12px;font-weight:700">' + esc(p.price) + ' ' + esc(p.currency) + '</span></span></a>';
-    }
-    if (s.card === "grid") {
-      return '<a href="' + esc(p.link) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="AliExpress" style="display:flex;flex-direction:column;gap:4px;align-items:center;padding:5px;border:1px solid rgba(128,128,128,.25);border-radius:10px;text-decoration:none;color:inherit;background:rgba(128,128,128,.07);min-width:0">' +
-        '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width:' + s.img + 'px;height:' + s.img + 'px;object-fit:cover;border-radius:8px">' +
-        '<span style="font-size:10.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%">' + esc(p.title) + '</span>' +
-        '<span style="font-size:11px;font-weight:700">' + esc(p.price) + ' ' + esc(p.currency) + '</span></a>';
-    }
-    return '<a href="' + esc(p.link) + '" target="_blank" rel="sponsored noopener noreferrer" aria-label="AliExpress" style="display:flex;gap:6px;align-items:center;padding:5px;border:1px solid rgba(128,128,128,.25);border-radius:10px;text-decoration:none;color:inherit;background:rgba(128,128,128,.07)">' +
-      '<img src="' + esc(p.image) + '" alt="" loading="lazy" style="width:' + s.img + 'px;height:' + s.img + 'px;object-fit:cover;border-radius:8px;flex:none">' +
-      '<span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:10.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(p.title) + '</span><span style="font-size:11px;font-weight:700">' + esc(p.price) + ' ' + esc(p.currency) + '</span></span></a>';
+    var h = s.card === "row" ? 154 : 140;
+    var flex = s.card === "row" ? ";flex:1 0 120px;min-width:0;scroll-snap-align:start" : "";
+    return '<a class="promo-ali-card" href="' + esc(p.link) + '" target="_blank" rel="sponsored nofollow noopener" aria-label="' + esc(p.title || "AliExpress") + '" title="' + esc(p.title || "") + '" style="display:block;position:relative;overflow:hidden;height:' + h + 'px;border-radius:10px;border:1px solid rgba(128,128,128,.25);background:rgba(128,128,128,.07);text-decoration:none' + flex + '">' +
+      '<img src="' + esc(p.image) + '" alt="" loading="lazy">' +
+      '</a>';
   }
   function buildSection(size, lang, products, offset) {
     var s = SIZES[size] || SIZES.leaderboard;
+    if (products && products.length) products = dedupeAli(products);
+    if (!document.getElementById("promo-ali-css") && document.head) {
+      var st = document.createElement("style"); st.id = "promo-ali-css"; st.textContent = ALI_CSS; document.head.appendChild(st);
+    }
     var section = document.createElement("section");
     section.className = "promo-banner promo-aliexpress";
     section.setAttribute("data-promo-size", size);
@@ -82,9 +95,9 @@
     var n = s.count, list = [];
     for (var i = 0; i < Math.min(n, products.length); i++) list.push(products[(offset + i) % products.length]);
     var wrap = document.createElement("div");
-    if (s.card === "row") wrap.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;max-width:" + s.w + "px;min-height:" + s.h + "px;margin:0 auto;scrollbar-width:thin";
+    if (s.card === "row") { wrap.className = "promo-ali-rail"; wrap.style.cssText = "display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;max-width:" + s.w + "px;min-height:" + s.h + "px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch"; }
     else if (s.card === "grid") wrap.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:" + s.w + "px;min-height:" + s.h + "px;margin:0 auto";
-    else wrap.style.cssText = "display:flex;flex-direction:column;gap:6px;max-width:" + s.w + "px;min-height:" + Math.min(s.h, 320) + "px;margin:0 auto";
+    else wrap.style.cssText = "display:flex;flex-direction:column;gap:6px;max-width:" + s.w + "px;margin:0 auto";
     wrap.innerHTML = list.map(function (p) { return cardHtml(p, s); }).join("");
     section.appendChild(wrap);
     var p = document.createElement("p");
@@ -108,6 +121,8 @@
   function renderAli(slot, products) {
     if (!slot || !slot.el || !slot.el.parentNode) return;
     if (!products || !products.length) return;
+    products = dedupeAli(products);
+    if (!products.length) return;
     slot.products = products; slot.offset = 0;
     var fresh = buildSection(slot.size, slot.lang, products, 0);
     slot.el.parentNode.replaceChild(fresh, slot.el);
