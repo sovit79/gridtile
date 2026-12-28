@@ -18,7 +18,7 @@
     square: { w: 300, h: 286, count: 4, cols: 2, card: "grid", img: 140 },
     sidebar: { w: 160, h: 286, count: 2, cols: 1, card: "col", img: 140 }
   };
-  var ALI_CSS = "@media(max-width:520px){.promo-ali-rail .promo-ali-card{flex:0 0 230px!important;height:158px!important}}.promo-ali-card img{display:block;width:100%;height:100%;object-fit:cover}";
+  var ALI_CSS = "@media(max-width:520px){section.promo-banner.promo-aliexpress{max-width:100%!important}.promo-ali-rail .promo-ali-card{flex:0 0 230px!important;height:158px!important}}.promo-ali-card img{display:block;width:100%;height:100%;object-fit:cover}";
   var country = "", geoAsked = false;
   function esc(v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
   function disclosureFor(lang) { return ALI_DISCLOSURE[String(lang || "en").split("-")[0].toLowerCase()] || ALI_DISCLOSURE.en; }
