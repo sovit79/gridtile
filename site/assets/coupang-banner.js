@@ -87,7 +87,7 @@
     section.className = "promo-banner promo-aliexpress";
     section.setAttribute("data-promo-size", size);
     section.setAttribute("aria-label", "AliExpress");
-    section.style.cssText = "max-width:" + (size === "leaderboard" ? 757 : s.w + 32) + "px;margin:14px auto 0;padding:0 16px;box-sizing:border-box";
+    section.style.cssText = "max-width:min(" + (size === "leaderboard" ? 757 : s.w + 32) + "px,100%);margin:14px auto 0;padding:0 16px;box-sizing:border-box";
     if (!products || !products.length) {
       section.innerHTML = aliFallback(size) + '<p style="margin:6px 0 0;font-size:11px;text-align:center;opacity:.7">' + esc(disclosureFor(lang)) + "</p>";
       return section;
@@ -147,7 +147,7 @@
       cp.className = "promo-banner promo-coupang";
       cp.setAttribute("data-promo-size", slot.size);
       cp.setAttribute("aria-label", "쿠팡 추천 상품");
-      cp.style.cssText = "max-width:" + (slot.size === "leaderboard" ? 712 : (SIZES[slot.size] || SIZES.leaderboard).w + 32) + "px;margin:14px auto 0;padding:0 16px;box-sizing:border-box";
+      cp.style.cssText = "max-width:min(" + (slot.size === "leaderboard" ? 712 : (SIZES[slot.size] || SIZES.leaderboard).w + 32) + "px,100%);margin:14px auto 0;padding:0 16px;box-sizing:border-box";
       cp.innerHTML = coupangHtml(slot.size);
       if (slot.el && slot.el.parentNode) slot.el.parentNode.replaceChild(cp, slot.el);
       else if (document.body) document.body.insertBefore(cp, document.body.firstChild);
