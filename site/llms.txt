@@ -22,7 +22,7 @@ AI Gunghapso, Taxi Copilot, MileLog, MySkill, EveryComment, SalesConquest, SafeT
   auto-delete. No account, no server.
 
 ## PixSweep — Android photo cleaner
-- Site: https://gridtile.xyz/pixsweep.html · Closed test: https://play.google.com/store/apps/details?id=com.sovit.pixsweep
+- Site: https://gridtile.xyz/pixsweep.html · Closed test: https://play.google.com/apps/testing/com.sovit.pixsweep
 - Swipe gallery cleanup with on-device dHash clustering and blur detection. Photos never leave the phone.
 
 ## VidWall — Android live wallpaper from Instagram / Threads / X videos
