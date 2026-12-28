@@ -15,6 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="PixSweep — swipe your gallery clean in seconds">
 <meta property="og:url" content="https://gridtile.xyz/pixsweep.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
@@ -28,8 +29,15 @@
   "applicationCategory": "UtilitiesApplication",
   "description": "PixSweep reviews your photo library on-device: perceptual-hash clustering merges similar/burst shots, Laplacian blur scoring flags out-of-focus photos, and screenshots get their own pile. Swipe left to send candidates to the system trash, right to keep. No server, no upload.",
   "inLanguage": ["en","ko","es","ja"],
+  "url": "https://gridtile.xyz/pixsweep.html",
+  "image": "https://gridtile.xyz/assets/pixsweep-og.png",
+  "author": {"@id": "https://gridtile.xyz/#person"},
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-  "screenshot": "https://gridtile.xyz/assets/pixsweep-shot1.webp"
+  "screenshot": [
+    "https://gridtile.xyz/assets/pixsweep-shot1.webp",
+    "https://gridtile.xyz/assets/pixsweep-shot2.webp",
+    "https://gridtile.xyz/assets/pixsweep-shot3.webp"
+  ]
 }
 </script>
 <style>
@@ -46,6 +54,7 @@ a{color:var(--acc)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
 main{flex:1}
 .hero{padding:72px 0 44px;text-align:center}
+@media(max-width:600px){.hero{padding:26px 0 30px}h1{font-size:clamp(1.7rem,7.4vw,2.4rem)}}
 h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:800}
 h1 em{font-style:normal;color:var(--acc)}
 .lead{color:var(--dim);font-size:1.15rem;max-width:720px;margin:0 auto 26px}
@@ -74,6 +83,7 @@ footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
 <meta name="twitter:title" content="PixSweep — swipe your gallery clean in seconds">
 <meta name="twitter:description" content="Similar & burst shot detection, blurry photo finder, screenshot cleanup. 3 swipes a second. Free Android closed test — request a tester invite to join.">
 <meta name="twitter:image" content="https://gridtile.xyz/assets/pixsweep-og.png">
+<meta name="twitter:image:alt" content="PixSweep — swipe your gallery clean in seconds">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -134,9 +144,9 @@ footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
   <section>
     <h2 class="sec">What it looks like</h2>
     <div class="shots">
-      <img src="/assets/pixsweep-shot1.webp" alt="PixSweep swipe screen comparing two similar photos with a best-shot crown" width="220">
-      <img src="/assets/pixsweep-shot2.webp" alt="PixSweep session showing reclaimed storage while swiping" width="220">
-      <img src="/assets/pixsweep-shot3.webp" alt="PixSweep dashboard with reclaimable storage gauge" width="220">
+      <img src="/assets/pixsweep-shot1.webp" alt="PixSweep swipe screen comparing two similar photos with a best-shot crown" width="220" height="391" loading="lazy" decoding="async">
+      <img src="/assets/pixsweep-shot2.webp" alt="PixSweep session showing reclaimed storage while swiping" width="220" height="391" loading="lazy" decoding="async">
+      <img src="/assets/pixsweep-shot3.webp" alt="PixSweep dashboard with reclaimable storage gauge" width="220" height="391" loading="lazy" decoding="async">
     </div>
   </section>
 
