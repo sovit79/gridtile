@@ -74,6 +74,13 @@ h2.sec{margin:54px 0 18px;font-size:1.5rem}
   background:linear-gradient(120deg,rgba(0,229,160,.12),rgba(163,116,255,.12));border:1px solid var(--line)}
 .note{color:var(--dim);font-size:.9rem;margin-top:10px}
 footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+" ;display:inline-block;width:18px;color:var(--acc);font-weight:700}
+.faq details[open] summary::before{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--dim);font-size:.95rem}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -131,14 +138,28 @@ footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type": "Question", "name": "Is PixSweep free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Android closed test is free right now — no subscription, no in-app purchase, no ads. Just install from the closed test link and swipe."}},
+  {"@type": "Question", "name": "Which phones does it work on?", "acceptedAnswer": {"@type": "Answer", "text": "Android 10 or newer only (about 6 MB). There is no iPhone or web version yet."}},
+  {"@type": "Question", "name": "Are my photos uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. PixSweep has no server: hashing, blur scoring and grouping all run on your phone, and photos never leave the device. Nothing is uploaded, and there is no account."}},
+  {"@type": "Question", "name": "How does it decide which photos are similar?", "acceptedAnswer": {"@type": "Answer", "text": "A 64-bit perceptual hash groups near-duplicate and burst shots, and Laplacian sharpness scoring flags the blurry ones. Screenshots get their own pile. Swipe left to trash (restorable from the Android system trash), right to keep."}},
+  {"@type": "Question", "name": "How do I join the tester list?", "acceptedAnswer": {"@type": "Answer", "text": "Tap the closed test link and accept the invite with the Gmail account on your phone. If it will not let you in, email your Gmail to sovit79@gmail.com or DM @kjin_han on X — testers are added in batches."}}
+ ]
+}
+</script>
 </head>
 <body>
 <main class="wrap">
   <section class="hero">
     <h1>Near-duplicates, blurry shots, <em>old screenshots.</em><br>Swipe your gallery clean.</h1>
     <p class="lead">PixSweep turns gallery cleanup into a 3-swipes-a-second game. It clusters near-duplicate and burst shots, finds the blurry ones, and piles up screenshots — you just swipe left to trash, right to keep.</p>
-    <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.sovit.pixsweep">Get PixSweep on Google Play</a>
-    <a class="btn btn-ghost" href="mailto:sovit79@gmail.com?subject=PixSweep%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20PixSweep%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">Email me your Gmail</a>
+    <a class="btn btn-primary" href="https://play.google.com/apps/testing/com.sovit.pixsweep">Join the free Android closed test</a>
+    <a class="btn btn-ghost" href="mailto:sovit79@gmail.com?subject=PixSweep%20tester%20request&amp;body=Please%20add%20this%20Gmail%20to%20the%20PixSweep%20closed%20test%3A%0A%0A%3Cyour%20Gmail%3E%0A">Email me your Gmail for an invite</a>
+    <p class="note">Free right now · Android 10+ only · closed test (invite needed) · your photos never leave your phone</p>
   </section>
 
   <section>
@@ -165,6 +186,17 @@ footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
     <div class="grid2">
       <div class="card"><h3>Zero servers</h3><p>No backend exists. Hashing, blur scoring and grouping all run on your phone. Photos never leave the device.</p></div>
       <div class="card"><h3>No account</h3><p>No sign-up, no analytics of your images. Uninstalling leaves nothing behind.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec">FAQ</h2>
+    <div class="faq">
+      <details><summary>Is PixSweep free?</summary><p>Yes. The Android closed test is free right now — no subscription, no in-app purchase, no ads. Just install from the closed test link and swipe.</p></details>
+      <details><summary>Which phones does it work on?</summary><p>Android 10 or newer only (about 6 MB). There is no iPhone or web version yet.</p></details>
+      <details><summary>Are my photos uploaded anywhere?</summary><p>No. PixSweep has no server: hashing, blur scoring and grouping all run on your phone, and photos never leave the device. Nothing is uploaded, and there is no account.</p></details>
+      <details><summary>How does it decide which photos are similar?</summary><p>A 64-bit perceptual hash groups near-duplicate and burst shots, and Laplacian sharpness scoring flags the blurry ones. Screenshots get their own pile. Swipe left to trash (restorable from the Android system trash), right to keep.</p></details>
+      <details><summary>How do I join the tester list?</summary><p>Tap the closed test link and accept the invite with the Gmail account on your phone. If it will not let you in, email your Gmail to sovit79@gmail.com or DM @kjin_han on X — testers are added in batches.</p></details>
     </div>
   </section>
 
