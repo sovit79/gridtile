@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedField — UDI supply records, automated</title>
+<meta name="description" content="MedField reads your UDI supply history and drafts the mandatory reports for you — Korea's medical-device UDI reporting, filings and lists without the spreadsheet grind. Web service at medfield.kr.">
+<link rel="canonical" href="https://gridtile.xyz/medfield.html">
+<link rel="alternate" hreflang="en" href="https://gridtile.xyz/medfield.html">
+<link rel="alternate" hreflang="ko" href="https://gridtile.xyz/medfield.html">
+<link rel="alternate" hreflang="x-default" href="https://gridtile.xyz/medfield.html">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B5D55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MedField — UDI supply records, automated">
+<meta property="og:description" content="UDI supply history in, mandatory report drafts out. Korea medical-device UDI reporting without the spreadsheet grind.">
+<meta property="og:url" content="https://gridtile.xyz/medfield.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MedField — UDI supply records, automated">
+<meta name="twitter:description" content="UDI supply history in, mandatory report drafts out. Korea medical-device UDI reporting without the spreadsheet grind.">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "MedField",
+  "alternateName": "메드필드",
+  "operatingSystem": "Web",
+  "applicationCategory": "BusinessApplication",
+  "description": "MedField turns UDI supply history into ready-to-file reports for Korea's medical-device UDI reporting obligations.",
+  "inLanguage": ["ko", "en"],
+  "url": "https://gridtile.xyz/medfield.html",
+  "isPartOf": {"@id": "https://gridtile.xyz/#website"},
+  "author": {"@id": "https://gridtile.xyz/#person"},
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {"@id": "https://gridtile.xyz/#person"}
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": ["https://github.com/sovit79", "https://x.com/kjin_han"]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://gridtile.xyz/"},
+  {"@type": "ListItem", "position": 2, "name": "MedField", "item": "https://gridtile.xyz/medfield.html"}
+ ]
+}
+</script>
+<style>
+:root{
+  --bg:#0a1512; --panel:#101e1a; --panel2:#14251f; --line:#1e3a32;
+  --tx:#e6f2ee; --dim:#93b8ab; --acc:#2fd4a7; --acc2:#4cc2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(180deg,#08120f 0%,#0a1a15 55%,#0c2019 100%);color:var(--tx);
+  line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px;width:100%}
+main{flex:1}
+.hero{padding:72px 0 44px;text-align:center}
+@media(max-width:600px){.hero{padding:26px 0 30px}h1{font-size:clamp(1.7rem,7.4vw,2.4rem)}}
+.eyebrow{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--dim);font-size:.82rem;letter-spacing:.04em;margin-bottom:14px}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.15;margin:0 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--dim);font-size:1.15rem;max-width:720px;margin:0 auto 26px}
+.btn{display:inline-block;padding:.72em 1.5em;border-radius:10px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--acc);color:#03251c}
+.btn-primary:hover{background:#5fe3bc}
+.btn-ghost{border:1px solid var(--line);color:var(--tx);margin-left:10px}
+.btn-ghost:hover{border-color:var(--acc)}
+h2.sec{margin:54px 0 18px;font-size:1.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:1.05rem}
+.card p{margin:0;color:var(--dim);font-size:.95rem}
+.cta{margin:60px 0;padding:34px;border-radius:18px;text-align:center;
+  background:linear-gradient(120deg,rgba(47,212,167,.12),rgba(76,194,255,.12));border:1px solid var(--line)}
+.note{color:var(--dim);font-size:.9rem;margin-top:10px}
+footer{padding:26px 0 34px;color:var(--dim);font-size:.9rem;text-align:center}
+.faq{display:grid;gap:10px;max-width:760px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.faq summary{cursor:pointer;font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+" ;display:inline-block;width:18px;color:var(--acc);font-weight:700}
+.faq details[open] summary::before{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--dim);font-size:.95rem}
+.ko{display:none}
+html[lang="ko"] .en{display:none}
+html[lang="ko"] .ko{display:block}
+html[lang="ko"] span.ko{display:inline}
+html[lang="ko"] a.ko{display:inline-block}
+.langswitch{text-align:center;padding-top:16px}
+.langswitch button{background:var(--panel);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:4px 14px;cursor:pointer;font-size:.85rem}
+</style>
+<script>
+(function(){
+  try{
+    var saved = localStorage.getItem('medfield-lang');
+    var ko = saved ? saved === 'ko' : /^ko\b/i.test(navigator.language || '');
+    if (ko) document.documentElement.lang = 'ko';
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<main class="wrap">
+  <div class="langswitch"><button type="button" id="langToggle" aria-label="언어 전환 / Switch language">한국어 → English</button></div>
+
+  <span class="en">
+  <section class="hero">
+    <span class="eyebrow">Web service · medfield.kr</span>
+    <h1>UDI supply records,<br><em>reported for you.</em></h1>
+    <p class="lead">Korea requires every medical-device supply to be reported by UDI. MedField reads your supply history and drafts the filing for you — the same data, already matched to the report format.</p>
+    <a class="btn btn-primary" href="https://medfield.kr/">Open MedField</a>
+    <a class="btn btn-ghost" href="#ko-anchor" data-goto-ko>한국어로 보기</a>
+    <p class="note">Web service · Korean UDI reporting · made by sovit79</p>
+  </section>
+
+  <section>
+    <h2 class="sec">What it does</h2>
+    <div class="grid2">
+      <div class="card"><h3>Supply history in</h3><p>Your shipment and supply records flow in — no re-typing codes by hand.</p></div>
+      <div class="card"><h3>Reports drafted</h3><p>MedField assembles the mandatory UDI supply report from your data, ready to check and submit.</p></div>
+      <div class="card"><h3>Lists kept current</h3><p>Product lists stay in sync with what you actually shipped, so the next filing starts from clean data.</p></div>
+      <div class="card"><h3>Less spreadsheet time</h3><p>The tedious matching work — UDI to product, quantity to period — is done before you open the file.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec">FAQ</h2>
+    <div class="faq">
+      <details><summary>What is MedField?</summary><p>MedField is a web service for Korea's medical-device UDI reporting: it turns your supply history into the reports you are obliged to file.</p></details>
+      <details><summary>Who is it for?</summary><p>Medical-device sellers and distributors in Korea who must report UDI supply records regularly.</p></details>
+      <details><summary>Is it free?</summary><p>Open <a href="https://medfield.kr/">medfield.kr</a> to see the current plan. Pricing is shown on the service itself.</p></details>
+      <details><summary>Which language is the service in?</summary><p>The service at medfield.kr is in Korean — the reporting format it prepares is the Korean one.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 style="margin-top:0">File from clean data</h2>
+    <p class="lead">MedField is live at <strong>medfield.kr</strong> — bring your supply history, leave with a draft report.</p>
+    <a class="btn btn-primary" href="https://medfield.kr/">Open MedField</a>
+    <p class="note">Web · Korea UDI reporting · Contact: sovit79@gmail.com</p>
+  </section>
+  </span>
+
+  <span class="ko" id="ko-anchor">
+  <section class="hero">
+    <span class="eyebrow">웹 서비스 · medfield.kr</span>
+    <h1>UDI 공급내역,<br><em>자동으로 보고하세요.</em></h1>
+    <p class="lead">의료기기 공급내역은 UDI 단위로 보고해야 합니다. 메드필드는 공급내역을 읽어 보고 서식을 미리 맞춰 드립니다 — 같은 자료, 이미 정리된 초안.</p>
+    <a class="btn btn-primary" href="https://medfield.kr/">메드필드 열기</a>
+    <a class="btn btn-ghost" href="#faq" data-goto-en>View in English</a>
+    <p class="note">웹 서비스 · 국내 UDI 보고 · sovit79 제작</p>
+  </section>
+
+  <section>
+    <h2 class="sec">하는 일</h2>
+    <div class="grid2">
+      <div class="card"><h3>공급내역 입력</h3><p>출하·공급 기록이 그대로 들어갑니다 — 코드를 손으로 다시 칠 필요가 없습니다.</p></div>
+      <div class="card"><h3>보고 초안 생성</h3><p>자료에서 UDI 공급내역 보고 초안을 조립해 드립니다. 확인하고 제출하면 됩니다.</p></div>
+      <div class="card"><h3>품목 목록 유지</h3><p>실제 출하한 품목과 목록이 맞춰져 있어 다음 보고도 깨끗한 자료에서 시작합니다.</p></div>
+      <div class="card"><h3>엑셀 작업 축소</h3><p>UDI-품목 매칭, 수량-기간 집계 같은 귀찮은 작업은 파일을 열기 전에 끝납니다.</p></div>
+    </div>
+  </section>
+
+  <section id="faq-ko">
+    <h2 class="sec">자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>메드필드는 무엇인가요?</summary><p>국내 의료기기 UDI 보고를 위한 웹 서비스입니다. 공급내역을 의무 보고 서식으로 정리해 드립니다.</p></details>
+      <details><summary>누구를 위한 서비스인가요?</summary><p>UDI 공급내역을 정기적으로 보고해야 하는 국내 의료기기 판매·유통 사업자입니다.</p></details>
+      <details><summary>무료인가요?</summary><p><a href="https://medfield.kr/">medfield.kr</a>에서 현재 요금제를 확인하세요. 가격은 서비스 화면에 표시됩니다.</p></details>
+      <details><summary>서비스 언어는 무엇인가요?</summary><p>medfield.kr 서비스는 한국어입니다 — 준비하는 보고 서식도 국내 서식입니다.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2 style="margin-top:0">깨끗한 자료로 보고하세요</h2>
+    <p class="lead">메드필드는 <strong>medfield.kr</strong>에 라이브입니다 — 공급내역을 넣으면 보고 초안이 나옵니다.</p>
+    <a class="btn btn-primary" href="https://medfield.kr/">메드필드 열기</a>
+    <p class="note">웹 · 국내 UDI 보고 · 문의: sovit79@gmail.com</p>
+  </section>
+  </span>
+</main>
+<footer>© 2026 SoViT · <a href="https://medfield.kr/">medfield.kr</a> · <a href="/">more apps</a></footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('langToggle');
+  function sync(){
+    var ko = document.documentElement.lang === 'ko';
+    if (btn) btn.textContent = ko ? '한국어 → English' : '한국어 → English';
+  }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    var root = document.documentElement;
+    var ko = root.lang !== 'ko';
+    root.lang = ko ? 'ko' : 'en';
+    try{ localStorage.setItem('medfield-lang', ko ? 'ko' : 'en'); }catch(e){}
+    sync();
+    window.scrollTo(0, 0);
+  });
+  document.querySelectorAll('[data-goto-ko]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      document.documentElement.lang = 'ko';
+      try{ localStorage.setItem('medfield-lang', 'ko'); }catch(e){}
+      sync(); window.scrollTo(0, 0);
+    });
+  });
+  document.querySelectorAll('[data-goto-en]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      document.documentElement.lang = 'en';
+      try{ localStorage.setItem('medfield-lang', 'en'); }catch(e){}
+      sync(); window.scrollTo(0, 0);
+    });
+  });
+})();
+</script>
+<script src="/assets/share.js" defer></script>
+<script src="/assets/coupang-banner.js?v=4" defer></script>
+</body>
+</html>

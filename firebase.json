@@ -18,7 +18,7 @@
         ]
       },
       {
-        "source": "/(index|apps|iconnest|privacy|gridtile|yt-llm-subtitle|soulprompt|pixsweep|renotify|vidwall).*\\.html",
+        "source": "/(index|apps|iconnest|privacy|gridtile|yt-llm-subtitle|soulprompt|pixsweep|renotify|vidwall|medfield).*\\.html",
         "headers": [
           {
             "key": "Cache-Control",
