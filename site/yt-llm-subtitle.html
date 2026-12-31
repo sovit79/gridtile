@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)</title>
-<meta name="description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<meta name="description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 45 languages and resumable translation.">
 <link rel="canonical" href="https://gridtile.xyz/yt-llm-subtitle.html">
 <link rel="alternate" hreflang="ko" href="https://gridtile.xyz/yt-llm-subtitle.ko.html">
 <link rel="alternate" hreflang="en" href="https://gridtile.xyz/yt-llm-subtitle.html">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b0f17">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)">
-<meta property="og:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<meta property="og:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 45 languages and resumable translation.">
 <meta property="og:image" content="https://gridtile.xyz/assets/yt-subtitle-en-shot1.v2.png">
 <meta property="og:url" content="https://gridtile.xyz/yt-llm-subtitle.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -74,7 +74,7 @@ footer a:hover{color:var(--tx)}
 <meta property="og:locale" content="en_US">
 <link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
 <meta name="twitter:title" content="AI Subtitle Retranslate — YouTube captions in your own LLM (Chrome extension · Android)">
-<meta name="twitter:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 21 languages and resumable translation.">
+<meta name="twitter:description" content="Chrome extension and Android app that translate YouTube captions with your own OpenAI-compatible LLM and overlay them on the video. Precise sync, 8 styles, 45 languages and resumable translation.">
 <meta name="twitter:image" content="https://gridtile.xyz/assets/yt-subtitle-en-shot1.v2.png">
 <script type="application/ld+json">
 {
@@ -174,7 +174,7 @@ footer a:hover{color:var(--tx)}
       <div class="grid3">
         <div class="card"><h3>Bring your own LLM</h3><p>Enter any OpenAI-compatible API base URL, model and key. 34 provider presets fill in automatically, and you can save your own presets.</p></div>
         <div class="card"><h3>Precise sync</h3><p>Splits YouTube’s 8–12 second caption blocks on sentence, clause and word boundaries into 2–4 second cues. Trim any offset with a ±5 second slider.</p></div>
-        <div class="card"><h3>8 styles · 21 languages</h3><p>Natural default, cute, tough, casual, formal, witty/meme, ultra-short, or your own instruction. The target language follows the browser automatically.</p></div>
+        <div class="card"><h3>8 styles · 45 languages</h3><p>Natural default, cute, tough, casual, formal, witty/meme, ultra-short, or your own instruction. The extension supports 45 translation languages, and the target language follows the browser automatically.</p></div>
         <div class="card"><h3>Resume anytime</h3><p>Completed chunks are saved even if you turn subtitles off or reload. Turn them back on and only the missing lines are translated.</p></div>
         <div class="card"><h3>Plays from where you are</h3><p>Translation starts with a small chunk around the current playhead so subtitles appear within seconds, then fills the rest of the video.</p></div>
         <div class="card"><h3>Overlay controls</h3><p>Original + translation / translation only / original only, font size 14–56px, vertical position 0–60%, background opacity, and fullscreen support.</p></div>
@@ -187,7 +187,7 @@ footer a:hover{color:var(--tx)}
       <div class="two">
         <div>
           <p style="color:var(--dim);margin-top:0">Reads the original caption track of desktop YouTube (watch, shorts, live) and overlays your LLM’s translation on the video. It runs entirely in the browser with no developer server; your API key and translation cache stay in the extension’s local storage.</p>
-          <ol class="steps"><li>Install from the <b>Chrome Web Store</b> (currently v1.9.3) — done. To load the ZIP instead, get the latest from <b>GitHub Releases</b> (v1.9.4), unzip it and follow the unpacked steps below.</li><li>Open <b>chrome://extensions</b> in Chrome and enable <b>Developer mode</b> at the top right.</li><li>Click <b>Load unpacked</b> and select the unzipped folder.</li><li>On a YouTube video, open the <b>AI subtitles</b> button (top right) or the toolbar icon, enter your API URL, model and key, then press <b>Translate again</b>.</li></ol>
+          <ol class="steps"><li>Install from the <b>Chrome Web Store</b> (currently v1.10.5) — done. To load the ZIP instead, get the latest from <b>GitHub Releases</b>, unzip it and follow the unpacked steps below.</li><li>Open <b>chrome://extensions</b> in Chrome and enable <b>Developer mode</b> at the top right.</li><li>Click <b>Load unpacked</b> and select the unzipped folder.</li><li>On a YouTube video, open the <b>AI subtitles</b> button (top right) or the toolbar icon, enter your API URL, model and key, then press <b>Translate again</b>.</li></ol>
           <div class="cta">
             <a class="go" href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_cws_v2">Chrome Web Store →</a>
             <a class="go sec" href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">ZIP Releases →</a>
@@ -205,7 +205,7 @@ footer a:hover{color:var(--tx)}
       <h2 id="h-android">Android app</h2>
       <div class="two">
         <div>
-          <p style="color:var(--dim);margin-top:0">Watch in the YouTube app and see translated subtitles drawn over the screen. Enable three permissions (overlay, accessibility, notification access), then share a video from YouTube to “AI Subtitle Retranslate” to link it. Use a monthly subscription or your own API key.</p>
+          <p style="color:var(--dim);margin-top:0">Watch in the YouTube app and see translated subtitles drawn over the screen. It supports 47 translation languages. Enable three permissions (overlay, accessibility, notification access), then share a video from YouTube to “AI Subtitle Retranslate” to link it. Use a monthly subscription (₩2,900) or your own API key (BYOK).</p>
           <ol class="steps"><li>Enable the three permissions in the app: <b>Display over other apps</b>, <b>Accessibility service</b>, and <b>Notification access</b>.</li><li>Enter the LLM base URL, API key and model (default: OpenCode Go, deepseek-v4.1-flash).</li><li>Press <b>Start subtitle service</b> and play a video in the YouTube app. If it is not detected, use YouTube <b>Share → AI Subtitle Retranslate</b>.</li></ol>
           <div class="cta">
             <a class="go" href="https://github.com/sovit79/yt-llm-subtitle-android">Android repository →</a>
@@ -216,7 +216,7 @@ footer a:hover{color:var(--tx)}
           <figcaption class="caption">Android app: subtitle overlay and settings</figcaption>
         </figure>
       </div>
-      <p class="note"><b>Note</b> — Both apps send translation requests only to the LLM endpoint you configure. Your API key and translation cache stay in the browser or device storage and are never sent to this site or a separate server. Videos without a YouTube caption track have no source text to translate. The Chrome extension is at v1.9.3 on the Chrome Web Store (v1.9.4 ZIP on GitHub Releases); the Android app is in internal testing.</p>
+      <p class="note"><b>Note</b> — Both apps send translation requests only to the LLM endpoint you configure. Your API key and translation cache stay in the browser or device storage and are never sent to this site or a separate server. Videos without a YouTube caption track have no source text to translate. The Chrome extension is at v1.10.5 on the Chrome Web Store; the Android app is in internal testing (not publicly released yet).</p>
     </section>
 
     <section id="credits" aria-labelledby="h-credits">
@@ -224,7 +224,7 @@ footer a:hover{color:var(--tx)}
       <h2 id="h-credits">No LLM key? Top up credits instead</h2>
       <div class="two">
         <div>
-          <p style="color:var(--dim);margin-top:0">Rather not bring your own API key? Choose the <b>AI Subtitle Credits</b> server in the extension's LLM list, paste the licence key you get after payment into the <b>API key</b> field, and translate as usual. Each subtitle chunk (about 48 lines) uses at least 1 credit — 1 credit ≈ ₩1, long chunks cost a little more.</p>
+          <p style="color:var(--dim);margin-top:0">Rather not bring your own API key? Choose the <b>AI Subtitle Credits</b> server in the extension's LLM list, paste the licence key you get after payment into the <b>API key</b> field, and translate as usual. Billing is 0.2 credits per 1,000 tokens, with a minimum of 1 credit per request (1 credit ≈ ₩1).</p>
           <ol class="steps">
             <li><b>Top up</b> — from ₩1,000 (1,000 credits) with PayApp (Korean card, KakaoPay and more), or from US$5 (6,000 credits) with PayPal.</li>
             <li>The <b>licence key</b> is shown right after payment (and at the <a href="https://yt-llm-subtitle-proxy.sovit79.workers.dev/buy?utm_source=gridtile_xyz&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=hub_credits_v1">top-up page</a>).</li>
