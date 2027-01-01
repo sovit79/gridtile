@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind</title>
+<meta name="description" content="IconNest reads every icon on your Windows desktop, works out whether it is a game, program, document or folder, and arranges them into clean clusters on every monitor — with one-click undo.">
+<link rel="canonical" href="https://gridtile.xyz/blog/desktop-icon-organizer-windows-iconnest.html">
+<link rel="alternate" type="application/rss+xml" title="sovit79 blog" href="/feed.xml">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind">
+<meta property="og:description" content="IconNest reads every icon on your Windows desktop, works out whether it is a game, program, document or folder, and arranges them into clean clusters on every monitor — with one-click undo.">
+<meta property="og:image" content="https://gridtile.xyz/assets/iconnest-hero.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://gridtile.xyz/blog/desktop-icon-organizer-windows-iconnest.html">
+<meta property="og:site_name" content="sovit79">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2027-01-02T02:00:00+09:00">
+<meta property="article:modified_time" content="2027-01-02T02:00:00+09:00">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind">
+<meta name="twitter:description" content="IconNest reads every icon on your Windows desktop, works out whether it is a game, program, document or folder, and arranges them into clean clusters on every monitor — with one-click undo.">
+<meta name="twitter:image" content="https://gridtile.xyz/assets/iconnest-hero.webp">
+<link rel="icon" href="/assets/icon-64.png" sizes="64x64" type="image/png">
+<style>
+:root{--bg:#0b0f17;--panel:#111827;--panel2:#151d2c;--line:#232d3f;--tx:#e8eef7;--dim:#93a1b5;--acc:#4cc2ff;--acc2:#a374ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI Variable Text","Pretendard","Segoe UI",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 520px at 15% -10%,rgba(76,194,255,.18),transparent 60%),radial-gradient(820px 480px at 88% 0%,rgba(163,116,255,.16),transparent 60%),linear-gradient(180deg,#0b0f17 0%,#0e1420 55%,#101827 100%);color:var(--tx);line-height:1.65;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:#04131f;padding:.6em 1em;z-index:9}
+.skip:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px;width:100%}
+header{position:sticky;top:0;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
+nav.main{display:flex;align-items:center;gap:14px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:1.08rem;color:var(--tx);text-decoration:none}
+.logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+.logo-mark i{background:#0b0f17;border-radius:2px}
+.navlinks{margin-left:auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.navlinks a{color:var(--dim);text-decoration:none;font-size:.9rem}
+.navlinks a:hover{color:var(--tx)}
+main{flex:1}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:.88rem}
+footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--tx)}
+
+/* article */
+.article{max-width:820px;padding-top:40px;padding-bottom:56px}
+.article h1{font-size:clamp(1.75rem,4.2vw,2.55rem);line-height:1.18;margin:.1em 0 .5em;font-weight:780;letter-spacing:-.025em;overflow-wrap:break-word}
+.article > p:first-of-type{font-size:1.06rem;color:var(--dim)}
+.article h2{font-size:1.5rem;margin:2.1em 0 .7em;font-weight:750;letter-spacing:-.015em;line-height:1.25}
+.article h3{font-size:1.12rem;margin:1.7em 0 .5em;font-weight:700;color:var(--tx)}
+.article p{margin:.9em 0;color:#cfd8e6}
+.article strong{color:var(--tx)}
+.article ul,.article ol{padding-left:1.35em;color:#cfd8e6}
+.article li{margin:.45em 0}
+.article code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.9em;background:rgba(76,194,255,.1);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;color:#bfe6ff;overflow-wrap:anywhere}
+.article hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.article > p:last-of-type,.article em{color:var(--dim);font-size:.9rem}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5em;font-size:.84rem;color:var(--dim);margin:0 0 4px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:var(--tx)}
+.crumbs span[aria-hidden="true"]{opacity:.55}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.1em 0;border:1px solid var(--line);border-radius:12px;background:rgba(17,24,39,.7)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{padding:.62em .8em;text-align:left;border-bottom:1px solid rgba(35,45,63,.8);vertical-align:top}
+th{color:var(--acc);font-weight:650;background:rgba(21,29,44,.9);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.ph{margin:1.1em 0;text-align:center}
+.ph img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);display:block;margin:0 auto}
+.ph figcaption{color:var(--dim);font-size:.84rem;margin-top:8px}
+.phbox{border:1px dashed var(--line);border-radius:12px;padding:28px 18px;color:var(--dim);font-size:.9rem;background:rgba(17,24,39,.55)}
+.share{margin:2.2em 0 0}
+@media (max-width:860px){.article{padding-top:28px}}
+
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gridtile.xyz/#website",
+   "url": "https://gridtile.xyz/",
+   "name": "sovit79 — Apps & tools",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://gridtile.xyz/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gridtile.xyz/#person",
+   "name": "sovit79",
+   "url": "https://github.com/sovit79",
+   "sameAs": [
+    "https://github.com/sovit79",
+    "https://x.com/kjin_han"
+   ]
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://gridtile.xyz/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://gridtile.xyz/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Desktop Icon Organizer for Windows",
+   "item": "https://gridtile.xyz/blog/desktop-icon-organizer-windows-iconnest.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <nav class="main" aria-label="Main">
+      <a class="logo" href="/"><span class="logo-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>sovit79</a>
+      <div class="navlinks">
+        <a href="/">All apps</a>
+        <a href="/gridtile.html">GridTile</a>
+        <a href="/blog/">Blog</a>
+        <a href="https://github.com/sovit79">GitHub</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <article class="wrap article">
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">›</span>
+  <a href="/blog/">Blog</a>
+  <span aria-hidden="true">›</span>
+  <span aria-current="page">Desktop icon organizer for Windows</span>
+</nav>
+<h1>Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind</h1>
+<p>A messy Windows desktop is rarely a sorting problem. The files are where you put them; the trouble is that nothing knows what they are. <strong>IconNest</strong> reads the live desktop icon list, works out whether each icon is a game, a program, a document, media, an archive or a folder, and then lays them out in clean clusters — on every monitor, exactly where you decide. Files never move: only icon coordinates change, and undo is always one click away.</p>
+<h2>1. Sorting is not the same as knowing</h2>
+<p>Plain icon sorters order things by name or extension. They do not know that a shortcut pointing at <code>steam://</code> is a game while the Steam client next to it is a program, and they have no idea which monitor you want your documents on. IconNest starts from what the icon actually is:</p>
+<ul>
+<li><strong>PE version info</strong> read from the executable behind the shortcut,</li>
+<li><strong>uninstall registry entries</strong> for installed programs and their publishers,</li>
+<li><strong>link targets and paths</strong>, including launcher protocol links such as <code>steam://</code>,</li>
+<li>an optional <strong>web lookup</strong> (DuckDuckGo, no API key) when a name is still ambiguous.</li>
+</ul>
+<p>The result lands in one of six kinds: games, programs, documents, media, archives and folders.</p>
+<h2>2. What one click does</h2>
+<p>The pipeline is fixed and visible: scan → classify (cached) → optional web enrichment → layout and screen decision → apply → undo.</p>
+<ol>
+<li><strong>Scan.</strong> IconNest reads the live desktop list view and resolves each icon to its real file or shortcut.</li>
+<li><strong>Classify.</strong> Rules run first; cached results are reused; web enrichment only runs when you turn it on.</li>
+<li><strong>Arrange.</strong> Icons are grouped by kind and placed in a clean grid, in category groups, or in a dock along one edge. Same-kind adjacency is on by default.</li>
+<li><strong>Undo.</strong> A full snapshot of the previous positions is kept, so one action puts the old pile back exactly.</li>
+</ol>
+<p>The tray icon and the global hotkey <code>Ctrl+Alt+I</code> trigger a tidy without opening the window.</p>
+<h2>3. Every verdict shows its evidence</h2>
+<p>Each classification row shows how the app reached its answer — rule, cache or web — with a score, and a <code>⌕web</code> badge when a web lookup contributed. In a 59-icon validation desktop, IconNest classified 38 icons as programs and 11 as games, with no false positives found.</p>
+<h2>4. Multi-monitor: assign kinds to screens</h2>
+<p>With two or three monitors, icons can stay where they are, be gathered onto one screen, or be assigned per category — games on screen 2, documents on screen 1, for example. Three layouts are available: category groups, an even grid, and a right-side dock.</p>
+<h2>5. 33 languages</h2>
+<p>The interface ships in 33 languages, detects your Windows UI language on first launch, and switches live from the window. Store metadata is registered in English and Korean; the app UI covers the rest.</p>
+<h2>6. Privacy: files never move</h2>
+<p>IconNest collects and sends nothing. There is no account and no analytics. If you enable the optional web lookup, only one icon's name is sent to DuckDuckGo. Files are read-only — the app only changes where icons sit on screen, never renames, moves, copies or deletes anything.</p>
+<h2>7. Install, or get it on the Microsoft Store</h2>
+<p><strong>Free download.</strong> Grab <code>IconNest-Setup-1.2.1.exe</code> (15.7 MB, Windows 10/11 x64) from <a href="https://github.com/sovit79/iconnest/releases">GitHub Releases</a> and run it. It installs to <code>%LOCALAPPDATA%\Programs\IconNest</code> with no admin rights needed. An MSIX package (21.0 MB) is also published there.</p>
+<p><strong>Microsoft Store.</strong> IconNest is also available on the <a href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Microsoft Store</a> for $0.99. The free and Store builds are 100% feature-identical; a purchase simply funds development and updates.</p>
+<p><strong>After install.</strong> Launch IconNest, then press <code>Ctrl+Alt+I</code> or right-click the tray icon → tidy now.</p>
+<p><strong>License.</strong> The code is MIT-licensed — read, fork and learn freely. The IconNest name and the Microsoft Store listing are separate from the code.</p>
+<h3>Does IconNest move or delete my files?</h3>
+<p>No. It only changes the on-screen coordinates of desktop icons. Undo restores the exact previous positions.</p>
+<h3>How does it tell a game from a program?</h3>
+<p>From the shortcut target and system metadata: <code>steam://</code> title links, launcher paths, publisher folders, PE version info and the uninstall registry. The Steam client itself is classified as a program.</p>
+<h3>Does it work with multiple monitors?</h3>
+<p>Yes. Icons can stay on their own monitor, gather to one screen, or be assigned per category to specific screens.</p>
+<h3>What does it collect?</h3>
+<p>Nothing. No account, no analytics, no network calls by default. Settings and the classification cache stay on your PC. See the <a href="https://gist.github.com/sovit79/3b83b223400a22b45cf51ac18502532e">privacy policy</a>.</p>
+<h3>How much does IconNest cost?</h3>
+<p>The installer from GitHub Releases is free. The <a href="https://apps.microsoft.com/detail/9NXLTNRFBF19">Microsoft Store version</a> is $0.99 and is feature-identical — buying it funds development and updates.</p>
+<hr>
+<p><strong>More from sovit79:</strong> <a href="/iconnest.html">IconNest</a> — desktop icons into a grid across every monitor · <a href="/gridtile.html">GridTile</a> — one-button window grids for Windows 11 · <a href="/blog/">the blog</a> · <a href="https://github.com/sovit79">github.com/sovit79</a></p>
+<div class="share" data-share></div><script src="/assets/share.js" defer></script>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><div class="row">
+    <span>© 2026 sovit79</span>
+    <a href="/">All apps</a>
+    <a href="/blog/">Blog</a>
+    <a href="/privacy.html">Privacy</a>
+    <a href="https://github.com/sovit79">GitHub</a>
+  </div></div>
+</footer>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind",
+ "description": "IconNest reads every icon on your Windows desktop, works out whether it is a game, program, document or folder, and arranges them into clean clusters on every monitor — with one-click undo.",
+ "datePublished": "2027-01-02T02:00:00+09:00",
+ "dateModified": "2027-01-02T02:00:00+09:00",
+ "author": {
+  "@type": "Person",
+  "name": "sovit79",
+  "url": "https://github.com/sovit79"
+ },
+ "publisher": {
+  "@type": "Person",
+  "name": "sovit79"
+ },
+ "mainEntityOfPage": "https://gridtile.xyz/blog/desktop-icon-organizer-windows-iconnest.html",
+ "image": "https://gridtile.xyz/assets/iconnest-hero.webp",
+ "articleSection": "Windows",
+ "keywords": [
+  "desktop icon organizer",
+  "Windows desktop icons",
+  "IconNest",
+  "arrange desktop icons",
+  "multi-monitor icons",
+  "icon classification"
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does IconNest move or delete my files?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It only changes the on-screen coordinates of desktop icons. Undo restores the exact previous positions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does it tell a game from a program?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "From the shortcut target and system metadata: steam:// title links, launcher paths, publisher folders, PE version info and the uninstall registry. The Steam client itself is classified as a program."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with multiple monitors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Icons can stay on their own monitor, gather to one screen, or be assigned per category to specific screens."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it collect?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nothing. No account, no analytics, no network calls by default. Settings and the classification cache stay on your PC."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does IconNest cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The installer from GitHub Releases is free. The Microsoft Store version is $0.99 and is feature-identical — buying it funds development and updates."
+   }
+  }
+ ]
+}
+</script>
+</body>
+</html>
