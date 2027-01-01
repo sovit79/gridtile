@@ -9,7 +9,7 @@ AI Gunghapso, Taxi Copilot, MileLog, MySkill, EveryComment, SalesConquest, SafeT
 - Site: https://gridtile.xyz/gridtile.html · Releases: https://github.com/sovit79/gridtile/releases
 - One-button window grids: click the title-bar glyph to tile open windows into a count-shaped grid,
   click again to flip rows/columns in place, double-click to undo the whole chain. Free on GitHub Releases.
-- Hotkeys: Win+Ctrl+G (tile), Win+Ctrl+Shift+G (undo), Alt+Shift+T (cycle layout). No auto-tiling, no telemetry.
+- Hotkeys: Win+Ctrl+G (tile), Win+Ctrl+Shift+G (undo), Win+Ctrl+Shift+T (cycle layout; Alt+Shift+T if taken). No auto-tiling, no telemetry.
 
 ## IconNest — Windows desktop icon organizer
 - Site: https://gridtile.xyz/iconnest.html · Releases: https://github.com/sovit79/iconnest/releases
