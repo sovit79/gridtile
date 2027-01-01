@@ -33,11 +33,11 @@ AI Gunghapso, Taxi Copilot, MileLog, MySkill, EveryComment, SalesConquest, SafeT
 - Bundled dragon video is free; added videos are free for 3 applies, then ~KRW 1,000 per 1,000 applies. Videos stay on-device.
 
 ## AI Subtitle Retranslate — YouTube captions via your own LLM
-- Chrome extension: https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf (Chrome Web Store, v1.9.3) · ZIP: https://github.com/sovit79/yt-llm-subtitle/releases/latest (v1.9.4)
+- Chrome extension: https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf (Chrome Web Store, v1.10.6) · ZIP: https://github.com/sovit79/yt-llm-subtitle/releases/latest (v1.10.6)
 - Android app: https://github.com/sovit79/yt-llm-subtitle-android
 - Product page: https://gridtile.xyz/yt-llm-subtitle.html (한국어: https://gridtile.xyz/yt-llm-subtitle.ko.html · 日本語: https://gridtile.xyz/yt-llm-subtitle.ja.html)
 - Translates YouTube caption tracks with any OpenAI-compatible LLM and overlays them on the video.
-  Precise sentence-level sync, 8 styles, 21 languages, resumable translation, 34 provider presets.
+  Precise sentence-level sync, 8 styles, 107 languages, resumable translation, 36 provider presets.
   Chrome extension runs entirely in the browser; Android app overlays subtitles in the YouTube app
   (overlay, accessibility, notification access permissions; subscription or bring your own API key).
 
