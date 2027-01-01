@@ -219,6 +219,10 @@ footer a:hover{color:var(--tx)}
 .langhint a{font-size:.86rem;font-weight:600;color:var(--acc);border:1px solid var(--line);background:rgba(76,194,255,.06);border-radius:999px;padding:.42em 1.05em;text-decoration:none}
 .langhint a:hover{border-color:var(--acc)}
 .status.new{color:#7ee787;background:rgba(126,231,135,.1);border-color:rgba(126,231,135,.35)}
+.about{padding:4px 0 44px}
+.about h2{font-size:1.15rem;margin:0 0 10px;color:var(--tx)}
+.about p,.about li{color:var(--dim);font-size:.92rem;line-height:1.6;margin:0 0 6px}
+.about ul{margin:6px 0 0;padding-left:18px}
 </style>
 
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -378,6 +382,17 @@ footer a:hover{color:var(--tx)}
 </article>
     </section>
     <p class="noresults" id="noresults">No app matches that search.</p>
+
+    <!-- T2994 draft: owner / contact block for FileHorse Software Policy.
+         VALUES ARE PLACEHOLDERS — the owner fills them in before any submission. -->
+    <section class="about" id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About &amp; Contact</h2>
+      <p>sovit79 is the name used by <strong>{{OWNER_NAME}}</strong>, an independent developer who builds and maintains the Windows, Android, Chrome and web tools listed on this page.</p>
+      <ul>
+        <li>Contact email: <strong>{{CONTACT_EMAIL}}</strong></li>
+        <li>Mailing address: <strong>{{MAILING_ADDRESS}}</strong></li>
+      </ul>
+    </section>
   </div>
 </main>
 <footer>
