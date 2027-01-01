@@ -19,7 +19,7 @@
 
 Windows 11 砍掉了右键的*并排显示窗口*，GlazeWM、komorebi、FancyZones 等常驻平铺管理器又会永久重构桌面。GridTile 折中：**窗口保持自由，只在按下按钮的瞬间**按当前窗口数铺格 — 3→3 格、4→2×2、5→3+2，无空格；再按一次原地旋转 90°，双击整体还原。
 
-> **💜 支持只要 $1** — 安装包在 [Releases](https://github.com/sovit79/gridtile/releases) **免费下载**；满意的话欢迎 [Microsoft Store $1 购买](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)（功能相同）。
+> **💜 支持只要 $0.99** — 安装包在 [Releases](https://github.com/sovit79/gridtile/releases) **免费下载**；满意的话欢迎 [Microsoft Store $0.99 购买](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)（功能相同）。
 
 - 官网 https://gridtile.xyz · 镜像 https://sovit79.github.io/gridtile/
 - 隐私政策 https://gridtile.xyz/privacy.html（零收集：无账号、无分析、无网络调用）
