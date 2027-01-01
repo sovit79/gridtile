@@ -64,6 +64,7 @@ AI Gunghapso, Taxi Copilot, MileLog, MySkill, EveryComment, SalesConquest, SafeT
 - Android Notification History: ReNotif Keeps Every Alert: https://gridtile.xyz/blog/android-notification-history-renotif.html
 - Swipe Photo Cleanup on Android: Duplicate Photos and Blur: https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html
 - YouTube Subtitle Translator With No Subscription: https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html
+- Desktop Icon Organizer for Windows: IconNest Sorts Every Icon by Kind: https://gridtile.xyz/blog/desktop-icon-organizer-windows-iconnest.html
 
 ## Web services
 - MySkill — one URL for agent skills (Markdown / MCP, private by default): https://myskill.cloud
