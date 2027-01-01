@@ -19,7 +19,7 @@
 
 Windows 11이 우클릭 *창 나란히 정렬* 메뉴를 없앴고, 상시 타이링 매니저(GlazeWM, komorebi, FancyZones)는 데스크톱을 영구히 재구성한다. GridTile은 그 중간이다 — **창은 자유롭게 두고, 버튼을 누르는 순간에만** 지금 열려 있는 창 개수 그대로 격자에 맞춘다. 3개면 3칸, 4개면 2×2, 5개면 3+2. 빈칸이 없다. 한 번 더 누르면 **같은 격자가 그 자리에서 90° 회전**하고, 더블클릭하면 최대화/최소화 상태까지 그대로 되돌아온다.
 
-> **💜 응원은 $1로** — 설치 파일은 이 저장소 [릴리스](https://github.com/sovit79/gridtile/releases)에서 **누구나 무료로** 내려받을 수 있다. 써 보고 만족했다면 [Microsoft Store에서 $1 구매](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)로 응원해 줬으면 좋겠다. *(스토어 목록은 승인 완료 후 활성 — 기능은 동일, 구매는 오직 개발과 업데이트의 원동력.)*
+> **💜 응원은 $1로** — 설치 파일은 이 저장소 [릴리스](https://github.com/sovit79/gridtile/releases)에서 **누구나 무료로** 내려받을 수 있다. 써 보고 만족했다면 [Microsoft Store에서 $1 구매](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)로 응원해 줬으면 좋겠다. *(기능은 동일, 구매는 오직 개발과 업데이트의 원동력.)*
 
 - 홈페이지: https://gridtile.xyz (7개 언어) · GitHub Pages 미러: https://sovit79.github.io/gridtile/
 - 개인정보 처리방침: https://gridtile.xyz/privacy.html (수집 0 — 계정·분석·네트워크 호출 없음)

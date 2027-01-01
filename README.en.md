@@ -45,7 +45,7 @@ desktop permanently. GridTile is the middle ground:
 7ezFFRe8fvEPPFySXcgUZoh9sHWN7De7gDCEVceVgDGm
 ```
 
-SOL, USDC and USDT all arrive at this one address (SPL network). **Sending over any other network is unrecoverable**, and anyone asking you to use a different address is a scam. A Store purchase is the best support; coins come next.
+SOL, USDC and USDT all arrive at this one address (SPL network). **Sending over any other network is unrecoverable**, and anyone asking you to use a different address is a scam. A [Store purchase](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z) is the best support; coins come next.
 
 ## Install
 

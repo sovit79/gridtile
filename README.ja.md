@@ -19,7 +19,7 @@
 
 Windows 11 は右クリックの *ウィンドウを並べて表示* を廃止し、常駐型タイラー（GlazeWM、komorebi、FancyZones）はデスクトップを恒久再構成する。GridTile はその中間 — **押した瞬間だけ**、開いている窓の数きりのグリッドに整列する。3枚→3分割、4枚→2×2、5枚→3+2、空きセルなし。再押下で**同じグリッドがその場で90°回転**、ダブルクリックで最大化・最小化まで復元。
 
-> **💜 サポートは $1** — インストーラーは[リリース](https://github.com/sovit79/gridtile/releases)で**誰でも無料**。気に入ったら [Store の $1 購入](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)で応援を。*(承認後掲載・機能同一。)*
+> **💜 サポートは $1** — インストーラーは[リリース](https://github.com/sovit79/gridtile/releases)で**誰でも無料**。気に入ったら [Store の $1 購入](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z)で応援を。*(機能同一、購入は開発とアップデートの原資。)*
 
 - ホーム: https://gridtile.xyz (7言語) · Pages: https://sovit79.github.io/gridtile/
 - プライバシー: https://gridtile.xyz/privacy.html (収集ゼロ — 通信・分析なし)

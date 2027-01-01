@@ -19,7 +19,7 @@
 
 Windows 11 quitó *Acoplar ventanas*; los gestores de tiling permanentes (GlazeWM, komorebi, FancyZones) reconfiguran el escritorio a perpetuidad. GridTile es el punto medio: **ventanas libres, solo al pulsar el botón** se acomodan según la cantidad abierta, sin huecos (3→3, 4→2×2, 5→3+2). Otro clic **la rota 90° en su sitio**; el doble restaura hasta maximizados/minimizados.
 
-> **💜 Tu apoyo vale $1** — el instalador es **gratis** en las [Releases](https://github.com/sovit79/gridtile/releases); [comprarlo por $1 en Microsoft Store](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z) impulsa desarrollo y actualizaciones. *(Ficha activa tras aprobación; mismas funciones.)*
+> **💜 Tu apoyo vale $1** — el instalador es **gratis** en las [Releases](https://github.com/sovit79/gridtile/releases); [comprarlo por $1 en Microsoft Store](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z) impulsa desarrollo y actualizaciones. *(Mismas funciones; la compra impulsa el desarrollo y las actualizaciones.)*
 
 - Web: https://gridtile.xyz (7 idiomas) · Espejo: https://sovit79.github.io/gridtile/
 - Privacidad: https://gridtile.xyz/privacy.html (recopilación cero: sin cuentas, analítica ni red)
