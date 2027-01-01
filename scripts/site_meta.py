@@ -1,9 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Nav blog link, llms.txt blog section, sitemap lastmod + new URLs, 404 page."""
-import glob, os, re, datetime
+"""Nav blog link, llms.txt blog section, sitemap lastmod + blog URLs, 404 page.
+
+Blog URLs for sitemap.xml and llms.txt are auto-discovered from site/blog/*.html,
+so a new article needs no manual list edit (T2952).
+"""
+import datetime, glob, html, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
 LASTMOD = "2026-12-26"
+BASE = "https://gridtile.xyz"
 
 # 1. nav blog link on hub pages
 for f in glob.glob(os.path.join(ROOT, "index*.html")):
@@ -19,23 +24,71 @@ for f in glob.glob(os.path.join(ROOT, "index*.html")):
     else:
         print("nav- pattern missing", os.path.basename(f))
 
-# 2. llms.txt blog section
+
+def discover_blog():
+    """Discover blog pages under site/blog/*.html.
+
+    index.html -> https://gridtile.xyz/blog/ (weekly, 0.8)
+    any other *.html -> https://gridtile.xyz/blog/<name> (monthly, 0.7)
+    lastmod comes from the file mtime. Sorted newest first, then by name.
+    """
+    posts = []
+    for f in glob.glob(os.path.join(ROOT, "blog", "*.html")):
+        name = os.path.basename(f)
+        mtime = os.path.getmtime(f)
+        lm = datetime.date.fromtimestamp(mtime).isoformat()
+        if name == "index.html":
+            posts.append({
+                "url": BASE + "/blog/", "cf": "weekly", "pr": "0.8",
+                "lastmod": lm, "title": None, "mtime": mtime, "name": name,
+            })
+        else:
+            body = open(f, encoding="utf-8", errors="replace").read()
+            m = re.search(r"<title>(.*?)</title>", body, re.S | re.I)
+            title = html.unescape(re.sub(r"\s+", " ", m.group(1)).strip()) if m else name[:-5]
+            posts.append({
+                "url": BASE + "/blog/" + name, "cf": "monthly", "pr": "0.7",
+                "lastmod": lm, "title": title, "mtime": mtime, "name": name,
+            })
+    posts.sort(key=lambda p: (-p["mtime"], p["name"]))
+    return posts
+
+
+BLOG = discover_blog()
+BLOG_URLS = {p["url"] for p in BLOG}
+
+# 2. llms.txt blog section (regenerated from the same blog source, no duplicates)
 lp = os.path.join(ROOT, "llms.txt")
 s = open(lp, encoding="utf-8").read()
-if "## Blog" not in s:
-    blog = """## Blog — guides and release notes
-- Index: https://gridtile.xyz/blog/ · RSS: https://gridtile.xyz/feed.xml
-- Free Window Tiling for Windows 11 — GridTile, One Click: https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html
-- Android Notification History: ReNotif Keeps Every Alert: https://gridtile.xyz/blog/android-notification-history-renotif.html
-- Swipe Photo Cleanup on Android: Duplicate Photos and Blur: https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html
-- YouTube Subtitle Translator With No Subscription: https://gridtile.xyz/blog/youtube-subtitle-translator-no-subscription.html
-
-"""
-    s = s.replace("## Web services", blog + "## Web services", 1)
-    open(lp, "w", encoding="utf-8", newline="").write(s)
+HEAD = "## Blog — guides and release notes"
+INDEX_LINE = "- Index: https://gridtile.xyz/blog/ · RSS: https://gridtile.xyz/feed.xml"
+m = re.search(r"^## Blog[^\n]*\n.*?(?=^## |\Z)", s, re.S | re.M)
+existing_blog = {}
+existing_order = []
+if m:
+    for line in m.group(0).splitlines():
+        lm = re.match(r"^- (.*?): (https://\S+)\s*$", line)
+        if lm and lm.group(2) in BLOG_URLS:
+            existing_blog[lm.group(2)] = line.strip()
+            existing_order.append(lm.group(2))
+lines = [HEAD, INDEX_LINE]
+for url in existing_order:
+    lines.append(existing_blog[url])
+for p in BLOG:
+    if p["title"] is None or p["url"] in existing_blog:
+        continue
+    lines.append("- %s: %s" % (p["title"], p["url"]))
+    print("llms + blog:", p["url"])
+new_sec = "\n".join(lines) + "\n\n"
+if m:
+    s = s[:m.start()] + new_sec + s[m.end():]
+else:
+    s = s.replace("## Web services", new_sec + "## Web services", 1)
     print("llms+ blog section")
+open(lp, "w", encoding="utf-8", newline="").write(s)
+print("llms blog entries:", len(lines) - 2)
 
-# 3. sitemap
+# 3. sitemap (blog URLs auto-discovered; existing blocks kept as-is)
 sp = os.path.join(ROOT, "sitemap.xml")
 s = open(sp, encoding="utf-8").read()
 if 'xmlns:xhtml' not in s:
@@ -49,27 +102,36 @@ def add_lastmod(block):
 
 
 blocks = re.findall(r"<url>.*?</url>", s, re.S)
-blocks = [add_lastmod(b) for b in blocks]
-
-existing_locs = set(re.findall(r"<loc>(.*?)</loc>", "".join(blocks)))
-new_urls = [
-    ("https://gridtile.xyz/blog/", "weekly", "0.8"),
-    ("https://gridtile.xyz/blog/free-window-tiling-windows-11-gridtile.html", "monthly", "0.7"),
-    ("https://gridtile.xyz/blog/android-notification-history-renotif.html", "monthly", "0.7"),
-    ("https://gridtile.xyz/blog/swipe-photo-cleanup-pixsweep.html", "monthly", "0.7"),
-]
-for loc, cf, pr in new_urls:
-    if loc in existing_locs:
+kept, seen = [], set()
+for b in blocks:
+    b = add_lastmod(b)
+    locm = re.search(r"<loc>(.*?)</loc>", b)
+    loc = locm.group(1) if locm else ""
+    # drop blog entries whose source file no longer exists (e.g. a removed test post)
+    if loc.startswith(BASE + "/blog/") and loc not in BLOG_URLS:
+        print("sitemap - missing blog file:", loc)
         continue
-    blocks.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>' % (loc, LASTMOD, cf, pr))
+    if loc in seen:
+        print("sitemap dup dropped:", loc)
+        continue
+    seen.add(loc)
+    kept.append(b)
+
+for p in BLOG:
+    if p["url"] in seen:
+        continue
+    kept.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>'
+                % (p["url"], p["lastmod"], p["cf"], p["pr"]))
+    seen.add(p["url"])
+    print("sitemap + blog:", p["url"])
 
 out = ('<?xml version="1.0" encoding="UTF-8"?>\n'
        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-       + "\n".join("  " + b.strip() for b in blocks) + "\n</urlset>\n")
+       + "\n".join("  " + b.strip() for b in kept) + "\n</urlset>\n")
 open(sp, "w", encoding="utf-8", newline="\n").write(out)
 print("sitemap urls:", len(re.findall(r"<loc>", out)))
 
-# 4. 404.html
+# 4. 404.html (keep ?v=4 cache-bust query on coupang-banner.js)
 p404 = os.path.join(ROOT, "404.html")
 open(p404, "w", encoding="utf-8", newline="\n").write("""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -110,7 +172,7 @@ p{color:var(--dim);margin:.2em 0 1.4em}
 <a href="/yt-llm-subtitle.html">AI Subtitle</a>
 </div>
 </main>
-<script src="/assets/coupang-banner.js" defer></script>
+<script src="/assets/coupang-banner.js?v=4" defer></script>
 </body></html>
 """)
 print("404 rewritten")
