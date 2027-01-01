@@ -279,8 +279,8 @@ tr:last-child td{border-bottom:0}
 <p>For comparison, a subscription that costs $9.99 a month for 10 hours of video (like Fluently above) works out to $1.00 per hour. Against that, the published credit rate here is about <strong>130 times cheaper per hour of video</strong> — a simple same-hour comparison based on prices and the credit rate as published on 2026-12-22.</p>
 <p>One honest caveat: "1 hour ≈ 11 credits" is a simple conversion from the minimum rate of 1 credit per ~48-line batch. Actual credit use depends on token usage and may come out a little higher. Prices and competitor figures in this article were checked on 2026-12-22; the live numbers are in the <a href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1#plans">See plans and credit top-ups</a> section of the English page.</p>
 <h2>4. How to start in 3 steps (no subscription)</h2>
-<p><strong>Step 1 — Install the extension.</strong> yt-llm-subtitle is a YouTube subtitle translator Chrome extension, so setup is a single install from the Chrome Web Store: <a href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1">Install free on Chrome Web Store</a>.</p>
-<figure class="ph"><div class="phbox">Chrome Web Store listing — &quot;YouTube Subtitles · Your Own LLM&quot;</div></figure>
+<p><strong>Step 1 — Install the extension.</strong> yt-llm-subtitle is a YouTube subtitle translator Chrome extension. Download the latest ZIP from <a href="https://github.com/sovit79/yt-llm-subtitle/releases/latest">GitHub Releases (currently v1.10.0)</a>, unzip it, then open <code>chrome://extensions</code>, turn on Developer mode and click <strong>Load unpacked</strong>. The Chrome Web Store listing is being re-registered.</p>
+<figure class="ph"><div class="phbox">GitHub Releases — yt-llm-subtitle v1.10.0 ZIP</div></figure>
 
 <p><strong>Step 2 — Add your own LLM API key, or credits.</strong> Paste your OpenAI-compatible API key and translation works immediately at no extension cost. If you don't have a key, top up $5 for 6,000 credits on the <a href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1#plans">See plans and credit top-ups</a> section.</p>
 <figure class="ph"><img src="/assets/yt-subtitle-en-panel.v2.png" alt="Extension popup — provider list and API key field" loading="lazy"><figcaption>extension popup — provider list and API key field</figcaption></figure>
@@ -293,7 +293,7 @@ tr:last-child td{border-bottom:0}
 <li><strong>Precise timing.</strong> YouTube's script blocks are 8–12 seconds long. The extension splits them into sentence- and clause-level cues of 2–4 seconds, so subtitles follow speech instead of sitting on screen for ten seconds. On the TED talk above, 163 script rows became 338 cues, averaging 3.26 seconds each.</li>
 <li><strong>8 translation styles.</strong> Default (natural subtitles), Cute (playful, bubbly), Tough guy, Casual &amp; friendly, Polite &amp; formal, Witty &amp; meme-style and Ultra-concise — plus a custom instruction field.</li>
 <li><strong>Display options.</strong> Show original + translation (the YouTube dual subtitles view many language learners want), translation only, or original only; adjust font size, position, background and a sync offset of ±5 seconds.</li>
-<li><strong>Languages.</strong> About 100 target languages; the extension's own interface is available in 46 languages according to the project README (the Chrome Web Store listing shows 45).</li>
+<li><strong>Languages.</strong> About 100 target languages; the extension's own interface is available in 46 languages according to the project README.</li>
 <li><strong>Cost tools.</strong> A cost preview before you start, a live credit balance, translation cache, and the ability to resume where you left off.</li>
 <li><strong>Payments and refunds.</strong> PayPal in USD (u5/u10/u20, for PayPal accounts registered outside Korea) or PayApp in KRW for Korean cards. Unused credits are fully refundable within 7 days of purchase — contact sovit79&#64;gmail.com.</li>
 <li><strong>Transparency.</strong> In your-own-key mode nothing passes through the developer's server; in credit mode the Cloudflare Worker proxy stores only the license hash, credit balance and token counts.</li>
@@ -317,7 +317,8 @@ tr:last-child td{border-bottom:0}
 <h3>Can I get a refund?</h3>
 <p>Yes. Unused credits are fully refundable within 7 days of purchase — email sovit79&#64;gmail.com.</p>
 <h2>8. Try it</h2>
-<p><a href="https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1"><strong>Install free on Chrome Web Store</strong></a> · <a href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1#plans"><strong>See plans and credit top-ups</strong></a></p>
+<p><a href="https://github.com/sovit79/yt-llm-subtitle/releases/latest"><strong>Download ZIP from GitHub (v1.10.0)</strong></a> · <a href="https://sovit79.github.io/yt-llm-subtitle/en/?utm_source=blog&amp;utm_medium=organic&amp;utm_campaign=yt-llm-subtitle&amp;utm_content=article_no_sub_v1#plans"><strong>See plans and credit top-ups</strong></a></p>
+<p><strong>Chrome Web Store</strong> — re-registration in preparation. Install from the GitHub Releases ZIP for now.</p>
 <p>Start with your own LLM key and the extension costs $0; if you'd rather not deal with API keys, $5 gets 6,000 credits — about 545 hours of video. Either way, there is no subscription.</p>
 <p><em>Prices and competitor figures in this article were checked on 2026-12-22 and may change; see the linked English page for current terms.</em></p>
   </article>
@@ -387,9 +388,9 @@ tr:last-child td{border-bottom:0}
   "alternateName": "AI Subtitles",
   "applicationCategory": "BrowserApplication",
   "operatingSystem": "Chrome",
-  "browserRequirements": "Requires Chrome — installable from the Chrome Web Store",
+  "browserRequirements": "Requires Chrome — install from the GitHub Releases ZIP (Load unpacked)",
   "url": "https://sovit79.github.io/yt-llm-subtitle/en/",
-  "installUrl": "https://chromewebstore.google.com/detail/lcnnjnpklglmiialealiahhmibmnjadf",
+  "installUrl": "https://github.com/sovit79/yt-llm-subtitle/releases/latest",
   "description": "Chrome extension that translates YouTube subtitles with your own OpenAI-compatible LLM key (free, 34 provider presets) or with pay-as-you-go credits ($5 for 6,000 credits). No subscription; about $0.0075 per hour of video. Shows original and translated subtitles over the video with sentence-level timing, 8 translation styles and about 100 target languages.",
   "priceRange": "$0–$20",
   "offers": [
