@@ -24,6 +24,16 @@ NIM_DELETE = 0x00000002
 NIF_MESSAGE = 0x00000001
 NIF_ICON = 0x00000002
 NIF_TIP = 0x00000004
+NIF_GUID = 0x00000020
+
+# Fixed identity for the tray icon (NIF_GUID). The shell keys a tray entry by
+# (hWnd, uID); a process that dies without NIM_DELETE leaves a ghost entry and
+# the next launch adds another icon beside it. With a stable GUID the icon
+# belongs to the app, so a stale entry can be removed and replaced.
+TRAY_GUID = bytes([
+    0x2E, 0x0B, 0x4D, 0x8F, 0x1A, 0x6C, 0x57, 0x4A,
+    0x9E, 0x2B, 0x2D, 0x5A, 0x71, 0x3D, 0x01, 0xA4,
+])
 
 TPM_RETURNCMD = 0x0100
 TPM_RIGHTBUTTON = 0x0002
@@ -227,8 +237,7 @@ class TrayIcon(api.MessageThread):
             api.user32.RegisterWindowMessageW("TaskbarCreated") or 0
         )
         self.icon = self._make_icon()
-        self.added = bool(shell32.Shell_NotifyIconW(NIM_ADD,
-                                                   ctypes.byref(self._data())))
+        self.added = self._add_icon()
         if not self.added:
             log("Shell_NotifyIcon(NIM_ADD) failed")
         return bool(self.hwnd)
@@ -253,8 +262,7 @@ class TrayIcon(api.MessageThread):
             self._on_event(int(lparam) & 0xFFFF)
             return 0
         if self._taskbar_created and msg == self._taskbar_created:
-            self.added = bool(shell32.Shell_NotifyIconW(
-                NIM_ADD, ctypes.byref(self._data())))
+            self.added = self._add_icon()
             return 0
         if msg == api.WM_DESTROY:
             return 0
@@ -269,15 +277,30 @@ class TrayIcon(api.MessageThread):
             log(f"tray icon creation failed: {exc!r}")
             return 0
 
+    def _add_icon(self) -> bool:
+        """Add the tray icon under its fixed GUID.
+
+        A killed or crashed earlier process leaves a ghost entry with the same
+        GUID, and NIM_ADD fails while that entry exists. Delete the stale entry
+        once and add again so a relaunch never leaves two icons behind.
+        """
+        data = self._data()
+        if shell32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(data)):
+            return True
+        shell32.Shell_NotifyIconW(NIM_DELETE, ctypes.byref(data))
+        return bool(shell32.Shell_NotifyIconW(NIM_ADD, ctypes.byref(data)))
+
     def _data(self) -> NOTIFYICONDATAW:
         data = NOTIFYICONDATAW()
         data.cbSize = ctypes.sizeof(data)
         data.hWnd = api.h(self.hwnd)
-        data.uID = 1
-        data.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP
+        data.uID = 0
+        data.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP | NIF_GUID
         data.uCallbackMessage = WM_TRAY
         data.hIcon = self.icon
         data.szTip = self.tooltip[:127]
+        ctypes.memmove(ctypes.addressof(data.guidItem), TRAY_GUID,
+                       len(TRAY_GUID))
         return data
 
     def refresh(self, *, tooltip: str | None = None, state: dict | None = None) -> None:

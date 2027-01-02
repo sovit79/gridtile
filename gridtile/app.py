@@ -404,6 +404,15 @@ class App:
         # still holding the slot and exit immediately.
         if self._instance_lock is not None:
             self._instance_lock.release()
+        # Drop our tray icon before the replacement process adds its own. The
+        # icon is keyed by a fixed GUID, so a late NIM_DELETE from this process
+        # would delete the new instance's icon.
+        try:
+            if self.tray:
+                self.tray.stop()
+                self.tray = None
+        except Exception:
+            pass
         flags = getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
         try:
             if getattr(sys, "frozen", False):
