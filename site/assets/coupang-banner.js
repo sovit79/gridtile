@@ -107,6 +107,15 @@
     return section;
   }
   var slots = [];
+  // The first screen belongs to the pitch, not to the ad: drop the auto banner
+  // under the hero (or under the nav on pages without one).
+  function insertBelowHero(node) {
+    if (!document.body) return;
+    var hero = document.querySelector(".hero");
+    var anchor = (hero && hero.parentNode) ? hero : document.querySelector("header");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(node, anchor.nextSibling);
+    else document.body.insertBefore(node, document.body.firstChild);
+  }
   function scheduleRotate(slot, lang) {
     if (slot.timer) clearInterval(slot.timer);
     if (!slot.products || slot.products.length <= (SIZES[slot.size] || SIZES.leaderboard).count) return;
@@ -150,14 +159,14 @@
       cp.style.cssText = "min-width:0;max-width:min(" + (slot.size === "leaderboard" ? 712 : (SIZES[slot.size] || SIZES.leaderboard).w + 32) + "px,100%);margin:14px auto 0;padding:0 16px;box-sizing:border-box";
       cp.innerHTML = coupangHtml(slot.size);
       if (slot.el && slot.el.parentNode) slot.el.parentNode.replaceChild(cp, slot.el);
-      else if (document.body) document.body.insertBefore(cp, document.body.firstChild);
+      else if (document.body) insertBelowHero(cp);
       slot.el = cp; slot.products = null;
       if (slot.timer) { clearInterval(slot.timer); slot.timer = null; }
       return;
     }
     if (!slot.el) {
       var ali = buildSection(slot.size, lang, null, 0);
-      if (document.body) document.body.insertBefore(ali, document.body.firstChild);
+      insertBelowHero(ali);
       slot.el = ali;
     } else if (slot.el.classList && slot.el.classList.contains("promo-coupang")) {
       var fresh = buildSection(slot.size, lang, null, 0);
@@ -188,7 +197,7 @@
       var root = document.createElement("div");
       root.className = "promo-banner-root";
       root.style.cssText = "position:relative;z-index:1";
-      document.body.insertBefore(root, document.body.firstChild);
+      insertBelowHero(root);
       mount(root, { size: "leaderboard" });
     }
     getCountry(function () { slots.forEach(function (s) { if (wantCoupang(s.lang)) renderSlot(s); }); });

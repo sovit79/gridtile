@@ -2,10 +2,11 @@
 (function () {
   var css =
     ".share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 10px;padding-top:18px;border-top:1px solid #232d3f}" +
-    ".share .share-lbl{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6b7a90;margin-right:4px}" +
+    ".share .share-lbl{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;margin-right:4px}" +
     ".share a,.share button{font:inherit;font-size:.84rem;font-weight:600;line-height:1.2;color:#93a1b5;background:#111827;border:1px solid #232d3f;border-radius:999px;padding:.5em 1em;text-decoration:none;cursor:pointer;transition:color .15s,border-color .15s,background .15s}" +
     ".share a:hover,.share button:hover{color:#e8eef7;border-color:#4cc2ff;background:rgba(76,194,255,.08)}" +
     ".share button.copied{color:#7ee787;border-color:rgba(126,231,135,.5)}" +
+    "@media (max-width:640px){.share a,.share button{min-height:44px;display:inline-flex;align-items:center}}" +
     "@media (prefers-reduced-motion:reduce){.share a,.share button{transition:none}}";
   function addCss() {
     if (document.getElementById("share-css")) return;
