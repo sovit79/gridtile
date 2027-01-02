@@ -1,10 +1,12 @@
-# GridTile — Microsoft Store 판매 준비 (1달러)
+# GridTile — Microsoft Store 게시 완료 (US$0.99 · ₩1,200)
 
+**게시 완료 (2027-01-02 실측)**: Microsoft Store 공개 중 —
+https://apps.microsoft.com/detail/9P6PKGV0WQ3Z · 가격 US$0.99(en-US) · ₩1,200(ko-KR).
 이 파일은 Store 등록 절차를 "이미 끝난 것 / 사람이 해야 하는 것"으로 나눠
-그대로 따라하면 올라가도록 쓴 체크리스트다. 2026-12-06 이 PC에서 패키징과
-설치/실행 검증까지 실제로 마쳤다.
+정리한 기록이다(등록·게시는 2026-12~2027-01-02 완료). 2026-12-06 이 PC에서
+패키징과 설치/실행 검증까지 실제로 마쳤다.
 
-## 실제 진행 상태 (2026-12-08 갱신)
+## 실제 진행 상태 (2027-01-02 갱신)
 
 - **1.3.7 재빌드 (Antigravity 전면 수정분 포함)**: `build\GridTile_1.3.7.x64.msix`
   + `build\GridTile-Setup-1.3.7.exe`, `scripts\test.py` 74 passed.
@@ -20,12 +22,12 @@
   제출 옵션의 runFullTrust 근거는 **500자 이하**여야 완료로 바뀐다.
 - 사이트: gridtile.xyz (Firebase `gridtile-aba57`) 7개 언어 LIVE,
   `site/index.{ko,ja,zh,de,fr,es}.html` + hreflang + sitemap.
-- **남은 차단 1건 (계정 수준, 사람 필수)**: 제출 클릭 시
-  `무효한 지급, 보류 중인 지급 또는 무효한 세금` — W-8BEN은 제출됨
-  (Pending Microsoft validation), 지급 프로필(은행 계좌) 미등록,
-  계정 확인(Action required). 파트너 센터 → 계정 설정 → 수익에서
-  은행 등록 + 확인 완료되면 "인증를 위해 제출" 재클릭으로 끝.
-  절차 디테일은 skill `microsoft-partner-center` 참조.
+- **승인 완료·공개 (2027-01-02 실측)**: 두 앱 모두 Microsoft Store 게시 중 —
+  GridTile https://apps.microsoft.com/detail/9P6PKGV0WQ3Z /
+  IconNest https://apps.microsoft.com/detail/9NXLTNRFBF19. 두 페이지 모두
+  HTTP 200, 가격 US$0.99(en-US)·₩1,200(ko-KR), 연령 EVERYONE(ESRB) /
+  3+(IARC·ko-KR). 이전의 '남은 차단 1건(지급 프로필 미등록·계정 확인)'은
+  해소됐다.
 
 ## 이미 준비된 것 (자동 검증 완료)
 
@@ -35,7 +37,7 @@
 | 로컬 설치 테스트 | `GridTile_1.3.3.x64-testsigned.msix` | `Add-AppxPackage -AllowUnsigned` 설치 → `shell:AppsFolder\GridTile.WindowsTiler_kh022qxqf63qm!GridTile` 실행 → 버튼/핫키 창 생성 → `clicktest.py` PASS (타일→플립→원복→더블클릭 되돌리기) |
 | 필터 (1.3.3) | `ms_store_only` 토글(트레이 메뉴 "Microsoft Store apps only") + `tile_allow`/`tile_block` 프로세스 목록 (%APPDATA%GridTilenfig.json) — MS 배포자 해시 8wekyb3d8bbwe 판별 |
 | 일반 설치 프로그램 | `build\GridTile-Setup-1.3.3.exe` (19.4 MB, Inno) | /VERYSILENT 설치 → %LOCALAPPDATA%\Programs\GridTile 실행 PASS |
-| 패키지 식별자 | Name=`GridTile.WindowsTiler`, Publisher=`CN=GridTile` | Partner Center에서 앱 이름을 **GridTile.WindowsTiler**로 예약하면 그대로 매칭 |
+| 패키지 식별자 | Name=`GridTile.WindowsTiler`, Publisher=`CN=GridTile` | Partner Center에 앱 이름 **GridTile.WindowsTiler**로 등록·게시 완료 |
 | 스토어 이미지 | `assets\store\` (44/150/310 로고 + 1920×1080 스크린샷 3종: tiled / flipped / grid) | vision QC 확인 (우상단 버튼 + 격자 선명) |
 | 앱 동작 | 관리자 불필요, 데이터 수집 없음, 상시 훅 없음 | README의 How it works |
 
@@ -48,7 +50,7 @@ powershell -File scripts\build_msix.ps1 -SelfSign  # + 로컬 테스트 서명�
 "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer\gridtile.iss
 ```
 
-## 사람이 1번만 할 일: Partner Center 계정 (유료)
+## Partner Center 계정 (개설 완료 · 등록 당시 기록)
 
 1. https://partner.microsoft.com → Sign in (개인 마이크로소프트 계정) →
    **Account setup** → Individual 선택 → 등록비 **$19 USD 일회성**.
@@ -57,7 +59,7 @@ powershell -File scripts\build_msix.ps1 -SelfSign  # + 로컬 테스트 서명�
    15% 수준. 사업자로 하면 사업자정보.
 3. Payout: 계좌 등록(원화/달러 모두 가능, Store는 달러 정산 후 환전).
 
-## 앱 등록 절차 (계정 생기면 30분)
+## 앱 등록 절차 (등록 완료 · 참고 기록)
 
 1. Dashboard → **Overview → New product → Apps**.
 2. Product name = **GridTile.WindowsTiler** (패키지 Identity Name과 동일해야
@@ -95,13 +97,13 @@ powershell -File scripts\build_msix.ps1 -SelfSign  # + 로컬 테스트 서명�
 8. **Pricing**
    - "Paid app: one-time payment" 선택.
    - **Microsoft Store 가격 티어에 정확히 $1.00은 없다.** $0.99 티어가 1달러와
-     가장 가깝고 한국 매장에서 약 1,500원대로 표시된다. 더 받고 싶으면 $1.49.
-   - 권장: **$0.99** ("1달러" 포지션) — 출시 후 $1.49로 올리는 것은 언제든 가능.
+     가장 가깝고, 한국 매장 표시 가격은 ₩1,200 (2027-01-02 실측). 더 받고 싶으면 $1.49.
+   - 권장: **$0.99** ("1달러" 포지션) — 게시 후 $1.49로 올리는 것은 언제든 가능.
    - 정산: 앱 판매 수익의 대략 97%가 개발자 몫(지역·세전 기준, Partner Center
      협정서 최신 수치 확인). $0.99 판매 → 실수령 약 $0.96 − 환류세.
 9. **Availability** — Release mode = Immediate. 시장: 전체(기본값)면 OK.
 10. **Submission** → Submit for certification. 무설치·관리자불요구 데스크톱
-    브리지 앱이라 보통 1~3일 내 승인. 승인 직후 구매 가능.
+    브리지 앱이라 보통 1~3일 내 승인 — 2027-01-02 실측 현재 인증 통과·게시 완료.
 
 ## 심사 자주 걸리는 항목 (미리 대응됨)
 
@@ -120,7 +122,7 @@ python scripts\flipcheck.py 2   # PASS (engine path)
 python scripts\clicktest.py 4   # PASS (real button, MSIX 설치본 기준)
 ```
 
-## $1 정책이 막히면 (플랜B)
+## $1 정책이 막혔을 때 (플랜B · 미사용)
 
 - GitHub Releases에 `GridTile-Setup-1.3.3.exe` 올리고 itch.io(1달러 자유 가격)
   또는 Ko-fi/Linksale에서 판매 — Store 심사·19달러 없이 즉시.
