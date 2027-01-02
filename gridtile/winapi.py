@@ -561,7 +561,10 @@ class MessageThread:
             self.post(self._quit_pump)
         elif self.tid:
             user32.PostThreadMessageW(self.tid, WM_QUIT, 0, 0)
-        if self._thread:
+        # A thread may stop itself (the tray menu’s Restart calls
+        # TrayIcon.stop() on the tray thread); joining the current thread
+        # raises RuntimeError, so skip the join in that case.
+        if self._thread and self._thread is not threading.current_thread():
             self._thread.join(timeout)
 
     def _quit_pump(self) -> None:
