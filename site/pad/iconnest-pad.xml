@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XML_DIZ_INFO>
+	<MASTER_PAD_VERSION_INFO>
+		<MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+		<MASTER_PAD_EDITOR>PAD 3.11 XML built for IconNest 1.2.1 (T3046), validated vs ASP PAD 3.11 spec</MASTER_PAD_EDITOR>
+		<MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by software authors to disseminate information about their software products. To find out more go to http://pad.asp-software.org</MASTER_PAD_INFO>
+	</MASTER_PAD_VERSION_INFO>
+	<Company_Info>
+		<Company_Name>sovit79</Company_Name>
+		<Address_1 />
+		<Address_2 />
+		<City_Town />
+		<State_Province />
+		<Zip_Postal_Code />
+		<Country>South Korea</Country>
+		<Company_WebSite_URL>https://gridtile.xyz/iconnest.html</Company_WebSite_URL>
+		<Contact_Info>
+			<Author_First_Name>KJ</Author_First_Name>
+			<Author_Last_Name>Han</Author_Last_Name>
+			<Author_Email>hsstaple79@gmail.com</Author_Email>
+			<Contact_First_Name>KJ</Contact_First_Name>
+			<Contact_Last_Name>Han</Contact_Last_Name>
+			<Contact_Email>hsstaple79@gmail.com</Contact_Email>
+		</Contact_Info>
+		<Support_Info>
+			<Sales_Email>hsstaple79@gmail.com</Sales_Email>
+			<Support_Email>hsstaple79@gmail.com</Support_Email>
+			<General_Email>hsstaple79@gmail.com</General_Email>
+			<Sales_Phone />
+			<Support_Phone />
+			<General_Phone />
+			<Fax_Phone />
+		</Support_Info>
+	</Company_Info>
+	<Program_Info>
+		<Program_Name>IconNest</Program_Name>
+		<Program_Version>1.2.1</Program_Version>
+		<Program_Release_Month>12</Program_Release_Month>
+		<Program_Release_Day>08</Program_Release_Day>
+		<Program_Release_Year>2026</Program_Release_Year>
+		<Program_Cost_Dollars>0.00</Program_Cost_Dollars>
+		<Program_Cost_Other_Code />
+		<Program_Cost_Other />
+		<Program_Type>Freeware</Program_Type>
+		<Program_Release_Status>Minor Update</Program_Release_Status>
+		<Program_Install_Support>Install and Uninstall</Program_Install_Support>
+		<Program_OS_Support>Windows 10,Windows 11</Program_OS_Support>
+		<Program_Language>Arabic,Bulgarian,ChineseSimplified,ChineseTraditional,Croatian,Czech,Danish,Dutch,English,Finnish,French,German,Greek,Hebrew,Hindi,Hungarian,Indonesian,Italian,Japanese,Korean,Malay,Norwegian,Polish,Portuguese,Romanian,Russian,Slovak,Spanish,Swedish,Thai,Turkish,Ukrainian,Vietnamese</Program_Language>
+		<File_Info>
+			<File_Size_Bytes>15741815</File_Size_Bytes>
+			<File_Size_K>15372.87</File_Size_K>
+			<File_Size_MB>15.01</File_Size_MB>
+		</File_Info>
+		<Expire_Info>
+			<Has_Expire_Info>N</Has_Expire_Info>
+			<Expire_Count />
+			<Expire_Based_On />
+			<Expire_Other_Info />
+			<Expire_Month />
+			<Expire_Day />
+			<Expire_Year />
+		</Expire_Info>
+		<Program_Change_Info>v1.2.1 fixes 64-bit ctypes handles, PE endianness, .url/COM target resolution, the global hotkey, GUI threading and i18n.</Program_Change_Info>
+		<Program_Category_Class>Desktop::Icons</Program_Category_Class>
+		<Program_Specific_Category>Utilities</Program_Specific_Category>
+		<Program_System_Requirements>Windows 10 (build 17763+) or Windows 11, x64</Program_System_Requirements>
+	</Program_Info>
+	<Program_Descriptions>
+		<English>
+			<Keywords>desktop icon organizer, desktop icons, arrange icons, tidy desktop, icon classification, multi-monitor, grid layout, dock layout, Windows 10, Windows 11, Fences alternative</Keywords>
+			<Char_Desc_45>Organizes desktop icons into clean clusters</Char_Desc_45>
+			<Char_Desc_80>Classifies desktop icons and arranges them in clean clusters per monitor.</Char_Desc_80>
+			<Char_Desc_250>IconNest scans your Windows desktop, tells games from apps and documents, and lays every icon out in clean clusters on each monitor. Three layouts, per-screen category assignment, full undo and 33 UI languages.</Char_Desc_250>
+			<Char_Desc_450>IconNest reads the live desktop icon list on Windows 10/11, classifies each icon as a game, application, document, media, archive or folder, and arranges them into clean clusters on every monitor. Choose an even grid, grouped columns or a dock layout, assign categories to screens, and undo the whole layout with one click. Files are never moved or deleted. 33 languages. Free download; optional $0.99 Microsoft Store listing.</Char_Desc_450>
+			<Char_Desc_2000>IconNest is a desktop icon organizer for Windows 10 and Windows 11 (64-bit). It scans the live desktop icon view, works out what each icon is from its shortcut target, installed-program data, file extension and PE version information, and then lays the icons out in clean clusters on each monitor.
+
+Icons are classified as games, programs, documents, media, archives, folders and links. Each verdict is shown with its evidence (rule, cache or optional web lookup). The optional DuckDuckGo lookup is off by default and sends only the name of the single icon being checked.
+
+Layouts: even grid, grouped columns or a dock along one edge. Same-kind icons cluster together automatically. Icons can be split across monitors by count or by category, including mixed-DPI setups. Every layout is snapshotted first, so one click restores the previous positions.
+
+IconNest changes only the on-screen positions of icons. It never renames, moves, copies or deletes files. There are no accounts, logins or servers, and no personal data is collected. The installer is per-user and needs no administrator rights. A tray icon and the Ctrl+Alt+I hotkey trigger a tidy at any time.
+
+The interface is translated into 33 languages and picks the Windows display language automatically on first launch. Switch language at any time from the tray.
+
+Licensing and price: IconNest is proprietary software, Copyright (c) 2026 sovit79, all rights reserved (not open source). The installer is free to download from GitHub Releases. An optional $0.99 one-time Microsoft Store listing (KRW 1,200) is 100% feature-identical and supports development. No subscription, in-app purchases or ads.</Char_Desc_2000>
+		</English>
+	</Program_Descriptions>
+	<Web_Info>
+		<Application_URLs>
+			<Application_Info_URL>https://gridtile.xyz/iconnest.html</Application_Info_URL>
+			<Application_Order_URL>https://apps.microsoft.com/detail/9NXLTNRFBF19</Application_Order_URL>
+			<Application_Screenshot_URL>https://raw.githubusercontent.com/sovit79/iconnest/main/shots/store_en_01_desktop.png</Application_Screenshot_URL>
+			<Application_Icon_URL>https://gridtile.xyz/assets/iconnest-64.png</Application_Icon_URL>
+			<!-- PLANNED PAD HOSTING URL - not yet live as of 2027-01-02 KST (HTTP 404 at build time); deploy iconnest-pad.xml to this path on gridtile.xyz before submitting this URL to directories. -->
+			<Application_XML_File_URL>https://gridtile.xyz/pad/iconnest-pad.xml</Application_XML_File_URL>
+		</Application_URLs>
+		<Download_URLs>
+			<Primary_Download_URL>https://github.com/sovit79/iconnest/releases/download/v1.2.1/IconNest-Setup-1.2.1.exe</Primary_Download_URL>
+			<Secondary_Download_URL />
+			<Additional_Download_URL_1 />
+			<Additional_Download_URL_2 />
+		</Download_URLs>
+	</Web_Info>
+	<Permissions>
+		<Distribution_Permissions>IconNest is proprietary software, Copyright (c) 2026 sovit79. All rights reserved.
+Software directories may list IconNest using this PAD file and link to the official product page, the Microsoft Store listing and the official download URL (https://github.com/sovit79/iconnest/releases/download/v1.2.1/IconNest-Setup-1.2.1.exe). Any redistribution, bundling, modification, repackaging or derivative work of the installer or software requires the prior written permission of the copyright holder (see EULA).</Distribution_Permissions>
+		<EULA>Copyright (c) 2026 sovit79 (https://github.com/sovit79)
+
+All rights reserved.
+
+This software and its source code are made publicly available for viewing
+and reference only. No permission is granted to copy, modify, merge, publish,
+distribute, sublicense, sell, or create derivative works of this software,
+in whole or in part, for any purpose, commercial or otherwise, without the
+prior written permission of the copyright holder.
+
+Any compiled, packaged, or hosted redistribution (including browser-extension
+and app-store builds) requires the same prior written permission.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</EULA>
+	</Permissions>
+</XML_DIZ_INFO>
