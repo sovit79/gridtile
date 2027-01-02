@@ -40,7 +40,7 @@ SOL・USDC・USDT ともこの1住所で受信（SPL）。**SPL 以外への送�
 <p align="center"><b>13ウィンドウ → 一押しで自動グリッド → もう一押しでその場で回転 → ダブルクリックで完全復元。開いている数だけ、余白なしに分けます。</b></p>
 
 
-<p align="center">再生されない場合は拡張（広告ブロック等）がGitHubアセットのS3リダイレクトを遮断しています — シークレットタブか [直接ダウンロード](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4|mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
+<p align="center">再生されない場合は拡張（広告ブロック等）がGitHubアセットのS3リダイレクトを遮断しています — シークレットタブか [直接ダウンロード](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
 
 <p align="center"><img src="docs/images/shot-tiled.png" alt="5枚を3+2グリッドにタイリング（右上のボタン）" width="900"/></p>
 

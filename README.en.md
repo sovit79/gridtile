@@ -35,7 +35,7 @@ desktop permanently. GridTile is the middle ground:
 <p align="center"><b>13 windows → press once: auto grid (3 columns, no empty cells) → press again: the same grid flips in place → double-click: everything back, exactly.</b></p>
 
 
-<p align="center">If the player stays blank, an ad-blocker is likely killing GitHub's S3 asset redirect — try an incognito tab or the [direct file](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4|mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
+<p align="center">If the player stays blank, an ad-blocker is likely killing GitHub's S3 asset redirect — try an incognito tab or the [direct file](https://sovit79.github.io/gridtile/media/gridtile-demo.mp4) / [mirror](https://github.com/sovit79/gridtile/releases/download/v1.3.8/gridtile-demo.mp4)</p>
 
 | 13 windows, auto-split | flipped in place |
 |---|---|
