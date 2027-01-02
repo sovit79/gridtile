@@ -27,6 +27,8 @@ desktop permanently. GridTile is the middle ground:
   +----+---+                  +------------------+-----------------+
 ```
 
+> **💜 Show support for $0.99** — the installer is **free for everyone** from this repo's [Releases](https://github.com/sovit79/gridtile/releases). If you like the app, consider buying it on the [Microsoft Store for $0.99](https://apps.microsoft.com/detail/9P6PKGV0WQ3Z). *(Same features; the purchase funds development and updates.)*
+
 ## Screenshots
 
 <p align="center"><video src="https://github.com/user-attachments/assets/2e2ccd63-d535-4ebf-a110-fd29dfe94d88" width="900" controls muted loop></video></p>
