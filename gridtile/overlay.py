@@ -23,7 +23,7 @@ class ButtonTheme:
     press_fill: tuple = (30, 68, 150, 250)
     stroke: tuple = (255, 255, 255, 70)
     glyph: tuple = (240, 244, 250, 235)
-    badge: tuple = (58, 130, 246, 255)
+    badge: tuple = (29, 78, 216, 255)
     #: Horizontal space reserved for the caption buttons of a maximized window.
     #: Docking clearance from the right edge so the button sits just LEFT of
     #: the caption minimise button (Win11 caption buttons are ~46 logical px,
@@ -37,7 +37,10 @@ class ButtonTheme:
 @dataclass(frozen=True)
 class PreviewTheme:
     fill: tuple = (60, 130, 246, 44)
-    stroke: tuple = (125, 185, 255, 205)
+    #: deep blue clears 3:1 on light desktops (5.17:1 on white, 3.15:1 on
+    #: #202020); the white halo carries the outline on dark desktops (16.3:1).
+    stroke: tuple = (37, 99, 235, 235)
+    halo: tuple = (255, 255, 255, 215)
     label: tuple = (255, 255, 255, 238)
     label_bg: tuple = (22, 24, 30, 208)
     width: int = 3
@@ -187,10 +190,11 @@ def draw_preview(cells: list[Cell], area: Cell, theme: PreviewTheme,
     line = max(1, int(round(theme.width * scale)))
     radius = max(3, int(theme.corner * scale))
     for x, y, cw, ch in cells:
-        draw.rounded_rectangle(
-            [x - ax + line, y - ay + line, x - ax + cw - line, y - ay + ch - line],
-            radius=radius, fill=theme.fill, outline=theme.stroke, width=line,
-        )
+        box = [x - ax + line, y - ay + line, x - ax + cw - line, y - ay + ch - line]
+        draw.rounded_rectangle(box, radius=radius, fill=theme.fill,
+                               outline=theme.halo, width=line + 2)
+        draw.rounded_rectangle(box, radius=radius, outline=theme.stroke,
+                               width=line)
     return image
 
 

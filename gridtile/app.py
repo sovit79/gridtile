@@ -473,6 +473,15 @@ class App:
 
     def _warm_tips(self) -> None:
         hint = describe(self.settings.tile_hotkey)
+        if not getattr(self.settings, "onboarding_shown", False):
+            self._toast(
+                f"Press {hint} to tile - double-click the button to undo - "
+                "the tray menu has every setting",
+                ms=6000,
+            )
+            self.settings.onboarding_shown = True
+            save_settings(self.settings)
+            return
         self._toast(f"GridTile ready - press {hint}", ms=2200)
 
     def _maybe_rebind(self) -> None:

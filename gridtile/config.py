@@ -67,6 +67,8 @@ class Settings:
     #: Steps used to glide a window into place (0 = snap instantly).
     animation_steps: int = 10
     autostart: bool = False
+    #: Set once the first-run guidance toast has been shown.
+    onboarding_shown: bool = False
 
     # --- derived ----------------------------------------------------------
     def grid_options(self):
